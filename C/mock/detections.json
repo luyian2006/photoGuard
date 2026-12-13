@@ -1,0 +1,42 @@
+{
+  "image": { "width": 1280, "height": 960 },
+  "detections": [
+    {
+      "id": "F001",
+      "category": "face",
+      "bbox": [184, 128, 344, 334],
+      "confidence": 0.96
+    },
+    {
+      "id": "F002",
+      "category": "face",
+      "bbox": [558, 204, 706, 390],
+      "confidence": 0.91
+    },
+    {
+      "id": "Q001",
+      "category": "qr",
+      "bbox": [898, 525, 1062, 691],
+      "confidence": null,
+      "corners": [[903.5, 525.8], [1061.1, 534.2], [1050.7, 690.4], [898.2, 679.6]],
+      "source": "full_image",
+      "sources": []
+    },
+    {
+      "id": "T001",
+      "category": "text",
+      "bbox": [148, 622, 421, 666],
+      "text": "demo@example.com",
+      "detectionType": "电子邮箱",
+      "matchReason": "符合邮箱地址格式"
+    },
+    {
+      "id": "T002",
+      "category": "text",
+      "bbox": [150, 682, 395, 724],
+      "text": "访客证号 PG-DEMO-042",
+      "detectionType": "证件编号",
+      "matchReason": "命中访客证号标签"
+    }
+  ]
+}
