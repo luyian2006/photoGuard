@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>PhotoGuard · 照片隐私工作台</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23182724'/%3E%3Cpath d='M16 5c3 2 6 3 8 3v7c0 5-3 8-8 11-5-3-8-6-8-11V8c2 0 5-1 8-3Zm-4 10 3 3 5-5' fill='none' stroke='%23d9f4e4' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%2300776c%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27/%3E%3C/svg%3E">
     <link rel="stylesheet" href="/static/styles.css">
     <script src="/static/app.js" defer></script>
   </head>
@@ -12,119 +12,141 @@
     <a class="skip-link" href="#main">跳到主要内容</a>
     <header class="top-bar">
       <div class="shell top-bar-inner">
-        <a class="brand" href="/" aria-label="PhotoGuard 首页">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1 6.2-2.5a1 1 0 0 1 1.6 0C14.5 4 17 5 19 5a1 1 0 0 1 1 1z"/>
-              <path d="m9 12 2 2 4-4"/>
-            </svg>
-          </span>
-          <span>PhotoGuard</span>
-        </a>
-        <nav aria-label="工作台导航">
-          <a href="#previews" aria-current="location">图像预览</a>
-          <a href="#detections">检测结果</a>
-          <a href="#controls">用户操作</a>
-        </nav>
+        <div class="brand">
+          <svg width="36" height="40" viewBox="0 0 36 40" fill="currentColor" aria-hidden="true">
+            <path d="M2 6 18 0l16 6v9H23a6 6 0 0 0-10 0H2zm0 12h11a5 5 0 0 0 10 0h11l-1 5H3zm2 8h28l-3 5H7zm6 8h16l-8 6z"/>
+          </svg>
+          PhotoGuard
+        </div>
+        <h1>隐私工作台</h1>
+        <span class="mode"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v3"/></svg>本地处理</span>
       </div>
     </header>
-
     <main class="shell" id="main">
-      <header class="intro">
-        <h1>照片隐私工作台</h1>
-        <p>PhotoGuard 用于定位照片中的人脸、二维码和敏感文字，并为指定区域提供脱敏处理。</p>
-      </header>
-
       <div class="workspace">
         <section class="preview-panel" id="previews" aria-labelledby="previews-title">
-          <header class="section-heading">
-            <h2 id="previews-title">图像预览</h2>
-          </header>
+          <h2 id="previews-title" class="sr-only">图像预览</h2>
+          <div class="file-bar">
+              <div class="photo-info" id="demo-info">
+                <div><strong>访客证示例</strong><p>1280 × 960 px</p></div>
+                <button type="button" id="choose-photo"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-7 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>打开照片</button>
+              </div>
+              <div class="photo-info" id="local-info" hidden>
+                <div aria-live="polite">
+                  <p id="photo-name" dir="auto"></p>
+                  <p id="photo-size"></p>
+                </div>
+                <button type="button" id="clear-photo" hidden>清除</button>
+                <button type="button" id="replace-photo">重新选择</button>
+              </div>
+              <p id="photo-feedback" role="status"></p>
+              <p id="photo-error" role="alert"></p>
+          </div>
           <div class="preview-grid">
             <section class="preview" aria-labelledby="original-title">
-              <h3 id="original-title"><span class="preview-key" aria-hidden="true"></span>原始照片</h3>
-              <div class="viewfinder viewfinder-original">
-                <div class="viewfinder-corners" aria-hidden="true"></div>
-                <div class="empty-state">
-                  <svg class="empty-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.4"/><path d="m21 15-5-5L5 21"/>
-                  </svg>
-                  <p>暂无原始照片</p>
-                </div>
+              <div class="photo-heading">
+                <h3 id="original-title"><span class="preview-key" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>原始照片</h3>
               </div>
+              <input id="photo-input" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" aria-label="选择本地照片" hidden>
+              <div class="viewfinder viewfinder-original">
+                <div id="photo-placeholder">
+                  <svg viewBox="0 0 1280 960" role="group" aria-label="模拟访客证检测区域">
+                    <image href="/static/visitor-demo.png" width="1280" height="960"/>
+                    <g id="mock-regions"></g>
+                  </svg>
+                </div>
+                <img id="photo-preview" alt="所选照片预览" hidden>
+              </div>
+
             </section>
             <section class="preview" aria-labelledby="result-title">
-              <h3 id="result-title"><span class="preview-key preview-key-result" aria-hidden="true"></span>处理结果</h3>
+              <h3 id="result-title"><span class="preview-key preview-key-result" aria-hidden="true"></span>模拟脱敏结果</h3>
               <div class="viewfinder viewfinder-result">
-                <div class="viewfinder-corners" aria-hidden="true"></div>
                 <div class="empty-state">
-                  <svg class="empty-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1 6.2-2.5a1 1 0 0 1 1.6 0C14.5 4 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>
-                  </svg>
-                  <p>暂无处理结果</p>
+                  <p id="result-status" role="status">等待生成结果</p>
                 </div>
+                <img id="result-preview" alt="模拟脱敏后的示例图" hidden>
               </div>
+              <div class="photo-info" id="result-info" hidden>
+                <span>1280 × 960 像素</span>
+                <a id="download-result" download="photoguard-demo-redacted.png"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>下载 PNG</a>
+              </div>
+              <p id="download-feedback" role="status"></p>
             </section>
           </div>
         </section>
-
-        <div class="sidebar">
-          <section id="detections" aria-labelledby="detections-title">
-            <header class="section-heading">
-              <h2 id="detections-title">检测结果</h2>
-              <span class="mock-label">模拟检测结果</span>
-            </header>
-            <p class="section-status detection-status" id="detection-status" role="status">正在加载模拟数据…</p>
-            <ul class="detection-list">
-              <li class="detection-group" data-category="face">
-                <h3 class="detection-row">
-                  <span class="category-icon category-face" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2m8 0h2a2 2 0 0 1 2 2v2m0 8v2a2 2 0 0 1-2 2h-2m-8 0H6a2 2 0 0 1-2-2v-2M9 10h.01M15 10h.01M9 15a4 4 0 0 0 6 0"/></svg>
-                  </span>
-                  <span>人脸</span>
-                  <span class="detection-count" aria-hidden="true"></span>
-                </h3>
-                <ul class="detection-items" aria-label="人脸检测项" hidden></ul>
-              </li>
-              <li class="detection-group" data-category="qr">
-                <h3 class="detection-row">
-                  <span class="category-icon category-qr" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M15 15h3v3h3v3m-6 0v-3m6-3v-1"/></svg>
-                  </span>
-                  <span>二维码</span>
-                  <span class="detection-count" aria-hidden="true"></span>
-                </h3>
-                <ul class="detection-items" aria-label="二维码检测项" hidden></ul>
-              </li>
-              <li class="detection-group" data-category="text">
-                <h3 class="detection-row">
-                  <span class="category-icon category-text" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2m8 0h2a2 2 0 0 1 2 2v2m0 8v2a2 2 0 0 1-2 2h-2m-8 0H6a2 2 0 0 1-2-2v-2M8 9h8m-4 0v6m-2 0h4"/></svg>
-                  </span>
-                  <span>敏感文字</span>
-                  <span class="detection-count" aria-hidden="true"></span>
-                </h3>
-                <ul class="detection-items" aria-label="敏感文字检测项" hidden></ul>
-              </li>
-            </ul>
-          </section>
-
-          <section id="controls" aria-labelledby="controls-title">
-            <header class="section-heading">
-              <h2 id="controls-title">用户操作</h2>
-            </header>
-            <fieldset class="controls" disabled>
-              <div class="control-field">
-                <label for="regions">区域选择</label>
-                <select id="regions"><option>暂无可选区域</option></select>
+        <section id="detections" aria-labelledby="detections-title">
+          <header class="section-heading">
+            <h2 id="detections-title">隐私区域</h2>
+            <span class="mock-label">模拟数据</span>
+          </header>
+          <p class="section-status detection-status">示例图</p>
+          <p id="local-status" class="section-status" hidden>本地照片仅供预览，暂无检测结果</p>
+          <p class="section-status" id="detection-status" role="status">正在加载模拟数据…</p>
+          <div class="selection-bar">
+            <span id="selection-count" role="status">已选择 0 个区域</span>
+            <button type="button" id="clear-selection" disabled>全部取消</button>
+          </div>
+          <ul class="detection-list">
+            <li class="detection-group" data-category="face">
+              <h3 class="detection-row">
+                <span class="category-icon category-face" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2m8 0h2a2 2 0 0 1 2 2v2m0 8v2a2 2 0 0 1-2 2h-2m-8 0H6a2 2 0 0 1-2-2v-2M9 10h.01M15 10h.01M9 15a4 4 0 0 0 6 0"/></svg>
+                </span>
+                <span>人脸</span>
+                <span class="detection-count" aria-hidden="true"></span>
+              </h3>
+              <ul class="detection-items" aria-label="人脸检测项" hidden></ul>
+            </li>
+            <li class="detection-group" data-category="qr">
+              <h3 class="detection-row">
+                <span class="category-icon category-qr" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M15 15h3v3h3v3m-6 0v-3m6-3v-1"/></svg>
+                </span>
+                <span>二维码</span>
+                <span class="detection-count" aria-hidden="true"></span>
+              </h3>
+              <ul class="detection-items" aria-label="二维码检测项" hidden></ul>
+            </li>
+            <li class="detection-group" data-category="text">
+              <h3 class="detection-row">
+                <span class="category-icon category-text" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2m8 0h2a2 2 0 0 1 2 2v2m0 8v2a2 2 0 0 1-2 2h-2m-8 0H6a2 2 0 0 1-2-2v-2M8 9h8m-4 0v6m-2 0h4"/></svg>
+                </span>
+                <span>敏感文字</span>
+                <span class="detection-count" aria-hidden="true"></span>
+              </h3>
+              <ul class="detection-items" aria-label="敏感文字检测项" hidden></ul>
+            </li>
+          </ul>
+        </section>
+        <section id="controls" aria-labelledby="controls-title">
+          <header class="section-heading">
+            <h2 id="controls-title">脱敏设置</h2>
+          </header>
+          <div class="feedback">
+            <p class="section-status" id="processing-status" role="status"></p>
+            <p id="selection-hint" class="section-status">请先在示例图或列表中选择区域。</p>
+          </div>
+          <fieldset class="controls" aria-label="脱敏参数" aria-describedby="config-note" disabled>
+            <div class="control-field">
+              <span class="sr-only" id="method-label">脱敏方式</span>
+              <div class="methods" id="redaction-method" role="radiogroup" aria-labelledby="method-label">
+                <label><input type="radio" name="method" value="solid" checked><i aria-hidden="true"></i>纯色遮挡</label>
+                <label><input type="radio" name="method" value="mosaic"><i aria-hidden="true"></i>马赛克</label>
+                <label><input type="radio" name="method" value="gaussian-blur"><i aria-hidden="true"></i>高斯模糊</label>
               </div>
-              <div class="control-field">
-                <label for="redaction-method">脱敏方式</label>
-                <select id="redaction-method"><option>暂不可选</option></select>
-              </div>
-            </fieldset>
-          </section>
-        </div>
+            </div>
+            <div class="control-field">
+              <label for="redaction-strength">脱敏强度
+                <output id="strength-value" for="redaction-strength">60</output>
+              </label>
+              <input type="range" id="redaction-strength" min="1" max="100" step="1" value="60">
+            </div>
+          </fieldset>
+          <p class="sr-only" id="config-note">仅对示例图模拟处理</p>
+          <button type="button" id="generate-result" aria-describedby="selection-hint config-note" disabled><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m10 3 2.5 7L20 13l-7.5 2.5L10 23l-2.5-7.5L1 13l6.5-3zM19 1v7m-3.5-3.5h7"/></svg>生成模拟结果</button>
+        </section>
       </div>
     </main>
   </body>
