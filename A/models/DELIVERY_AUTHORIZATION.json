@@ -1,0 +1,11 @@
+{
+  "authorization_basis": "User explicitly confirmed authorization to publicly redistribute these three frozen weights in this conversation",
+  "scope": [
+    "F4_dynamic.onnx",
+    "scrfd_10g.onnx",
+    "qr_v2.pt"
+  ],
+  "upstream_terms_unchanged": true,
+  "independent_new_upstream_permission_document_received": false,
+  "algorithm_and_thresholds_unchanged": true
+}

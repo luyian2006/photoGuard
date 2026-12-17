@@ -1,6 +1,8 @@
 # 模型获取、来源与许可核查（2026-12-17）
 
-本目录仅含说明与校验清单，不含权重。`manifest.json` 给出最终精确字节 SHA256、大小、原本地相对出处。`python -m tools.check_models` 实际核验 SHA、ONNX checker、网络输入输出和 QR 类别；缺失/坏权重会明确失败，不下载、不返回空假结果、不降级。
+本次用户明确确认三份冻结权重的公开再分发授权，现将 F4_dynamic.onnx、scrfd_10g.onnx、qr_v2.pt 纳入本目录。用户授权声明不改变上游许可条件；SCRFD仍限非商业研究，YOLO及数据相关条件仍适用。本次未独立取得新的上游授权凭证。下表中“当前不公开/不纳入公开包”为此前冻结审查记录，以本段的本次交付状态为准。
+
+`manifest.json` 给出最终精确字节 SHA256、大小、原本地相对出处。`python -m tools.check_models` 实际核验 SHA、ONNX checker、网络输入输出和 QR 类别；缺失/坏权重会明确失败，不下载、不返回空假结果、不降级。
 
 |用途|获取与来源|许可与发布边界|
 |---|---|---|
@@ -19,4 +21,4 @@ $env:PHOTOGUARD_QR_MODEL = 'D:/approved-models/qr_v2.pt'
 python -m tools.check_models
 ```
 
-也可按 manifest 的文件名放入 A/models/，由默认相对路径加载。不要把这些权重提交；本次实际结构核验见 `../docs/evidence/model_inventory.json`。只加载受控、SHA验证一致的 `.pt`，避免执行不可信 pickle。
+也可按 manifest 的文件名放入 A/models/，由默认相对路径加载。这三份冻结文件已按用户确认的授权纳入提交；其他权重仍不应提交；本次实际结构核验见 `../docs/evidence/model_inventory.json`。只加载受控、SHA验证一致的 `.pt`，避免执行不可信 pickle。

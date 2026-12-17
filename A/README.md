@@ -15,9 +15,9 @@ $py = Join-Path $PWD '.venv/Scripts/python.exe'
 if ($LASTEXITCODE -ne 0) { throw '依赖安装失败' }
 & $py -m pip check
 # 从受控交付获取三份权重后填写位置，也可放入 models/ 对应文件名。
-$env:PHOTOGUARD_YUNET_MODEL = Read-Host 'F4_dynamic.onnx 路径'
-$env:PHOTOGUARD_SCRFD_MODEL = Read-Host 'scrfd_10g.onnx 路径'
-$env:PHOTOGUARD_QR_MODEL = Read-Host 'qr_v2.pt 路径'
+$env:PHOTOGUARD_YUNET_MODEL = Join-Path $PWD 'models/F4_dynamic.onnx'
+$env:PHOTOGUARD_SCRFD_MODEL = Join-Path $PWD 'models/scrfd_10g.onnx'
+$env:PHOTOGUARD_QR_MODEL = Join-Path $PWD 'models/qr_v2.pt'
 $env:PYTHONPATH = "$PWD"
 & $py -m tools.check_models
 & $py -m unittest discover -s tests -v
@@ -29,7 +29,7 @@ $env:PYTHONPATH = "$PWD"
 
 `requirements.txt` 固定直接依赖；`requirements.lock.txt` 固定实测的完整依赖。本次在独立 `.venv` 通过 PyPI 实装，`include-system-site-packages=false`，没有借用历史训练包。安装与实测版本见 `docs/evidence/environment.json`、`pip_check.log`。Python 本身仍需系统安装，并非随包便携解释器。
 
-模型获取与校验详见 [models/README.md](models/README.md)。权重不在公开 A 包内；原本地交付暂存根的 `private_models/` 仅用于该机演示，不随仓库交付，禁止提交。换机器需由模型保管人提供确切字节的 F4 和 QR V2，无法取得时明确阻塞，不以原 2023mar 权重或 OpenCV 替代。
+模型获取与校验详见 [models/README.md](models/README.md)。三份冻结权重已按用户明确确认的授权纳入 `A/models/`，默认相对路径可直接加载；原本地交付暂存根的 `private_models/` 仅用于该机演示，不随仓库交付，禁止提交。换机器需由模型保管人提供确切字节的 F4 和 QR V2，无法取得时明确阻塞，不以原 2023mar 权重或 OpenCV 替代。
 
 ## 使用与预期输出
 

@@ -226,9 +226,13 @@ A/examples/multi_small_edge_occluded.png
 A/examples/qr.png
 A/examples/qr_fullframe_failure.png
 A/examples/qr_fullframe_failure_preview.png
+A/models/DELIVERY_AUTHORIZATION.json
+A/models/F4_dynamic.onnx
 A/models/LICENSE.YuNet
 A/models/README.md
 A/models/manifest.json
+A/models/qr_v2.pt
+A/models/scrfd_10g.onnx
 A/requirements.lock.txt
 A/requirements.txt
 A/tests/test_contract.py
