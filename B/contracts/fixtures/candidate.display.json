@@ -1,0 +1,21 @@
+{
+  "image": {
+    "width": 960,
+    "height": 400
+  },
+  "detections": [
+    {
+      "id": "T0001",
+      "category": "text",
+      "bbox": [
+        30,
+        60,
+        500,
+        110
+      ],
+      "text": "Email: demo@example.com",
+      "detectionType": "电子邮箱",
+      "matchReason": "邮箱格式候选"
+    }
+  ]
+}

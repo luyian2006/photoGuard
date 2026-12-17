@@ -23,3 +23,9 @@ python -m venv .venv
 ```
 
 [首页](http://127.0.0.1:8000/) · [健康检查](http://127.0.0.1:8000/health) · [模拟检测接口](http://127.0.0.1:8000/api/mock/detections)
+
+## B 联调交付
+
+C 可先使用 [B 接口交付入口](B/API.md) 与 [无模型联调素材](B/contracts/README.md)，无需等待人工标注或安装 OCR 依赖。
+
+见 [B 运行说明](B/README.md)、[B→C 衔接](B/docs/C_HANDOFF.md)及 [Python 兼容性评估](B/docs/PYTHON_COMPATIBILITY.md)。B 已验证的解释器为 Python 3.11，C 的 3.13 环境尚未完成共同依赖和真实 OCR 验收。

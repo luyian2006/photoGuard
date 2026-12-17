@@ -1,0 +1,50 @@
+{
+  "contract_version": "1.0",
+  "rule_version": "2.0.0",
+  "notice": "Fictional hand-authored fixtures; not model output or evaluation evidence.",
+  "cases": {
+    "candidate": {
+      "display": "candidate.display.json",
+      "regions": "candidate.regions.json",
+      "image": "candidate.svg"
+    },
+    "mixed": {
+      "display": "mixed.display.json",
+      "regions": "mixed.regions.json",
+      "image": "mixed.svg"
+    },
+    "separate_name": {
+      "display": "separate_name.display.json",
+      "regions": "separate_name.regions.json",
+      "image": "separate_name.svg"
+    },
+    "ordinary": {
+      "display": "ordinary.display.json",
+      "regions": "ordinary.regions.json",
+      "image": "ordinary.svg"
+    },
+    "no_text": {
+      "display": "no_text.display.json",
+      "regions": "no_text.regions.json",
+      "image": "no_text.svg"
+    },
+    "invalid_image": {
+      "error": {
+        "code": "INVALID_IMAGE",
+        "message": "模拟：图像格式非法"
+      }
+    },
+    "model_unavailable": {
+      "error": {
+        "code": "MODEL_UNAVAILABLE",
+        "message": "模拟：模型未就绪"
+      }
+    },
+    "ocr_failed": {
+      "error": {
+        "code": "OCR_FAILED",
+        "message": "模拟：文字识别失败"
+      }
+    }
+  }
+}

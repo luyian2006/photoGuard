@@ -1,0 +1,70 @@
+[
+  {
+    "id": "T0001",
+    "category": "text",
+    "bbox": [
+      30,
+      60,
+      500,
+      110
+    ],
+    "corners": [
+      [
+        30,
+        60
+      ],
+      [
+        500,
+        60
+      ],
+      [
+        500,
+        110
+      ],
+      [
+        30,
+        110
+      ]
+    ],
+    "text": "Welcome to PhotoGuard",
+    "confidence": 0.95,
+    "source": "fictional_fixture",
+    "hits": [],
+    "sensitive_type": null,
+    "rule_version": "2.0.0"
+  },
+  {
+    "id": "T0002",
+    "category": "text",
+    "bbox": [
+      30,
+      160,
+      500,
+      210
+    ],
+    "corners": [
+      [
+        30,
+        160
+      ],
+      [
+        500,
+        160
+      ],
+      [
+        500,
+        210
+      ],
+      [
+        30,
+        210
+      ]
+    ],
+    "text": "商品型号：PG-DEMO-42",
+    "confidence": 0.95,
+    "source": "fictional_fixture",
+    "hits": [],
+    "sensitive_type": null,
+    "rule_version": "2.0.0"
+  }
+]

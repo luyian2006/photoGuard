@@ -1,0 +1,34 @@
+{
+  "image": {
+    "width": 960,
+    "height": 400
+  },
+  "detections": [
+    {
+      "id": "T0001",
+      "category": "text",
+      "bbox": [
+        30,
+        60,
+        900,
+        110
+      ],
+      "text": "邮箱：demo@example.com 手机：13800138000",
+      "detectionType": "手机号、电子邮箱",
+      "matchReason": "中国大陆手机号格式候选；邮箱格式候选"
+    },
+    {
+      "id": "T0002",
+      "category": "text",
+      "bbox": [
+        30,
+        160,
+        300,
+        210
+      ],
+      "text": "姓名：张三",
+      "detectionType": "姓名",
+      "matchReason": "字段标签及内容格式候选（不保证隐私判断正确）"
+    }
+  ]
+}

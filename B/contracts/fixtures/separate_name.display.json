@@ -1,0 +1,21 @@
+{
+  "image": {
+    "width": 960,
+    "height": 400
+  },
+  "detections": [
+    {
+      "id": "T0002",
+      "category": "text",
+      "bbox": [
+        130,
+        60,
+        210,
+        100
+      ],
+      "text": "张三",
+      "detectionType": "姓名",
+      "matchReason": "同一行左侧字段标签及内容格式候选"
+    }
+  ]
+}
