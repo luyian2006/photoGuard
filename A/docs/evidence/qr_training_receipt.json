@@ -1,0 +1,14 @@
+{
+  "name": "zvz_v8n_hardneg_v2",
+  "pid": 35500,
+  "action": "train",
+  "state": "completed",
+  "started_utc": "2026-12-15T05:01:48.453203+00:00",
+  "resume_from": null,
+  "initial_best_sha256": "5d61d94e583daa10f62a4e00983fdf84ff7e79647e5330ba778feabf309cfc27",
+  "review_confirmation_sha256": "1feb7ddb2bb9a80df4d2d61b62cf64c2189288d950e26d5567270c0ddba6aca9",
+  "best_sha256": "0e5d6947ffb759b5a4a82472779cd3f8cf8bfbb450e1cf4956af6d53829803d4",
+  "last_sha256": "68188607287308f1bbb0f0b1d96e7131267922232b73eb02026757f0ad784560",
+  "last_completed_epoch": 16,
+  "ended_utc": "2026-12-15T05:19:34.596238+00:00"
+}

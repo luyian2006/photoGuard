@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "source_zip_sha256": "dd196bd7902c0c88c087e489ada18998d8cf1b0e02dd2cbb437f11a699265e08",
+  "source_members_verified": 241,
+  "relative_links_verified": 77,
+  "scope": "A/** plus four week A.md only",
+  "release_status": "BLOCKED pending team license decision; local commit only",
+  "no_models_or_real_photos": true
+}

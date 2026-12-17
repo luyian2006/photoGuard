@@ -1,0 +1,9 @@
+{
+  "image": {
+    "width": 320,
+    "height": 240,
+    "coordinate_space": "EXIF-corrected original image",
+    "bbox_format": "[x1, y1, x2, y2)"
+  },
+  "detections": []
+}

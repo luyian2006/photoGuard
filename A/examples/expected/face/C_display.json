@@ -1,0 +1,21 @@
+{
+  "image": {
+    "width": 260,
+    "height": 320,
+    "coordinate_space": "EXIF-corrected original image",
+    "bbox_format": "[x1, y1, x2, y2)"
+  },
+  "detections": [
+    {
+      "id": "F001",
+      "category": "face",
+      "bbox": [
+        35,
+        38,
+        228,
+        290
+      ],
+      "confidence": 0.8447299599647522
+    }
+  ]
+}

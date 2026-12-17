@@ -1,0 +1,20 @@
+{
+  "yunet": {
+    "file": "F4_dynamic.onnx",
+    "sha256": "4e108f67666a3af5bdc4b7e5bf44e18f19b030a5f4b4f988d0ea996413481a4c",
+    "bytes": 337820,
+    "source_path": "experiments/face_detection/outputs/evaluation/models/F4_dynamic.onnx"
+  },
+  "scrfd": {
+    "file": "scrfd_10g.onnx",
+    "sha256": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+    "bytes": 16923827,
+    "source_path": "experiments/face_detection/outputs/f7/model/scrfd_10g.onnx"
+  },
+  "qr": {
+    "file": "qr_v2.pt",
+    "sha256": "0e5d6947ffb759b5a4a82472779cd3f8cf8bfbb450e1cf4956af6d53829803d4",
+    "bytes": 6243825,
+    "source_path": "experiments/qr_detection/runs/zvz_v8n_hardneg_v2/weights/best.pt"
+  }
+}

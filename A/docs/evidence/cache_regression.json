@@ -1,0 +1,770 @@
+{
+  "inference_scope": "3 face images; 3 QR images, twice each for internal raw/output parity; no full inference",
+  "regression": [
+    {
+      "kind": "face",
+      "sample": 0,
+      "boxes": 3,
+      "max_abs_error": 0.0,
+      "ms": 8951.133700000355,
+      "status": "PASS"
+    },
+    {
+      "kind": "face",
+      "sample": 1,
+      "boxes": 6,
+      "max_abs_error": 0.0,
+      "ms": 10205.729600013,
+      "status": "PASS"
+    },
+    {
+      "kind": "face",
+      "sample": 2,
+      "boxes": 629,
+      "max_abs_error": 0.0,
+      "ms": 17281.187400018098,
+      "status": "PASS"
+    },
+    {
+      "kind": "qr",
+      "sample": 0,
+      "boxes": 1,
+      "status": "PASS"
+    },
+    {
+      "kind": "qr",
+      "sample": 1,
+      "boxes": 2,
+      "status": "PASS"
+    },
+    {
+      "kind": "qr",
+      "sample": 2,
+      "boxes": 1,
+      "status": "PASS"
+    }
+  ],
+  "coverage_scope": "first 24 frozen dev images, cached boxes only; rasterized GT floor/ceil; not detection Recall",
+  "coverage": [
+    {
+      "sample": 0,
+      "expand": 0,
+      "gt": 1,
+      "coverage_sum": 0.9830508474576272,
+      "coverage95": 1,
+      "coverage_full": 0,
+      "mask_pixels": 45959,
+      "image_pixels": 1572864
+    },
+    {
+      "sample": 0,
+      "expand": 4,
+      "gt": 1,
+      "coverage_sum": 1.0,
+      "coverage95": 1,
+      "coverage_full": 1,
+      "mask_pixels": 50415,
+      "image_pixels": 1572864
+    },
+    {
+      "sample": 0,
+      "expand": 8,
+      "gt": 1,
+      "coverage_sum": 1.0,
+      "coverage95": 1,
+      "coverage_full": 1,
+      "mask_pixels": 55071,
+      "image_pixels": 1572864
+    },
+    {
+      "sample": 1,
+      "expand": 0,
+      "gt": 2,
+      "coverage_sum": 1.9870337995337994,
+      "coverage95": 2,
+      "coverage_full": 1,
+      "mask_pixels": 24224,
+      "image_pixels": 786432
+    },
+    {
+      "sample": 1,
+      "expand": 4,
+      "gt": 2,
+      "coverage_sum": 2.0,
+      "coverage95": 2,
+      "coverage_full": 2,
+      "mask_pixels": 27758,
+      "image_pixels": 786432
+    },
+    {
+      "sample": 1,
+      "expand": 8,
+      "gt": 2,
+      "coverage_sum": 2.0,
+      "coverage95": 2,
+      "coverage_full": 2,
+      "mask_pixels": 31491,
+      "image_pixels": 786432
+    },
+    {
+      "sample": 2,
+      "expand": 0,
+      "gt": 290,
+      "coverage_sum": 255.7402418007931,
+      "coverage95": 167,
+      "coverage_full": 155,
+      "mask_pixels": 68329,
+      "image_pixels": 697344
+    },
+    {
+      "sample": 2,
+      "expand": 4,
+      "gt": 290,
+      "coverage_sum": 274.4127438542424,
+      "coverage95": 267,
+      "coverage_full": 267,
+      "mask_pixels": 136181,
+      "image_pixels": 697344
+    },
+    {
+      "sample": 2,
+      "expand": 8,
+      "gt": 290,
+      "coverage_sum": 278.35832313568164,
+      "coverage95": 274,
+      "coverage_full": 272,
+      "mask_pixels": 210439,
+      "image_pixels": 697344
+    },
+    {
+      "sample": 3,
+      "expand": 0,
+      "gt": 6,
+      "coverage_sum": 5.966666666666667,
+      "coverage95": 6,
+      "coverage_full": 5,
+      "mask_pixels": 87164,
+      "image_pixels": 839680
+    },
+    {
+      "sample": 3,
+      "expand": 4,
+      "gt": 6,
+      "coverage_sum": 6.0,
+      "coverage95": 6,
+      "coverage_full": 6,
+      "mask_pixels": 99006,
+      "image_pixels": 839680
+    },
+    {
+      "sample": 3,
+      "expand": 8,
+      "gt": 6,
+      "coverage_sum": 6.0,
+      "coverage95": 6,
+      "coverage_full": 6,
+      "mask_pixels": 111449,
+      "image_pixels": 839680
+    },
+    {
+      "sample": 4,
+      "expand": 0,
+      "gt": 7,
+      "coverage_sum": 6.355969459657316,
+      "coverage95": 3,
+      "coverage_full": 0,
+      "mask_pixels": 19949,
+      "image_pixels": 786432
+    },
+    {
+      "sample": 4,
+      "expand": 4,
+      "gt": 7,
+      "coverage_sum": 6.906696193361433,
+      "coverage95": 6,
+      "coverage_full": 5,
+      "mask_pixels": 26229,
+      "image_pixels": 786432
+    },
+    {
+      "sample": 4,
+      "expand": 8,
+      "gt": 7,
+      "coverage_sum": 7.0,
+      "coverage95": 7,
+      "coverage_full": 7,
+      "mask_pixels": 33206,
+      "image_pixels": 786432
+    },
+    {
+      "sample": 5,
+      "expand": 0,
+      "gt": 1,
+      "coverage_sum": 1.0,
+      "coverage95": 1,
+      "coverage_full": 1,
+      "mask_pixels": 1566,
+      "image_pixels": 635904
+    },
+    {
+      "sample": 5,
+      "expand": 4,
+      "gt": 1,
+      "coverage_sum": 1.0,
+      "coverage95": 1,
+      "coverage_full": 1,
+      "mask_pixels": 2251,
+      "image_pixels": 635904
+    },
+    {
+      "sample": 5,
+      "expand": 8,
+      "gt": 1,
+      "coverage_sum": 1.0,
+      "coverage95": 1,
+      "coverage_full": 1,
+      "mask_pixels": 3036,
+      "image_pixels": 635904
+    },
+    {
+      "sample": 6,
+      "expand": 0,
+      "gt": 1,
+      "coverage_sum": 0.9989130434782608,
+      "coverage95": 1,
+      "coverage_full": 0,
+      "mask_pixels": 32534,
+      "image_pixels": 1576960
+    },
+    {
+      "sample": 6,
+      "expand": 4,
+      "gt": 1,
+      "coverage_sum": 1.0,
+      "coverage95": 1,
+      "coverage_full": 1,
+      "mask_pixels": 35469,
+      "image_pixels": 1576960
+    },
+    {
+      "sample": 6,
+      "expand": 8,
+      "gt": 1,
+      "coverage_sum": 1.0,
+      "coverage95": 1,
+      "coverage_full": 1,
+      "mask_pixels": 38502,
+      "image_pixels": 1576960
+    },
+    {
+      "sample": 7,
+      "expand": 0,
+      "gt": 19,
+      "coverage_sum": 18.419291454159875,
+      "coverage95": 14,
+      "coverage_full": 12,
+      "mask_pixels": 6924,
+      "image_pixels": 786432
+    },
+    {
+      "sample": 7,
+      "expand": 4,
+      "gt": 19,
+      "coverage_sum": 19.0,
+      "coverage95": 19,
+      "coverage_full": 19,
+      "mask_pixels": 14626,
+      "image_pixels": 786432
+    },
+    {
+      "sample": 7,
+      "expand": 8,
+      "gt": 19,
+      "coverage_sum": 19.0,
+      "coverage95": 19,
+      "coverage_full": 19,
+      "mask_pixels": 24123,
+      "image_pixels": 786432
+    },
+    {
+      "sample": 8,
+      "expand": 0,
+      "gt": 8,
+      "coverage_sum": 7.477797360209641,
+      "coverage95": 5,
+      "coverage_full": 4,
+      "mask_pixels": 6218,
+      "image_pixels": 898048
+    },
+    {
+      "sample": 8,
+      "expand": 4,
+      "gt": 8,
+      "coverage_sum": 7.961538461538462,
+      "coverage95": 8,
+      "coverage_full": 7,
+      "mask_pixels": 10652,
+      "image_pixels": 898048
+    },
+    {
+      "sample": 8,
+      "expand": 8,
+      "gt": 8,
+      "coverage_sum": 8.0,
+      "coverage95": 8,
+      "coverage_full": 8,
+      "mask_pixels": 15922,
+      "image_pixels": 898048
+    },
+    {
+      "sample": 9,
+      "expand": 0,
+      "gt": 7,
+      "coverage_sum": 6.576353567184715,
+      "coverage95": 3,
+      "coverage_full": 0,
+      "mask_pixels": 30252,
+      "image_pixels": 720896
+    },
+    {
+      "sample": 9,
+      "expand": 4,
+      "gt": 7,
+      "coverage_sum": 6.961941053343812,
+      "coverage95": 7,
+      "coverage_full": 5,
+      "mask_pixels": 37374,
+      "image_pixels": 720896
+    },
+    {
+      "sample": 9,
+      "expand": 8,
+      "gt": 7,
+      "coverage_sum": 7.0,
+      "coverage95": 7,
+      "coverage_full": 7,
+      "mask_pixels": 45057,
+      "image_pixels": 720896
+    },
+    {
+      "sample": 10,
+      "expand": 0,
+      "gt": 15,
+      "coverage_sum": 13.286712810640998,
+      "coverage95": 4,
+      "coverage_full": 0,
+      "mask_pixels": 5553,
+      "image_pixels": 700416
+    },
+    {
+      "sample": 10,
+      "expand": 4,
+      "gt": 15,
+      "coverage_sum": 15.0,
+      "coverage95": 15,
+      "coverage_full": 15,
+      "mask_pixels": 11300,
+      "image_pixels": 700416
+    },
+    {
+      "sample": 10,
+      "expand": 8,
+      "gt": 15,
+      "coverage_sum": 15.0,
+      "coverage95": 15,
+      "coverage_full": 15,
+      "mask_pixels": 18735,
+      "image_pixels": 700416
+    },
+    {
+      "sample": 11,
+      "expand": 0,
+      "gt": 7,
+      "coverage_sum": 6.346606334841629,
+      "coverage95": 2,
+      "coverage_full": 2,
+      "mask_pixels": 8516,
+      "image_pixels": 642048
+    },
+    {
+      "sample": 11,
+      "expand": 4,
+      "gt": 7,
+      "coverage_sum": 7.0,
+      "coverage95": 7,
+      "coverage_full": 7,
+      "mask_pixels": 11785,
+      "image_pixels": 642048
+    },
+    {
+      "sample": 11,
+      "expand": 8,
+      "gt": 7,
+      "coverage_sum": 7.0,
+      "coverage95": 7,
+      "coverage_full": 7,
+      "mask_pixels": 15848,
+      "image_pixels": 642048
+    },
+    {
+      "sample": 12,
+      "expand": 0,
+      "gt": 1,
+      "coverage_sum": 0.9339755639097744,
+      "coverage95": 0,
+      "coverage_full": 0,
+      "mask_pixels": 34120,
+      "image_pixels": 786432
+    },
+    {
+      "sample": 12,
+      "expand": 4,
+      "gt": 1,
+      "coverage_sum": 0.9820253759398496,
+      "coverage95": 1,
+      "coverage_full": 0,
+      "mask_pixels": 38538,
+      "image_pixels": 786432
+    },
+    {
+      "sample": 12,
+      "expand": 8,
+      "gt": 1,
+      "coverage_sum": 1.0,
+      "coverage95": 1,
+      "coverage_full": 1,
+      "mask_pixels": 42755,
+      "image_pixels": 786432
+    },
+    {
+      "sample": 13,
+      "expand": 0,
+      "gt": 3,
+      "coverage_sum": 3.0,
+      "coverage95": 3,
+      "coverage_full": 3,
+      "mask_pixels": 233068,
+      "image_pixels": 1468416
+    },
+    {
+      "sample": 13,
+      "expand": 4,
+      "gt": 3,
+      "coverage_sum": 3.0,
+      "coverage95": 3,
+      "coverage_full": 3,
+      "mask_pixels": 246615,
+      "image_pixels": 1468416
+    },
+    {
+      "sample": 13,
+      "expand": 8,
+      "gt": 3,
+      "coverage_sum": 3.0,
+      "coverage95": 3,
+      "coverage_full": 3,
+      "mask_pixels": 260453,
+      "image_pixels": 1468416
+    },
+    {
+      "sample": 14,
+      "expand": 0,
+      "gt": 16,
+      "coverage_sum": 15.351990105093652,
+      "coverage95": 13,
+      "coverage_full": 8,
+      "mask_pixels": 13894,
+      "image_pixels": 702464
+    },
+    {
+      "sample": 14,
+      "expand": 4,
+      "gt": 16,
+      "coverage_sum": 16.0,
+      "coverage95": 16,
+      "coverage_full": 16,
+      "mask_pixels": 21860,
+      "image_pixels": 702464
+    },
+    {
+      "sample": 14,
+      "expand": 8,
+      "gt": 16,
+      "coverage_sum": 16.0,
+      "coverage95": 16,
+      "coverage_full": 16,
+      "mask_pixels": 31568,
+      "image_pixels": 702464
+    },
+    {
+      "sample": 15,
+      "expand": 0,
+      "gt": 83,
+      "coverage_sum": 79.37708030946808,
+      "coverage95": 61,
+      "coverage_full": 54,
+      "mask_pixels": 35278,
+      "image_pixels": 786432
+    },
+    {
+      "sample": 15,
+      "expand": 4,
+      "gt": 83,
+      "coverage_sum": 82.38971090828676,
+      "coverage95": 81,
+      "coverage_full": 81,
+      "mask_pixels": 62124,
+      "image_pixels": 786432
+    },
+    {
+      "sample": 15,
+      "expand": 8,
+      "gt": 83,
+      "coverage_sum": 82.92481203007519,
+      "coverage95": 82,
+      "coverage_full": 82,
+      "mask_pixels": 91114,
+      "image_pixels": 786432
+    },
+    {
+      "sample": 16,
+      "expand": 0,
+      "gt": 3,
+      "coverage_sum": 2.7326504394541153,
+      "coverage95": 2,
+      "coverage_full": 0,
+      "mask_pixels": 102409,
+      "image_pixels": 755712
+    },
+    {
+      "sample": 16,
+      "expand": 4,
+      "gt": 3,
+      "coverage_sum": 2.9065460809646857,
+      "coverage95": 2,
+      "coverage_full": 2,
+      "mask_pixels": 126656,
+      "image_pixels": 755712
+    },
+    {
+      "sample": 16,
+      "expand": 8,
+      "gt": 3,
+      "coverage_sum": 2.9905254091300604,
+      "coverage95": 3,
+      "coverage_full": 2,
+      "mask_pixels": 153128,
+      "image_pixels": 755712
+    },
+    {
+      "sample": 17,
+      "expand": 0,
+      "gt": 2,
+      "coverage_sum": 1.9482758620689655,
+      "coverage95": 1,
+      "coverage_full": 1,
+      "mask_pixels": 6201,
+      "image_pixels": 939008
+    },
+    {
+      "sample": 17,
+      "expand": 4,
+      "gt": 2,
+      "coverage_sum": 2.0,
+      "coverage95": 2,
+      "coverage_full": 2,
+      "mask_pixels": 8839,
+      "image_pixels": 939008
+    },
+    {
+      "sample": 17,
+      "expand": 8,
+      "gt": 2,
+      "coverage_sum": 2.0,
+      "coverage95": 2,
+      "coverage_full": 2,
+      "mask_pixels": 11874,
+      "image_pixels": 939008
+    },
+    {
+      "sample": 18,
+      "expand": 0,
+      "gt": 42,
+      "coverage_sum": 38.8707313670162,
+      "coverage95": 27,
+      "coverage_full": 25,
+      "mask_pixels": 11991,
+      "image_pixels": 663552
+    },
+    {
+      "sample": 18,
+      "expand": 4,
+      "gt": 42,
+      "coverage_sum": 41.029761904761905,
+      "coverage95": 40,
+      "coverage_full": 40,
+      "mask_pixels": 26506,
+      "image_pixels": 663552
+    },
+    {
+      "sample": 18,
+      "expand": 8,
+      "gt": 42,
+      "coverage_sum": 41.90972222222222,
+      "coverage95": 41,
+      "coverage_full": 41,
+      "mask_pixels": 43848,
+      "image_pixels": 663552
+    },
+    {
+      "sample": 19,
+      "expand": 0,
+      "gt": 7,
+      "coverage_sum": 6.205719795064967,
+      "coverage95": 3,
+      "coverage_full": 3,
+      "mask_pixels": 2806,
+      "image_pixels": 700416
+    },
+    {
+      "sample": 19,
+      "expand": 4,
+      "gt": 7,
+      "coverage_sum": 6.981132075471698,
+      "coverage95": 7,
+      "coverage_full": 6,
+      "mask_pixels": 4980,
+      "image_pixels": 700416
+    },
+    {
+      "sample": 19,
+      "expand": 8,
+      "gt": 7,
+      "coverage_sum": 7.0,
+      "coverage95": 7,
+      "coverage_full": 7,
+      "mask_pixels": 7853,
+      "image_pixels": 700416
+    },
+    {
+      "sample": 20,
+      "expand": 0,
+      "gt": 2,
+      "coverage_sum": 1.938487238108796,
+      "coverage95": 2,
+      "coverage_full": 0,
+      "mask_pixels": 51788,
+      "image_pixels": 1129472
+    },
+    {
+      "sample": 20,
+      "expand": 4,
+      "gt": 2,
+      "coverage_sum": 1.9998695028056896,
+      "coverage95": 2,
+      "coverage_full": 1,
+      "mask_pixels": 57185,
+      "image_pixels": 1129472
+    },
+    {
+      "sample": 20,
+      "expand": 8,
+      "gt": 2,
+      "coverage_sum": 2.0,
+      "coverage95": 2,
+      "coverage_full": 2,
+      "mask_pixels": 62874,
+      "image_pixels": 1129472
+    },
+    {
+      "sample": 21,
+      "expand": 0,
+      "gt": 122,
+      "coverage_sum": 55.008401048842224,
+      "coverage95": 38,
+      "coverage_full": 31,
+      "mask_pixels": 8670,
+      "image_pixels": 699392
+    },
+    {
+      "sample": 21,
+      "expand": 4,
+      "gt": 122,
+      "coverage_sum": 76.54793083900226,
+      "coverage95": 63,
+      "coverage_full": 60,
+      "mask_pixels": 20510,
+      "image_pixels": 699392
+    },
+    {
+      "sample": 21,
+      "expand": 8,
+      "gt": 122,
+      "coverage_sum": 94.02528817082388,
+      "coverage95": 86,
+      "coverage_full": 85,
+      "mask_pixels": 33484,
+      "image_pixels": 699392
+    },
+    {
+      "sample": 22,
+      "expand": 0,
+      "gt": 10,
+      "coverage_sum": 9.739315892865768,
+      "coverage95": 8,
+      "coverage_full": 4,
+      "mask_pixels": 41161,
+      "image_pixels": 794624
+    },
+    {
+      "sample": 22,
+      "expand": 4,
+      "gt": 10,
+      "coverage_sum": 9.96263843251795,
+      "coverage95": 10,
+      "coverage_full": 9,
+      "mask_pixels": 49904,
+      "image_pixels": 794624
+    },
+    {
+      "sample": 22,
+      "expand": 8,
+      "gt": 10,
+      "coverage_sum": 10.0,
+      "coverage95": 10,
+      "coverage_full": 10,
+      "mask_pixels": 58973,
+      "image_pixels": 794624
+    },
+    {
+      "sample": 23,
+      "expand": 0,
+      "gt": 10,
+      "coverage_sum": 7.900945662088993,
+      "coverage95": 7,
+      "coverage_full": 5,
+      "mask_pixels": 24745,
+      "image_pixels": 699392
+    },
+    {
+      "sample": 23,
+      "expand": 4,
+      "gt": 10,
+      "coverage_sum": 8.0,
+      "coverage95": 8,
+      "coverage_full": 8,
+      "mask_pixels": 30814,
+      "image_pixels": 699392
+    },
+    {
+      "sample": 23,
+      "expand": 8,
+      "gt": 10,
+      "coverage_sum": 8.0,
+      "coverage95": 8,
+      "coverage_full": 8,
+      "mask_pixels": 36883,
+      "image_pixels": 699392
+    }
+  ]
+}

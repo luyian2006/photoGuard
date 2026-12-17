@@ -1,0 +1,171 @@
+{
+  "input": "examples/exif.jpg",
+  "image": {
+    "width": 640,
+    "height": 900,
+    "coordinate_space": "EXIF-corrected original image",
+    "bbox_format": "[x1, y1, x2, y2)"
+  },
+  "detectors": {
+    "face": "F7 B_F4 .50 + SCRFD-10G BN KPS .30",
+    "score_threshold": 0.5,
+    "nms_threshold": 0.3,
+    "qr": "YOLOv8n V2 .025; bbox fallback",
+    "opencv": "4.14.0"
+  },
+  "qr_diagnostics": {
+    "detector": "YOLOv8n V2 .025; bbox fallback",
+    "total_ms": 346.31110000191256,
+    "rectangle_fallback": true
+  },
+  "counts": {
+    "face": 0,
+    "qr": 5
+  },
+  "regions": [
+    {
+      "category": "qr",
+      "bbox": [
+        118,
+        441,
+        571,
+        779
+      ],
+      "confidence": null,
+      "corners": [],
+      "geometry": "bbox_fallback",
+      "source": "full_image",
+      "sources": [
+        {
+          "source": "full_image",
+          "window": [
+            0,
+            0,
+            640,
+            900
+          ]
+        }
+      ],
+      "id": "Q001"
+    },
+    {
+      "category": "qr",
+      "bbox": [
+        150,
+        465,
+        465,
+        739
+      ],
+      "confidence": null,
+      "corners": [],
+      "geometry": "bbox_fallback",
+      "source": "full_image",
+      "sources": [
+        {
+          "source": "full_image",
+          "window": [
+            0,
+            0,
+            640,
+            900
+          ]
+        }
+      ],
+      "id": "Q002"
+    },
+    {
+      "category": "qr",
+      "bbox": [
+        143,
+        521,
+        454,
+        840
+      ],
+      "confidence": null,
+      "corners": [],
+      "geometry": "bbox_fallback",
+      "source": "full_image",
+      "sources": [
+        {
+          "source": "full_image",
+          "window": [
+            0,
+            0,
+            640,
+            900
+          ]
+        }
+      ],
+      "id": "Q003"
+    },
+    {
+      "category": "qr",
+      "bbox": [
+        187,
+        542,
+        507,
+        831
+      ],
+      "confidence": null,
+      "corners": [],
+      "geometry": "bbox_fallback",
+      "source": "full_image",
+      "sources": [
+        {
+          "source": "full_image",
+          "window": [
+            0,
+            0,
+            640,
+            900
+          ]
+        }
+      ],
+      "id": "Q004"
+    },
+    {
+      "category": "qr",
+      "bbox": [
+        155,
+        631,
+        408,
+        830
+      ],
+      "confidence": null,
+      "corners": [],
+      "geometry": "bbox_fallback",
+      "source": "full_image",
+      "sources": [
+        {
+          "source": "full_image",
+          "window": [
+            0,
+            0,
+            640,
+            900
+          ]
+        }
+      ],
+      "id": "Q005"
+    }
+  ],
+  "selected_ids": [
+    "Q001",
+    "Q002",
+    "Q003",
+    "Q004",
+    "Q005"
+  ],
+  "method": "solid",
+  "strength": 60,
+  "expand_pixels": 4,
+  "mask_pixels": 181679,
+  "metadata_policy": "PNG encoded from fresh pixels; no source EXIF/GPS copied",
+  "output_files": [
+    "preview.png",
+    "mask.png",
+    "redacted.png",
+    "run.json",
+    "detections.json"
+  ]
+}

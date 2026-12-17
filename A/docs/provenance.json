@@ -1,0 +1,10 @@
+{
+  "experiments/face_detection/f6.py": "60f5616c19a181136ea95385ed7c159256c2baa6267420cb9c7b8d8ceecd14eb",
+  "experiments/face_detection/f7.py": "f777b3938832a36398dde6fc3c88254f3603f0137af0656abf613b9b299bbb77",
+  "experiments/face_detection/scrfd_detector.py": "f5747932687339140bb07e7e4aef052abfac9aec08306abdcb64a82955e397ed",
+  "experiments/face_detection/evaluation.py": "0ba4d76b8a639c8ed8c6fb6c36a62e712a1be8fd94ee236c3279ce21306fd0f1",
+  "experiments/face_detection/run_baseline.py": "8f83205cd38cf480a94a748cc92cce360e7cfbe795d6b5d467c66fe61c8664d1",
+  "experiments/qr_detection/evaluate_comparison.py": "27c5e5aef9b142e01b0b6f7c489c1974c95bb82ce6247ce67716fecc5eecd4ab",
+  "experiments/qr_detection/evaluate_qr_v2.py": "80f808e50a1f18c345ea4e363c871bcda9306937ef441d6b8fcac635c1ea7786",
+  "docs/API.md": "fc7ce4235949f4533158db921b40463b6e57790620a6ddf3dfb56d74232c1779"
+}

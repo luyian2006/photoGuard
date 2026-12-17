@@ -1,0 +1,4 @@
+Creating new Ultralytics Settings v0.0.6 file  
+View Ultralytics Settings with 'yolo settings' or at '<本机路径已移除>
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/quickstart/#ultralytics-settings.
+PASS frozen models integrity/architecture; new output: <STAGING>\A\outputs\check_models\20261217T045905566071Z_d9653f01

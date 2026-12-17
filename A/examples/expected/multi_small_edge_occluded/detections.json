@@ -1,0 +1,186 @@
+{
+  "input": "examples/multi_small_edge_occluded.png",
+  "image": {
+    "width": 1000,
+    "height": 720,
+    "coordinate_space": "EXIF-corrected original image",
+    "bbox_format": "[x1, y1, x2, y2)"
+  },
+  "detectors": {
+    "face": "F7 B_F4 .50 + SCRFD-10G BN KPS .30",
+    "score_threshold": 0.5,
+    "nms_threshold": 0.3,
+    "qr": "YOLOv8n V2 .025; bbox fallback",
+    "opencv": "4.14.0"
+  },
+  "qr_diagnostics": {
+    "detector": "YOLOv8n V2 .025; bbox fallback",
+    "total_ms": 285.74950000620447,
+    "rectangle_fallback": true
+  },
+  "counts": {
+    "face": 2,
+    "qr": 5
+  },
+  "regions": [
+    {
+      "category": "face",
+      "bbox": [
+        37,
+        35,
+        232,
+        297
+      ],
+      "confidence": 0.8709083795547485,
+      "detector_sources": [
+        {
+          "source": "A",
+          "score": 0.8709083795547485
+        }
+      ],
+      "id": "F001"
+    },
+    {
+      "category": "face",
+      "bbox": [
+        313,
+        413,
+        516,
+        672
+      ],
+      "confidence": 0.7906391024589539,
+      "detector_sources": [
+        {
+          "source": "A",
+          "score": 0.7906391024589539
+        }
+      ],
+      "id": "F002"
+    },
+    {
+      "category": "qr",
+      "bbox": [
+        665,
+        70,
+        915,
+        314
+      ],
+      "confidence": null,
+      "corners": [],
+      "geometry": "bbox_fallback",
+      "source": "full_image",
+      "sources": [
+        {
+          "source": "full_image",
+          "window": [
+            0,
+            0,
+            1000,
+            720
+          ]
+        }
+      ],
+      "id": "Q001"
+    },
+    {
+      "category": "qr",
+      "bbox": [
+        670,
+        158,
+        914,
+        312
+      ],
+      "confidence": null,
+      "corners": [],
+      "geometry": "bbox_fallback",
+      "source": "full_image",
+      "sources": [
+        {
+          "source": "full_image",
+          "window": [
+            0,
+            0,
+            1000,
+            720
+          ]
+        }
+      ],
+      "id": "Q002"
+    },
+    {
+      "category": "qr",
+      "bbox": [
+        649,
+        455,
+        764,
+        573
+      ],
+      "confidence": null,
+      "corners": [],
+      "geometry": "bbox_fallback",
+      "source": "full_image",
+      "sources": [
+        {
+          "source": "full_image",
+          "window": [
+            0,
+            0,
+            1000,
+            720
+          ]
+        }
+      ],
+      "id": "Q003"
+    },
+    {
+      "category": "qr",
+      "bbox": [
+        904,
+        604,
+        977,
+        680
+      ],
+      "confidence": null,
+      "corners": [],
+      "geometry": "bbox_fallback",
+      "source": "full_image",
+      "sources": [
+        {
+          "source": "full_image",
+          "window": [
+            0,
+            0,
+            1000,
+            720
+          ]
+        }
+      ],
+      "id": "Q004"
+    },
+    {
+      "category": "qr",
+      "bbox": [
+        906,
+        606,
+        960,
+        674
+      ],
+      "confidence": null,
+      "corners": [],
+      "geometry": "bbox_fallback",
+      "source": "full_image",
+      "sources": [
+        {
+          "source": "full_image",
+          "window": [
+            0,
+            0,
+            1000,
+            720
+          ]
+        }
+      ],
+      "id": "Q005"
+    }
+  ]
+}

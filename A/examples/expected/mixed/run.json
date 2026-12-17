@@ -1,0 +1,137 @@
+{
+  "input": "examples/mixed.png",
+  "image": {
+    "width": 900,
+    "height": 640,
+    "coordinate_space": "EXIF-corrected original image",
+    "bbox_format": "[x1, y1, x2, y2)"
+  },
+  "detectors": {
+    "face": "F7 B_F4 .50 + SCRFD-10G BN KPS .30",
+    "score_threshold": 0.5,
+    "nms_threshold": 0.3,
+    "qr": "YOLOv8n V2 .025; bbox fallback",
+    "opencv": "4.14.0"
+  },
+  "qr_diagnostics": {
+    "detector": "YOLOv8n V2 .025; bbox fallback",
+    "total_ms": 326.6971999837551,
+    "rectangle_fallback": true
+  },
+  "counts": {
+    "face": 1,
+    "qr": 3
+  },
+  "regions": [
+    {
+      "category": "face",
+      "bbox": [
+        63,
+        65,
+        260,
+        326
+      ],
+      "confidence": 0.7193450331687927,
+      "detector_sources": [
+        {
+          "source": "A",
+          "score": 0.7193450331687927
+        }
+      ],
+      "id": "F001"
+    },
+    {
+      "category": "qr",
+      "bbox": [
+        480,
+        116,
+        843,
+        417
+      ],
+      "confidence": null,
+      "corners": [],
+      "geometry": "bbox_fallback",
+      "source": "full_image",
+      "sources": [
+        {
+          "source": "full_image",
+          "window": [
+            0,
+            0,
+            900,
+            640
+          ]
+        }
+      ],
+      "id": "Q001"
+    },
+    {
+      "category": "qr",
+      "bbox": [
+        481,
+        123,
+        770,
+        360
+      ],
+      "confidence": null,
+      "corners": [],
+      "geometry": "bbox_fallback",
+      "source": "full_image",
+      "sources": [
+        {
+          "source": "full_image",
+          "window": [
+            0,
+            0,
+            900,
+            640
+          ]
+        }
+      ],
+      "id": "Q002"
+    },
+    {
+      "category": "qr",
+      "bbox": [
+        472,
+        167,
+        779,
+        488
+      ],
+      "confidence": null,
+      "corners": [],
+      "geometry": "bbox_fallback",
+      "source": "full_image",
+      "sources": [
+        {
+          "source": "full_image",
+          "window": [
+            0,
+            0,
+            900,
+            640
+          ]
+        }
+      ],
+      "id": "Q003"
+    }
+  ],
+  "selected_ids": [
+    "F001",
+    "Q001",
+    "Q002",
+    "Q003"
+  ],
+  "method": "solid",
+  "strength": 60,
+  "expand_pixels": 4,
+  "mask_pixels": 194153,
+  "metadata_policy": "PNG encoded from fresh pixels; no source EXIF/GPS copied",
+  "output_files": [
+    "preview.png",
+    "mask.png",
+    "redacted.png",
+    "run.json",
+    "detections.json"
+  ]
+}

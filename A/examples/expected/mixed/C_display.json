@@ -1,0 +1,54 @@
+{
+  "image": {
+    "width": 900,
+    "height": 640,
+    "coordinate_space": "EXIF-corrected original image",
+    "bbox_format": "[x1, y1, x2, y2)"
+  },
+  "detections": [
+    {
+      "id": "F001",
+      "category": "face",
+      "bbox": [
+        63,
+        65,
+        260,
+        326
+      ],
+      "confidence": 0.7193450331687927
+    },
+    {
+      "id": "Q001",
+      "category": "qr",
+      "bbox": [
+        480,
+        116,
+        843,
+        417
+      ],
+      "confidence": null
+    },
+    {
+      "id": "Q002",
+      "category": "qr",
+      "bbox": [
+        481,
+        123,
+        770,
+        360
+      ],
+      "confidence": null
+    },
+    {
+      "id": "Q003",
+      "category": "qr",
+      "bbox": [
+        472,
+        167,
+        779,
+        488
+      ],
+      "confidence": null
+    }
+  ]
+}
