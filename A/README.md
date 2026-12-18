@@ -1,5 +1,9 @@
 # PhotoGuard A 交付材料
 
+## 重复框修复（2026-12-18）
+
+2026-12-18 重复框修复：`detect_faces` / `detect_qr_codes` 在编号前增加几何合并，同一目标的重复候选只输出一个外包框；相应计数、JSON 和脱敏 Mask 同步更新。原始模型权重及 `detect_rows` 历史输出保持不变。当前对外输出已包含新后处理，旧冻结报告的精度指标与候选数量不能直接作为新版本指标。规则和复测结果见 [重复框修复说明](docs/DEDUPLICATION.md)。
+
 最终GitHub交付准备状态见 [提交状态与许可阻塞](docs/GITHUB_DELIVERY_STATUS.md)。本目录是可独立导入的 A 模块，冻结需求来自 main `55d2ed8fc4fff630baa4ed00ddb3240127d587ed`。验收见 [最终报告](docs/A_FINAL_DELIVERY_ACCEPTANCE.md)。未提交远程，未获得 C 正式联调确认。
 
 正式检测：YuNet B_F4 原图阈值 .50 + SCRFD-10G BN KPS 1280 阈值 .30，保持 F7 逐模型排序和坐标完全相同框去重。二维码 YOLOv8n V2 阈值 .025，先 .001 推理/NMS 后筛选，CPU FP32。只检测位置，不进行身份识别或二维码内容解码。旧 OpenCV 方法仅作为历史基线记入实验报告。

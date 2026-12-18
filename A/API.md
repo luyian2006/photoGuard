@@ -1,5 +1,7 @@
 # A 模块 Python 接口（冻结版）
 
+**2026-12-18 对外检测更新：** 下述函数签名不变，`detect_faces` 与 `detect_qr_codes` 现返回经 `geometry-union-v1` 合并后的区域。历史冻结数值不再代表此后处理版本；底层 `detect_rows` 仍保留原始候选。合并区域的 `bbox` 为组内外包框，新增 `merged_candidates` 表示组内候选数（单个候选可省略，按 1 解释）；人脸保留首个来源的 confidence，并汇总 detector_sources。`run` 新增 postprocessing 字段，二维码 diagnostics 新增合并前后计数。详见 [规则和复测](docs/DEDUPLICATION.md)。
+
 从项目根目录导入 `algorithms`；其他模块可将本目录作为导入根，不依赖CLI或新建pipeline。
 核心函数不访问网络、不解码二维码。以下是已实现接口，不是规划。
 

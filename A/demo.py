@@ -13,6 +13,7 @@ from algorithms.qr_detector import DETECTOR_NAME, detect_qr_codes
 from algorithms.regions import assign_ids
 from algorithms.visualization import draw_regions
 from algorithms.model_config import model_path
+from algorithms.deduplication import POLICY
 
 ROOT = Path(__file__).resolve().parent
 
@@ -71,6 +72,10 @@ def run(input_path, output_dir=ROOT / "outputs", selection="none", method="solid
                       "score_threshold": SCORE_THRESHOLD, "nms_threshold": NMS_THRESHOLD,
                       "qr": DETECTOR_NAME, "opencv": cv2.__version__},
         "qr_diagnostics": qr_diagnostics,
+        "postprocessing": {"policy": POLICY,
+                           "face_candidates_before_merge": sum(r.get("merged_candidates", 1) for r in faces),
+                           "qr_candidates_before_merge": sum(r.get("merged_candidates", 1) for r in codes),
+                           "box_policy": "union of grouped candidates; fixed-anchor grouping"},
         "counts": {"face": len(faces), "qr": len(codes)}, "regions": regions}
     output_dir.mkdir(parents=True, exist_ok=True)
     save_image(output_dir / "preview.png", draw_regions(image, regions))

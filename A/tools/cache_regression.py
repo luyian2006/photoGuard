@@ -7,6 +7,7 @@ from algorithms.qr_detector import detect_qr_codes,_load,NMS
 from algorithms.model_config import model_path
 from algorithms.regions import clip_bbox
 from algorithms.masks import build_mask
+from algorithms.deduplication import merge_duplicate_regions
 from algorithms import frozen_face as f
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--history',type=Path,required=True);ap.add_argument('--output',type=Path,required=True);args=ap.parse_args()
@@ -40,7 +41,10 @@ def main():
         path=Q/'data/zvz_real_512_v1'/r['image'];im=cv2.imdecode(np.fromfile(path,np.uint8),cv2.IMREAD_COLOR|cv2.IMREAD_IGNORE_ORIENTATION)
         ref=[v for v in r['methods']['yolo']['ap_predictions'] if v['score']>=.025]
         regions=detect_qr_codes(im)
-        assert [v['bbox'] for v in regions]==[clip_bbox(*v['xyxy'],im.shape[1],im.shape[0]) for v in ref]
+        expected = merge_duplicate_regions([
+            dict(category='qr', bbox=clip_bbox(*v['xyxy'],im.shape[1],im.shape[0]),
+                 confidence=None, corners=[]) for v in ref])
+        assert [v['bbox'] for v in regions]==[v['bbox'] for v in expected]
         raw=_load(model_path('qr')).predict(source=im,**NMS,conf=.001,device='cpu',verbose=False,save=False)[0].boxes.data.detach().cpu().numpy()
         raw=raw[raw[:,4]>=.025]
         np.testing.assert_allclose(raw[:,:5],np.array([v['raw_xyxy']+[v['score']] for v in ref]).reshape(-1,5),rtol=0,atol=1e-3)
