@@ -3,7 +3,7 @@ import argparse,json,sqlite3,zipfile,hashlib,time
 from pathlib import Path
 import cv2,numpy as np
 from algorithms.face_detector import detect_rows
-from algorithms.qr_detector import detect_qr_codes,_load,NMS
+from algorithms.qr_detector import detect_qr_codes,_load,NMS,structural_anchors
 from algorithms.model_config import model_path
 from algorithms.regions import clip_bbox
 from algorithms.masks import build_mask
@@ -43,7 +43,7 @@ def main():
         regions=detect_qr_codes(im)
         expected = merge_duplicate_regions([
             dict(category='qr', bbox=clip_bbox(*v['xyxy'],im.shape[1],im.shape[0]),
-                 confidence=None, corners=[]) for v in ref])
+                 confidence=None, corners=[]) for v in ref],qr_structural_anchors=structural_anchors(im) if len(ref)>1 else [])
         assert [v['bbox'] for v in regions]==[v['bbox'] for v in expected]
         raw=_load(model_path('qr')).predict(source=im,**NMS,conf=.001,device='cpu',verbose=False,save=False)[0].boxes.data.detach().cpu().numpy()
         raw=raw[raw[:,4]>=.025]

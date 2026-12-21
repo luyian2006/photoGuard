@@ -1,5 +1,11 @@
 # PhotoGuard A 交付材料
 
+## 旋转检测与低负载运行
+
+人脸默认依次检测 0/90/180/270°，将框映射回 EXIF 校正后的原图后合并；二维码采用完整框优先的包含式合并，必要时使用 OpenCV 定位结构辅助区分碎片和独立二维码，不解码内容。无需训练或新增模型。接口和限制见 [旋转修复说明](docs/ROTATION_SUPPORT.md)。
+
+推荐通过 `python -m tools.low_cpu --module demo --input examples/exif.jpg --output outputs/rotation_manual --all` 运行。该启动器只限制当前进程：单个逻辑 CPU、最低优先级和单线程数值库。少量真实推理验证命令是 `python -m tools.rotation_smoke`（默认仅正向、90° 两张合成样例，自动采用同样限制）。不要同时运行多个验证进程。
+
 ## 重复框修复（2026-12-18）
 
 2026-12-18 重复框修复：`detect_faces` / `detect_qr_codes` 在编号前增加几何合并，同一目标的重复候选只输出一个外包框；相应计数、JSON 和脱敏 Mask 同步更新。原始模型权重及 `detect_rows` 历史输出保持不变。当前对外输出已包含新后处理，旧冻结报告的精度指标与候选数量不能直接作为新版本指标。规则和复测结果见 [重复框修复说明](docs/DEDUPLICATION.md)。

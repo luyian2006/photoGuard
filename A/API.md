@@ -1,5 +1,7 @@
 # A 模块 Python 接口（冻结版）
 
+**当前旋转检测更新：** `detect_faces(image, model_path, *, rotations=(0,90,180,270))` 默认串行补检四个顺时针方向；输出框始终映射至 EXIF 校正原图，各条 detector_sources 新增 rotation_degrees。`rotations=(0,)` 可只跑一个方向；`detect_rows` 保留单方向原始输出。二维码采用 `geometry-union-v2`，diagnostics 新增 structural_anchor_boxes，仅作为几何合并证据，不解码内容、不独立新增检测目标。默认 OpenCV / PyTorch 线程为 1（可用 PHOTOGUARD_CPU_THREADS=1..4 设置），单核绑定和最低优先级须通过 tools.low_cpu 启动。旧冻结性能指标不适用于此更新。详见 [旋转修复说明](docs/ROTATION_SUPPORT.md)。
+
 **2026-12-18 对外检测更新：** 下述函数签名不变，`detect_faces` 与 `detect_qr_codes` 现返回经 `geometry-union-v1` 合并后的区域。历史冻结数值不再代表此后处理版本；底层 `detect_rows` 仍保留原始候选。合并区域的 `bbox` 为组内外包框，新增 `merged_candidates` 表示组内候选数（单个候选可省略，按 1 解释）；人脸保留首个来源的 confidence，并汇总 detector_sources。`run` 新增 postprocessing 字段，二维码 diagnostics 新增合并前后计数。详见 [规则和复测](docs/DEDUPLICATION.md)。
 
 从项目根目录导入 `algorithms`；其他模块可将本目录作为导入根，不依赖CLI或新建pipeline。
