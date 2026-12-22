@@ -41,6 +41,8 @@ regions = detector.detect(original_bgr)
 
 ## 规则
 
+实验候选已增加不依赖学校统一长度的学号字段识别：显式“学号 / Student ID”字段及唯一同行/同列值即可产生候选，学校正则仅作可选附加校验。使用与验证限制见 [STUDENT_CONTEXT.md](docs/STUDENT_CONTEXT.md)。下述 TextDetector 默认关闭学号是已交付生产v2行为，尚未被候选替换。
+
 ```python
 from photoguard_b.rules import suggest
 hits = suggest("邮箱：demo@example.com")

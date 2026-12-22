@@ -1,6 +1,12 @@
 # B：OCR 与敏感文字候选
 
+[中文隐私分类实验](experiments/semantic/README.md) 已完成 149 页弱监督训练，11 页开发评估五类 F1 65.31%。实验模块独立运行，C 默认接口仍使用规则 v2。下文未训练的描述指 OCR 主模型或早期阶段。
+
+当前阶段：63 张图片已完成人工复核并生成本地冻结基线；后续按 [NEXT_PHASE.md](docs/NEXT_PHASE.md) 推进评估工具、规则覆盖与分行/曲线实验。已发布 C v1 接口保持兼容，标注数据与报告原文继续留本地，未训练模型。下方历史日期不代表当前仍在等待标注。
+
 **C 先行开发入口（2026-12-17）：[API.md](API.md) → [接口素材](contracts/README.md)。** 已提供无需 Paddle 的 Python mock、5 组成功场景/3 组错误场景、JSON Schema 与配套 SVG。直接 `python B/examples/mock_for_c.py --case candidate`（仓库根目录），不访问人工标注或加载模型。
+
+不影响 C 契约的独立实验工具见 [EXPERIMENT_RUNNER.md](docs/EXPERIMENT_RUNNER.md)：`ocr_ablation.py` 对显式图片比较 raw/gray/CLAHE/Otsu，输出到新目录；不会写 `final/data`。
 
 本目录是交付给 C 的运行代码、接口和联调样例。独立实验标注工具及人工标注继续放在 `../../OCR_Privacy_B/final/`。
 
