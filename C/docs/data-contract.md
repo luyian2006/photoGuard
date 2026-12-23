@@ -1,6 +1,10 @@
 # PhotoGuard C2 数据接口约定
 
-本文整理 A 模块冻结版 `API.md` 中的检测结果，以及 C 模块拟用于 Web 展示的数据格式。B 模块文字检测字段仅为 C 侧预留，待 B 确认。本阶段交付字段及映射约定，HTTP 路由、业务实现和完整模拟数据留待后续任务。
+当前接入以[集成契约](../../B/INTEGRATION.md)为准。下文有关 HTTP 和文字遮挡待联调的描述为历史记录。
+
+2026-12-17：B 已提供 [API 交付入口](../../B/API.md) 和 [契约测试素材](../../B/contracts/README.md)，含 text 展示 JSON Schema、配套 SVG、无模型 Python mock 与成功/失败案例。沿用本文 `{image,detections}` 格式，C 可先读取 fixture 推进开发。错误码为模拟映射建议，尚无新增生产 HTTP 路由；schema 只验证 B text 子集。
+
+本文整理 A 模块冻结版 `API.md` 中的检测结果，以及 C 模块拟用于 Web 展示的数据格式。2026-12-13 B 已提供原始接口和展示适配器；以下记录 B 侧确认的映射，真实 C HTTP 联调仍待验收。
 
 ## 已确认 · A 模块原始 `Region`
 
@@ -32,21 +36,23 @@ A 的二维码检测结果经过去重，核心函数仅定位二维码，二维
 
 C 后端设计使用 A 的 `assign_ids` 为尚未编号的结果添加编号，人脸使用前缀 `F`，二维码使用 `Q`。后端保留原始 `Region` 数据，并生成独立的 JSON 展示对象。生成展示对象时保持原图坐标和二维码角点顺序，将 Python `None` 序列化为 JSON `null`，并在角点缺失或无效时省略展示对象的 `corners`，保留 `bbox`。原始数据中的 `source`、`sources` 按原值保留，`sources` 暂不解析，两个字段均不进入前端展示对象。
 
-## 暂定 · B 模块文字检测展示预留
+## B 模块文字检测展示映射（B 侧已确认）
 
-以下字段均为 **C 侧暂定，待 B 确认**。暂用 `category = "text"` 标识文字检测项，以便未来在同一列表中显示。B 提供正式约定后，再确定是否以及如何转换成这些字段。
+原始结果见 [B_API.md](../../B/B_API.md)，适配器为 `B/photoguard_b/c_adapter.py` 的 `to_c_display()`，详细衔接见 [C_HANDOFF.md](../../B/docs/C_HANDOFF.md)。B 返回全部 OCR 区域，适配器默认只展示规则命中候选；保留原始结果供选择与遮挡适配使用。
 
-| 暂定字段 | JSON 类型 | C 侧用途 |
+| 字段 | JSON 类型 | C 侧用途 |
 | --- | --- | --- |
-| `id` | string | 关联文字列表项和预览区域，编号方式待定。 |
-| `category` | string，暂用 `text` | 显示“文字”。 |
-| `bbox` | 四个整数的 array | 文字区域的展示边界框，C 侧拟沿用校正后原图的像素坐标和半开区间。 |
-| `text` | string 或 null | 识别内容，是否提供及是否可展示待确认。 |
-| `detectionType` | string 或 null | 文字检测类别，取值范围待确认。 |
-| `matchReason` | string 或 null | 命中原因的展示文本，来源及缺省语义待确认。 |
+| `id` | string | 保留 B 的 T0001 等编号；限当前图片当前推理结果，不跨推理关联。 |
+| `category` | string，固定 `text` | 显示“文字”。 |
+| `bbox` | 四个整数的 array | EXIF 校正后原尺寸像素，左上原点，半开区间 [x1,y1,x2,y2)。 |
+| `text` | string | OCR 原文，用于用户确认；不写入普通运行日志。 |
+| `detectionType` | string 或 null | hits 类别转中文、去重并以顿号连接；无命中 null。机器类别有 phone/email/student_id/person_name/address/id_number/bank_account/other_sensitive。 |
+| `matchReason` | string 或 null | hits.reason 去重并以分号连接；无命中 null。 |
+
+B 的输入是方向校正后原尺寸 uint8 BGR 数组，原始结果包含四角 corners。当前展示适配保留 bbox；倾斜文字 mask 需另行适配，不能假定 A 的 face/qr 入口支持 text。普通文字展示可显式设置 sensitive_only=False。学号规则默认关闭，等待团队确认格式。
 
 ## 待确认事项
 
 - **A 模块 `sources`**。条目的字段名称、类型，以及原图 `window` 的表示和边界格式。当前按原值保留，C2 暂不追问。
-- **B 模块文字区域**。区域几何形状、坐标原点和单位、所用图像方向，以及如何映射到 C 的原图像素坐标。
-- **B 模块文字结果**。返回的是全部 OCR 区域还是仅命中区域，是否有稳定编号、识别文本、检测类别和命中原因，以及各字段的取值和缺省语义。
+- **C 实际集成**。验收 B 展示映射、同图同方向坐标对齐、普通/敏感区域展示策略，以及文字 mask 的选择与脱敏。
+- **共同运行环境**。C 文档使用 Python 3.13，B 当前实测为 3.11；迁移状态见 [兼容性报告](../../B/docs/PYTHON_COMPATIBILITY.md)。

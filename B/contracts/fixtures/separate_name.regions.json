@@ -1,0 +1,80 @@
+[
+  {
+    "id": "T0001",
+    "category": "text",
+    "bbox": [
+      30,
+      60,
+      110,
+      100
+    ],
+    "corners": [
+      [
+        30,
+        60
+      ],
+      [
+        110,
+        60
+      ],
+      [
+        110,
+        100
+      ],
+      [
+        30,
+        100
+      ]
+    ],
+    "text": "姓名：",
+    "confidence": 0.95,
+    "source": "fictional_fixture",
+    "hits": [],
+    "sensitive_type": null,
+    "rule_version": "2.0.0"
+  },
+  {
+    "id": "T0002",
+    "category": "text",
+    "bbox": [
+      130,
+      60,
+      210,
+      100
+    ],
+    "corners": [
+      [
+        130,
+        60
+      ],
+      [
+        210,
+        60
+      ],
+      [
+        210,
+        100
+      ],
+      [
+        130,
+        100
+      ]
+    ],
+    "text": "张三",
+    "confidence": 0.95,
+    "source": "fictional_fixture",
+    "hits": [
+      {
+        "category": "person_name",
+        "reason": "同一行左侧字段标签及内容格式候选",
+        "span": [
+          0,
+          2
+        ],
+        "context_region_id": "T0001"
+      }
+    ],
+    "sensitive_type": "person_name",
+    "rule_version": "2.0.0"
+  }
+]

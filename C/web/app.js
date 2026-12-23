@@ -13,6 +13,8 @@ const photoError = document.querySelector('#photo-error');
 const photoFeedback = document.querySelector('#photo-feedback');
 
 let selectedFile = null;
+let photoVersion = 0;
+const detectText = document.querySelector('#detect-text');
 let pendingUrl = null;
 
 function cancelPendingPhoto() {
@@ -24,6 +26,18 @@ function cancelPendingPhoto() {
 function showPhoto(file, image) {
   if (selectedFile) URL.revokeObjectURL(preview.src);
   selectedFile = file;
+  photoVersion++;
+  detectText.hidden = !file;
+  detectText.disabled = false;
+  localStatus.textContent = '点击检测后将照片发送至本地服务，仅检测文字。';
+  regionLayer.replaceChildren();
+  demoRegionPaths.clear();
+  document.querySelectorAll('.detection-items').forEach(node => node.replaceChildren());
+  for (const group of detectionGroups) group.hidden = Boolean(file) && group.dataset.category !== 'text';
+  if (!file) {
+    setSource('/static/visitor-demo.png', 1280, 960, '模拟访客证检测区域');
+    loadDetections();
+  }
   if (file) {
     preview.src = image.src;
     photoName.textContent = file.name;
@@ -147,13 +161,13 @@ function invalidateResult() {
   resultInfo.hidden = true;
   downloadResult.removeAttribute('href');
   downloadFeedback.textContent = '';
-  generateResult.disabled = Boolean(selectedFile) || selectedIds.size === 0;
+  generateResult.disabled = selectedIds.size === 0;
   if (selectedIds.size === 0) {
     delete processingStatus.dataset.stale;
     processingStatus.textContent = '';
   } else if (hadResult || processingStatus.dataset.stale === 'true') {
     processingStatus.dataset.stale = 'true';
-    processingStatus.textContent = '请重新生成模拟结果。';
+    processingStatus.textContent = '请重新生成脱敏结果。';
   } else {
     processingStatus.textContent = '';
   }
@@ -182,7 +196,7 @@ function syncSelection() {
   selectionHint.hidden = selectedIds.size > 0;
   if (selectedIds.size === 0) {
     selectionHint.textContent = selectedFile
-      ? '本地照片暂无可选区域。清除照片可返回示例图。'
+      ? '检测后可在原图或列表中选择文字区域。'
       : '请先在示例图或列表中选择区域。';
     methodInput.querySelector('[value="solid"]').checked = true;
     strengthInput.value = strengthInput.defaultValue;
@@ -197,7 +211,7 @@ function resetSelection() {
 }
 
 function toggleRegion(id) {
-  if (selectedFile) return;
+  if (!demoRegionPaths.has(id)) return;
   if (selectedIds.has(id)) {
     selectedIds.delete(id);
   } else {
@@ -385,13 +399,13 @@ function renderDemoResult(source, paths, { methodId, strength }) {
 }
 
 generateResult.addEventListener('click', async () => {
-  if (selectedFile || selectedIds.size === 0 || generateResult.disabled) return;
+  if (selectedIds.size === 0 || generateResult.disabled) return;
   const paths = [...selectedIds].map(id => demoRegionPaths.get(id));
   if (paths.some(path => !path)) return;
   invalidateResult();
   const version = resultVersion;
   generateResult.disabled = true;
-  processingStatus.textContent = '正在生成模拟结果…';
+  processingStatus.textContent = '正在生成脱敏结果…';
   try {
     const source = new Image();
     source.src = placeholder.querySelector('image').getAttribute('href');
@@ -402,12 +416,15 @@ generateResult.addEventListener('click', async () => {
     }
     const result = renderDemoResult(source, paths, redactionSettings).toDataURL('image/png');
     resultPreview.src = result;
+    if (result === 'data:,') throw new Error('Canvas export failed');
+    downloadResult.download = selectedFile ? 'photoguard-redacted.png' : 'photoguard-demo-redacted.png';
+    resultInfo.querySelector('span').textContent = `${source.naturalWidth} × ${source.naturalHeight} 像素`;
     downloadResult.href = result;
     resultEmpty.hidden = true;
     resultPreview.hidden = false;
     resultInfo.hidden = false;
     delete processingStatus.dataset.stale;
-    processingStatus.textContent = '模拟结果已生成。';
+    processingStatus.textContent = '脱敏结果已生成。';
   } catch (error) {
     if (version !== resultVersion) return;
     processingStatus.dataset.error = 'true';
@@ -418,11 +435,17 @@ generateResult.addEventListener('click', async () => {
   }
 });
 
-async function loadDetections() {
-  try {
-    const response = await fetch('/api/mock/detections');
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const { image, detections } = await response.json();
+function setSource(url, width, height, label) {
+  const svg = regionLayer.ownerSVGElement;
+  svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  svg.setAttribute('aria-label', label);
+  const image = svg.querySelector('image');
+  image.setAttribute('href', url);
+  image.setAttribute('width', width);
+  image.setAttribute('height', height);
+}
+
+function renderDetections({image, detections}) {
     regionLayer.replaceChildren();
     demoRegionPaths.clear();
     const matchesDemo = image?.width === canvasSize.width && image?.height === canvasSize.height;
@@ -438,11 +461,63 @@ async function loadDetections() {
       items.hidden = results.length === 0;
     }
 
-    detectionStatus.textContent = detections.length ? `共 ${detections.length} 个模拟区域` : '暂无模拟区域';
-  } catch (error) {
-    detectionStatus.textContent = '模拟数据加载失败，请刷新页面重试。';
-    console.error('Failed to load mock detections:', error);
+    syncSelection();
+}
+
+async function loadDetections() {
+  const version = photoVersion;
+  try {
+    const response = await fetch('/api/mock/detections');
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    if (version !== photoVersion) return;
+    renderDetections(data);
+    detectionStatus.textContent = `共 ${data.detections.length} 个模拟区域`;
+  } catch {
+    if (version === photoVersion) detectionStatus.textContent = '模拟数据加载失败，请刷新页面重试。';
   }
 }
+
+detectText.addEventListener('click', async () => {
+  if (!selectedFile || detectText.disabled) return;
+  const version = ++photoVersion;
+  detectText.disabled = true;
+  resetSelection();
+  regionLayer.replaceChildren();
+  demoRegionPaths.clear();
+  placeholder.hidden = true;
+  preview.hidden = false;
+  document.querySelector('.detection-list').hidden = true;
+  localStatus.textContent = '正在检测文字，首次加载模型可能需要一些时间…';
+  try {
+    const response = await fetch('/api/v1/text/detections', {method: 'POST', body: selectedFile});
+    const data = await response.json();
+    if (version !== photoVersion) return;
+    if (!response.ok) throw new Error(data.error);
+    if (data.image.width !== preview.naturalWidth || data.image.height !== preview.naturalHeight)
+      throw new Error('SIZE');
+    setSource(preview.src, data.image.width, data.image.height, '敏感文字候选区域');
+    renderDetections(data);
+    document.querySelector('.detection-list').hidden = false;
+    preview.hidden = true;
+    placeholder.hidden = false;
+    localStatus.textContent = data.detections.length
+      ? `仅检测文字，发现 ${data.detections.length} 个候选，请核对原图。`
+      : '未发现敏感文字候选，请核对原图。';
+  } catch (error) {
+    if (version !== photoVersion) return;
+    const messages = {
+      MODEL_UNAVAILABLE: '文字模型不可用，请检查本地配置。',
+      INVALID_IMAGE: '请使用 1600 万像素以内的静态 JPG 或 PNG。',
+      IMAGE_TOO_LARGE: '图片超过 16 MiB，请缩小后重试。',
+      OCR_BUSY: '上一次检测尚未结束，请稍后重试。',
+      OCR_TIMEOUT: '检测超时，请重试。',
+      SIZE: '图像方向或尺寸不一致，无法显示选区。',
+    };
+    localStatus.textContent = messages[error.message] || '文字检测失败，请重试。';
+  } finally {
+    if (version === photoVersion) detectText.disabled = false;
+  }
+});
 
 loadDetections();

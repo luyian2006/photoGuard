@@ -60,12 +60,12 @@
 
             </section>
             <section class="preview" aria-labelledby="result-title">
-              <h3 id="result-title"><span class="preview-key preview-key-result" aria-hidden="true"></span>模拟脱敏结果</h3>
+              <h3 id="result-title"><span class="preview-key preview-key-result" aria-hidden="true"></span>脱敏结果</h3>
               <div class="viewfinder viewfinder-result">
                 <div class="empty-state">
                   <p id="result-status" role="status">等待生成结果</p>
                 </div>
-                <img id="result-preview" alt="模拟脱敏后的示例图" hidden>
+                <img id="result-preview" alt="脱敏后的图片" hidden>
               </div>
               <div class="photo-info" id="result-info" hidden>
                 <span>1280 × 960 像素</span>
@@ -81,7 +81,8 @@
             <span class="mock-label">模拟数据</span>
           </header>
           <p class="section-status detection-status">示例图</p>
-          <p id="local-status" class="section-status" hidden>本地照片仅供预览，暂无检测结果</p>
+          <p id="local-status" class="section-status" hidden>照片仅在点击检测后发送至本地服务，仅检测文字。</p>
+          <button id="detect-text" type="button" hidden>检测敏感文字</button>
           <p class="section-status" id="detection-status" role="status">正在加载模拟数据…</p>
           <div class="selection-bar">
             <span id="selection-count" role="status">已选择 0 个区域</span>
@@ -144,8 +145,8 @@
               <input type="range" id="redaction-strength" min="1" max="100" step="1" value="60">
             </div>
           </fieldset>
-          <p class="sr-only" id="config-note">仅对示例图模拟处理</p>
-          <button type="button" id="generate-result" aria-describedby="selection-hint config-note" disabled><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m10 3 2.5 7L20 13l-7.5 2.5L10 23l-2.5-7.5L1 13l6.5-3zM19 1v7m-3.5-3.5h7"/></svg>生成模拟结果</button>
+          <p class="sr-only" id="config-note">按原图选区处理</p>
+          <button type="button" id="generate-result" aria-describedby="selection-hint config-note" disabled><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m10 3 2.5 7L20 13l-7.5 2.5L10 23l-2.5-7.5L1 13l6.5-3zM19 1v7m-3.5-3.5h7"/></svg>生成脱敏结果</button>
         </section>
       </div>
     </main>

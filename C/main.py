@@ -1,4 +1,10 @@
+from contextlib import asynccontextmanager
 import json
+
+if __package__:
+    from . import text_api
+else:
+    import text_api
 from math import isfinite
 from pathlib import Path
 from typing import Any
@@ -10,7 +16,18 @@ from fastapi.staticfiles import StaticFiles
 
 web_dir = Path(__file__).resolve().parent / "web"
 mock_file = web_dir.parent / "mock" / "detections.json"
-app = FastAPI(title="PhotoGuard C")
+
+
+@asynccontextmanager
+async def lifespan(app):
+    try:
+        yield
+    finally:
+        text_api.worker.close()
+
+
+app = FastAPI(title="PhotoGuard C", lifespan=lifespan)
+app.include_router(text_api.router)
 app.mount("/static", StaticFiles(directory=web_dir), name="static")
 
 

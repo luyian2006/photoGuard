@@ -7,6 +7,10 @@
 从项目根目录导入 `algorithms`；其他模块可将本目录作为导入根，不依赖CLI或新建pipeline。
 核心函数不访问网络、不解码二维码。以下是已实现接口，不是规划。
 
+## B 文字掩码扩展
+
+region_mask 和 build_mask 也接受 B 原始 text 区域。优先使用四角点，缺少或退化时使用 bbox。A 自身检测器仍仅输出 face 和 qr。
+
 ## 数据约定
 
 输入图片为 `numpy.ndarray`，形状 `(H,W,3)`、`uint8`、BGR；统一先通过

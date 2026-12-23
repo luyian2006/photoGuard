@@ -1,0 +1,130 @@
+[
+  {
+    "id": "T0001",
+    "category": "text",
+    "bbox": [
+      30,
+      60,
+      900,
+      110
+    ],
+    "corners": [
+      [
+        30,
+        68
+      ],
+      [
+        900,
+        60
+      ],
+      [
+        900,
+        102
+      ],
+      [
+        30,
+        110
+      ]
+    ],
+    "text": "邮箱：demo@example.com 手机：13800138000",
+    "confidence": 0.95,
+    "source": "fictional_fixture",
+    "hits": [
+      {
+        "category": "phone",
+        "reason": "中国大陆手机号格式候选",
+        "span": [
+          23,
+          34
+        ]
+      },
+      {
+        "category": "email",
+        "reason": "邮箱格式候选",
+        "span": [
+          3,
+          19
+        ]
+      }
+    ],
+    "sensitive_type": "phone",
+    "rule_version": "2.0.0"
+  },
+  {
+    "id": "T0002",
+    "category": "text",
+    "bbox": [
+      30,
+      160,
+      300,
+      210
+    ],
+    "corners": [
+      [
+        30,
+        160
+      ],
+      [
+        300,
+        160
+      ],
+      [
+        300,
+        210
+      ],
+      [
+        30,
+        210
+      ]
+    ],
+    "text": "姓名：张三",
+    "confidence": 0.95,
+    "source": "fictional_fixture",
+    "hits": [
+      {
+        "category": "person_name",
+        "reason": "字段标签及内容格式候选（不保证隐私判断正确）",
+        "span": [
+          3,
+          5
+        ]
+      }
+    ],
+    "sensitive_type": "person_name",
+    "rule_version": "2.0.0"
+  },
+  {
+    "id": "T0003",
+    "category": "text",
+    "bbox": [
+      30,
+      260,
+      500,
+      310
+    ],
+    "corners": [
+      [
+        30,
+        260
+      ],
+      [
+        500,
+        260
+      ],
+      [
+        500,
+        310
+      ],
+      [
+        30,
+        310
+      ]
+    ],
+    "text": "商品型号：PG-DEMO-42",
+    "confidence": 0.95,
+    "source": "fictional_fixture",
+    "hits": [],
+    "sensitive_type": null,
+    "rule_version": "2.0.0"
+  }
+]
