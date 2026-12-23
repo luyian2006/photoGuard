@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>PhotoGuard · 照片隐私工作台</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%2300776c%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27/%3E%3C/svg%3E">
-    <link rel="stylesheet" href="/static/styles.css">
-    <script src="/static/app.js" defer></script>
+    <link rel="stylesheet" href="/static/styles.css?v=woven-mist-2">
+    <script src="/static/view.js" defer></script>
+    <script src="/static/app.js?v=b-handoff-2" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -27,6 +28,27 @@
         <section class="preview-panel" id="previews" aria-labelledby="previews-title">
           <h2 id="previews-title" class="sr-only">图像预览</h2>
           <div class="file-bar">
+              <div class="sample-tools">
+                <label for="example">联调样例</label>
+                <select id="example">
+                  <optgroup label="A 图片 · 本机检测">
+                  <option value="mixed">人脸与二维码</option>
+                  <option value="face">单人脸</option>
+                  <option value="qr">单二维码</option>
+                  <option value="multi_small_edge_occluded">边缘与遮挡</option>
+                  <option value="exif">EXIF 旋转</option>
+                  <option value="blank">空白图</option>
+                  </optgroup>
+                  <optgroup label="B 文字 · 模拟数据">
+                    <option value="b-mixed">B 模拟 · 多类文字</option>
+                    <option value="b-candidate">B 模拟 · 邮箱</option>
+                    <option value="b-separate_name">B 模拟 · 独立姓名</option>
+                    <option value="b-ordinary">B 模拟 · 普通文字</option>
+                    <option value="b-no_text">B 模拟 · 无文字</option>
+                  </optgroup>
+                </select>
+                <button id="replay" type="button">打开样例</button>
+              </div>
               <div class="photo-info" id="demo-info">
                 <div><strong>访客证示例</strong><p>1280 × 960 px</p></div>
                 <button type="button" id="choose-photo"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-7 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>打开照片</button>
@@ -45,9 +67,15 @@
           <div class="preview-grid">
             <section class="preview" aria-labelledby="original-title">
               <div class="photo-heading">
+                <div class="zoom-tools" role="group" aria-label="同步缩放原图与结果">
+                  <button type="button" id="zoom-out" aria-label="缩小">−</button>
+                  <output id="zoom-value" aria-label="相对适应窗口的倍率">100%</output>
+                  <button type="button" id="zoom-in" aria-label="放大">+</button>
+                  <button type="button" id="zoom-fit">适应窗口</button>
+                </div>
                 <h3 id="original-title"><span class="preview-key" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span>原始照片</h3>
               </div>
-              <input id="photo-input" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" aria-label="选择本地照片" hidden>
+              <input id="photo-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-label="选择本地照片" hidden>
               <div class="viewfinder viewfinder-original">
                 <div id="photo-placeholder">
                   <svg viewBox="0 0 1280 960" role="group" aria-label="模拟访客证检测区域">
@@ -56,6 +84,10 @@
                   </svg>
                 </div>
                 <img id="photo-preview" alt="所选照片预览" hidden>
+              </div>
+              <div class="manual-tools">
+                <button type="button" id="draw-box" aria-pressed="false" disabled>手动框选</button>
+                <span id="draw-tip" role="status">拖动框出需要保护的区域</span>
               </div>
 
             </section>
@@ -81,13 +113,19 @@
             <span class="mock-label">模拟数据</span>
           </header>
           <p class="section-status detection-status">示例图</p>
-          <p id="local-status" class="section-status" hidden>本地照片仅供预览，暂无检测结果</p>
           <p class="section-status" id="detection-status" role="status">正在加载模拟数据…</p>
+          <p id="local-status" class="section-status" role="status" hidden></p>
+          <button type="button" id="detect" hidden>本机检测</button>
           <div class="selection-bar">
             <span id="selection-count" role="status">已选择 0 个区域</span>
             <button type="button" id="clear-selection" disabled>全部取消</button>
           </div>
+          <div id="overlaps" hidden></div>
           <ul class="detection-list">
+            <li class="detection-group" data-category="manual" hidden>
+              <h3 class="detection-row">手动区域 <span class="detection-count"></span></h3>
+              <ul class="detection-items" aria-label="手动区域"></ul>
+            </li>
             <li class="detection-group" data-category="face">
               <h3 class="detection-row">
                 <span class="category-icon category-face" aria-hidden="true">
@@ -126,9 +164,9 @@
           </header>
           <div class="feedback">
             <p class="section-status" id="processing-status" role="status"></p>
-            <p id="selection-hint" class="section-status">请先在示例图或列表中选择区域。</p>
+            <p id="selection-hint" class="section-status">可先设置方式和强度，选中区域后即可生成。</p>
           </div>
-          <fieldset class="controls" aria-label="脱敏参数" aria-describedby="config-note" disabled>
+          <fieldset class="controls" aria-label="脱敏参数" aria-describedby="config-note">
             <div class="control-field">
               <span class="sr-only" id="method-label">脱敏方式</span>
               <div class="methods" id="redaction-method" role="radiogroup" aria-labelledby="method-label">
@@ -144,7 +182,7 @@
               <input type="range" id="redaction-strength" min="1" max="100" step="1" value="60">
             </div>
           </fieldset>
-          <p class="sr-only" id="config-note">仅对示例图模拟处理</p>
+          <p class="section-status" id="config-note" hidden></p>
           <button type="button" id="generate-result" aria-describedby="selection-hint config-note" disabled><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m10 3 2.5 7L20 13l-7.5 2.5L10 23l-2.5-7.5L1 13l6.5-3zM19 1v7m-3.5-3.5h7"/></svg>生成模拟结果</button>
         </section>
       </div>

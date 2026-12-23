@@ -1,0 +1,250 @@
+"""C adapter for A. Keep only the digest and full regions, never image pixels."""
+import hashlib
+import json
+import secrets
+import sys
+import time
+from io import BytesIO
+from pathlib import Path
+from threading import Lock
+
+from fastapi import HTTPException
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+# B is optional at runtime. Keep its adapter isolated from A and only load
+# PaddleOCR lazily when local B model files are available.
+B_ROOT = ROOT / "B"
+b_snapshot = ROOT / "C/outputs/b-main/B"
+if not (B_ROOT / "photoguard_b/service.py").is_file() and (b_snapshot / "photoguard_b/service.py").is_file():
+    B_ROOT = b_snapshot
+if B_ROOT.is_dir():
+    sys.path.insert(0, str(B_ROOT))
+# Prefer the team's checkout once it includes rotation support.
+snapshot = ROOT / "C" / "outputs" / "a8abc87"
+if not (ROOT / "A/algorithms/rotation.py").is_file() and (snapshot / "A/algorithms/rotation.py").is_file():
+    sys.path.insert(0, str(snapshot))
+from A.algorithms.image_io import read_image
+import cv2
+from A.algorithms.masks import build_mask, region_mask
+from A.algorithms.model_config import model_path
+from A.algorithms.redaction import redact
+from A.algorithms.regions import assign_ids
+
+try:
+    from photoguard_b.c_adapter import to_c_display as _b_to_c_display
+    from photoguard_b.service import TextService
+except ImportError:
+    _b_to_c_display = None
+    TextService = None
+
+if __package__:
+    from .text_bridge import create_service
+else:
+    from text_bridge import create_service
+
+EXAMPLES = ROOT / "A" / "examples"
+NAMES = {"mixed", "face", "qr", "multi_small_edge_occluded", "blank", "exif"}
+_records = {}
+_lock = Lock()
+_inference = Lock()
+_text_detector = None
+
+
+def _expire_records():
+    # Called under _lock. Records are inserted in expiration order.
+    now = time.monotonic()
+    while _records:
+        oldest = next(iter(_records))
+        if _records[oldest][0] > now:
+            break
+        del _records[oldest]
+
+
+def discard(token):
+    with _lock:
+        _records.pop(token, None)
+
+
+def sweep():
+    with _lock:
+        _expire_records()
+
+
+def text_candidates(raw, width, height):
+    display = _b_to_c_display(raw, width, height)["detections"]
+    return _join_text(raw, display)
+
+
+def _join_text(raw, display):
+    by_id = {r["id"]: r for r in raw}
+    return [{**by_id[d["id"]], **d} for d in display]
+
+
+def close_text():
+    global _text_detector
+    with _inference:
+        if hasattr(_text_detector, "close"):
+            _text_detector.close()
+        _text_detector = None
+
+
+def _detect_text(original):
+    global _text_detector
+    if TextService is None:
+        return [], "unavailable"
+    try:
+        with _inference:
+            if _text_detector is None:
+                _text_detector = create_service(B_ROOT, TextService)
+            result = _text_detector.detect_bgr(original)
+        raw = result["regions"]
+        h, w = original.shape[:2]
+        if result["display"]["image"] != {"width": w, "height": h}:
+            return [], "failed"
+        texts = _join_text(raw, result["display"]["detections"])
+        return texts, ("ready" if texts else "ordinary" if result.get("has_text", raw) else "no_text")
+    except (ImportError, FileNotFoundError):
+        return [], "unavailable"
+    except Exception:
+        # Isolate optional OCR failures without logging recognized text.
+        return [], "failed"
+
+
+def example_path(name):
+    if name not in NAMES:
+        raise HTTPException(404, "样例不存在。")
+    return EXAMPLES / (name + (".jpg" if name == "exif" else ".png"))
+
+
+def decode(body):
+    try:
+        with Image.open(BytesIO(body), formats=["JPEG", "PNG", "WEBP"]) as image:
+            if image.format == "WEBP" and image.is_animated:
+                raise HTTPException(400, "暂不支持动态 WebP，请选择静态图片。")
+            if image.width * image.height > 24_000_000:
+                raise HTTPException(413, "图片超过 2400 万像素，请缩小后重试。")
+        # A uses Pillow, which also accepts seekable in-memory files.
+        return read_image(BytesIO(body))
+    except (Image.DecompressionBombError, OSError, ValueError, SyntaxError, cv2.error) as exc:
+        raise HTTPException(400, "无法读取 JPG、PNG 或 WebP 图片。") from exc
+
+
+def infer(original):
+    try:
+        yunet = model_path("yunet")
+        model_path("scrfd")
+        model_path("qr")
+    except (OSError, ValueError) as exc:
+        raise HTTPException(503, "A 模型缺失或校验失败，请检查本地模型。") from exc
+    try:
+        from A.algorithms.face_detector import detect_faces
+        from A.algorithms.qr_detector import detect_qr_codes
+        from A.algorithms.rotation import inverse_bbox  # Require A's rotation-capable API.
+        # A reuses cached detector instances.
+        with _inference:
+            faces = assign_ids(detect_faces(original, yunet, rotations=(0, 90, 180, 270)), "F")
+            codes = assign_ids(detect_qr_codes(original), "Q")
+        return faces + codes
+    except ImportError as exc:
+        raise HTTPException(503, "请检查 A 模块版本（需支持旋转检测）和推理依赖。") from exc
+    except (OSError, ValueError, RuntimeError, cv2.error) as exc:
+        raise HTTPException(503, "A 检测失败，请检查本地模型和运行环境。") from exc
+
+
+def detect(body, example=None, *, with_status=False):
+    status = "skipped"
+    original = decode(body)
+    height, width = original.shape[:2]
+    if example is None:
+        regions = infer(original)
+        texts, status = _detect_text(original)
+        regions = regions + texts
+    else:
+        if body != example_path(example).read_bytes():
+            raise HTTPException(409, "样例与图片不一致。")
+        record = json.loads((EXAMPLES / "expected" / example / "run.json").read_text("utf-8"))
+        if (width, height) != (record["image"]["width"], record["image"]["height"]):
+            raise HTTPException(409, "样例坐标与图片不一致。")
+        regions = record["regions"]
+    token = secrets.token_urlsafe(24)
+    digest = hashlib.sha256(body).digest()
+    with _lock:
+        _expire_records()
+        if len(_records) >= 64:
+            _records.pop(next(iter(_records)))
+        _records[token] = (time.monotonic() + 900, digest, regions)
+    result = token, {"width": width, "height": height}, regions
+    return (*result, status) if with_status else result
+
+
+def manual_regions(raw, shape):
+    if raw is None:
+        return {}
+    try:
+        if len(raw) > 8192:
+            raise ValueError
+        rows = json.loads(raw)
+        if not isinstance(rows, list) or not 1 <= len(rows) <= 100:
+            raise ValueError
+        boxes = {}
+        for row in rows:
+            if not isinstance(row, list) or len(row) != 5:
+                raise ValueError
+            key, x, y, right, bottom = row
+            if (not isinstance(key, str) or not key.startswith("M") or not key.isascii()
+                    or not key[1:].isdigit() or key in boxes
+                    or not all(type(v) is int for v in row[1:])
+                    or not (0 <= x < right <= shape[1] and 0 <= y < bottom <= shape[0])):
+                raise ValueError
+            boxes[key] = (slice(y, bottom), slice(x, right))
+        return boxes
+    except (ValueError, RecursionError) as exc:
+        raise HTTPException(422, "手动区域无效，请重新框选。") from exc
+
+
+def render(body, token, selected, method, strength, manual=None):
+    with _lock:
+        _expire_records()
+        record = _records.get(token)
+    if token is None and manual is None:
+        raise HTTPException(422, "请先检测或手动框选。")
+    if token is not None and (not record or time.monotonic() >= record[0]
+                              or hashlib.sha256(body).digest() != record[1]):
+        raise HTTPException(409, "图片已变更或检测已过期，请重新检测或重新打开样例。")
+    regions = record[2] if record else []
+    original = decode(body)
+    boxes = manual_regions(manual, original.shape)
+    # Match the displayed half-open text boxes. Only face/QR go to A.
+    for region in regions:
+        if region["category"] == "text":
+            x, y, right, bottom = region["bbox"]
+            boxes[region["id"]] = (slice(y, bottom), slice(x, right))
+    regions = [r for r in regions if r["category"] != "text"]
+    auto = set(selected) - boxes.keys()
+    if not selected or auto - {r["id"] for r in regions}:
+        raise HTTPException(422, "请选择当前图片的有效区域。")
+    try:
+        mask = build_mask(original.shape, regions, auto, expand=4)
+        if boxes:
+            # Manual rectangles cover exactly the marked pixels. Preserve unchecked regions.
+            base = build_mask(original.shape, regions, auto, expand=0)
+            for key, area in boxes.items():
+                if key in selected:
+                    base[area] = mask[area] = 255
+            for key, area in boxes.items():
+                if key not in selected:
+                    if base[area].any():
+                        raise ValueError
+                    mask[area] = 0
+            for region in regions:
+                if region["id"] not in auto and cv2.bitwise_and(base, region_mask(original.shape, region)).any():
+                    raise ValueError
+    except ValueError as exc:
+        raise HTTPException(409, "选区与未选区域重叠，请同时选择或取消重叠的区域。") from exc
+    result = redact(original, mask, method, strength)
+    ok, png = cv2.imencode(".png", result)
+    if not ok:
+        raise HTTPException(500, "PNG 编码失败。")
+    return png.tobytes()

@@ -1,6 +1,6 @@
 # PhotoGuard C2 数据接口约定
 
-本文整理 A 模块冻结版 `API.md` 中的检测结果，以及 C 模块拟用于 Web 展示的数据格式。B 模块文字检测字段仅为 C 侧预留，待 B 确认。本阶段交付字段及映射约定，HTTP 路由、业务实现和完整模拟数据留待后续任务。
+本文记录 A 检测区域和 B v1 文字候选在 C 中的展示与处理约定。
 
 ## 已确认 · A 模块原始 `Region`
 
@@ -32,21 +32,28 @@ A 的二维码检测结果经过去重，核心函数仅定位二维码，二维
 
 C 后端设计使用 A 的 `assign_ids` 为尚未编号的结果添加编号，人脸使用前缀 `F`，二维码使用 `Q`。后端保留原始 `Region` 数据，并生成独立的 JSON 展示对象。生成展示对象时保持原图坐标和二维码角点顺序，将 Python `None` 序列化为 JSON `null`，并在角点缺失或无效时省略展示对象的 `corners`，保留 `bbox`。原始数据中的 `source`、`sources` 按原值保留，`sources` 暂不解析，两个字段均不进入前端展示对象。
 
-## 暂定 · B 模块文字检测展示预留
+## B v1 · 文字检测展示映射
 
-以下字段均为 **C 侧暂定，待 B 确认**。暂用 `category = "text"` 标识文字检测项，以便未来在同一列表中显示。B 提供正式约定后，再确定是否以及如何转换成这些字段。
+B 已提供 `TextDetector.detect()` 和 `to_c_display()`。C 保持 B 的原始区域记录，并将命中候选映射为以下前端展示字段。B 的 `corners`、`hits`、`confidence` 和 `source` 不传入当前列表对象，供后续文字掩码和诊断使用。
 
-| 暂定字段 | JSON 类型 | C 侧用途 |
+| 展示字段 | JSON 类型 | C 侧用途 |
 | --- | --- | --- |
-| `id` | string | 关联文字列表项和预览区域，编号方式待定。 |
-| `category` | string，暂用 `text` | 显示“文字”。 |
-| `bbox` | 四个整数的 array | 文字区域的展示边界框，C 侧拟沿用校正后原图的像素坐标和半开区间。 |
-| `text` | string 或 null | 识别内容，是否提供及是否可展示待确认。 |
-| `detectionType` | string 或 null | 文字检测类别，取值范围待确认。 |
-| `matchReason` | string 或 null | 命中原因的展示文本，来源及缺省语义待确认。 |
+| `id` | string | B 生成的图内编号，例如 `T0001`。 |
+| `category` | string | 固定为 `text`。 |
+| `bbox` | 四个整数的 array | 校正后原图像素坐标，半开区间 `[x1,y1,x2,y2)`。 |
+| `text` | string 或 null | OCR 识别原文。 |
+| `detectionType` | string 或 null | 命中类别的中文展示字符串，多类以顿号连接。 |
+| `matchReason` | string 或 null | 命中原因的展示字符串，多条以分号连接。 |
+
+## 第三周 C 本地服务（A 提交 0caeebe）
+
+- GET `/api/examples/{name}` 仅允许六张随仓样例。POST `/api/detect` 接收 JPG 或 PNG 原文件字节，默认实时检测。仅显式指定 example 查询参数且文件字节与指定样例完全相同时读取对应 run.json。返回原有 image、detections，并附加 source（live 或 replay）和 token。
+- A 当前二维码 corners 为空列表时，C 展示省略 corners 并采用 bbox。原始 geometry、source、sources、detector_sources 均保留在后端记录中。人脸分数来自候选的首个检测来源，不作为校准概率。
+- POST `/api/redact` 再传同一原文件，X-Detection 请求头携带 token，查询参数 selected 可重复，method 使用 solid、mosaic、blur，strength 范围 1～100。前端 gaussian-blur 映射到 blur。solid 恒为黑色。人脸和二维码由 A 扩张 4 像素，文字由 C 按展示矩形覆盖，保留原始角点，返回 PNG。
+- 单进程本机部署。限制每次 20 MiB、2400 万像素。原图不写盘。内存保留最近 64 条摘要和区域记录，凭据有效期 15 分钟。图片不匹配、过期或区域重叠返回 409，非法参数返回 422，缺模型返回 503。模拟接口不变。
 
 ## 待确认事项
 
 - **A 模块 `sources`**。条目的字段名称、类型，以及原图 `window` 的表示和边界格式。当前按原值保留，C2 暂不追问。
-- **B 模块文字区域**。区域几何形状、坐标原点和单位、所用图像方向，以及如何映射到 C 的原图像素坐标。
-- **B 模块文字结果**。返回的是全部 OCR 区域还是仅命中区域，是否有稳定编号、识别文本、检测类别和命中原因，以及各字段的取值和缺省语义。
+- **B 模块权重**。当前工作区未提供 PaddleOCR 权重，真实文字推理仍待部署验证。
+- **B 模块规则策略**。普通文字是否进入产品默认展示、学号等规则的项目配置仍需团队确认。

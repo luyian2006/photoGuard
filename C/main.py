@@ -1,16 +1,44 @@
 import json
+import asyncio
+from contextlib import asynccontextmanager, suppress
 from math import isfinite
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
-from fastapi import FastAPI
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, Header, HTTPException, Query, Request
+from fastapi.responses import FileResponse, Response
+from fastapi.concurrency import run_in_threadpool
 from fastapi.staticfiles import StaticFiles
+from starlette.requests import ClientDisconnect
+
+if __package__:
+    from . import vision
+else:
+    import vision
 
 
 web_dir = Path(__file__).resolve().parent / "web"
 mock_file = web_dir.parent / "mock" / "detections.json"
-app = FastAPI(title="PhotoGuard C")
+
+
+@asynccontextmanager
+async def lifespan(app):
+    async def cleanup():
+        while True:
+            await asyncio.sleep(60)
+            vision.sweep()
+
+    task = asyncio.create_task(cleanup())
+    try:
+        yield
+    finally:
+        task.cancel()
+        with suppress(asyncio.CancelledError):
+            await task
+        await run_in_threadpool(vision.close_text)
+
+
+app = FastAPI(title="PhotoGuard C", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=web_dir), name="static")
 
 
@@ -59,15 +87,113 @@ def mock_detections() -> dict[str, Any]:
     with mock_file.open(encoding="utf-8") as file:
         mock = json.load(file)
 
+    return {"image": mock["image"], "detections": display_regions(mock["detections"])}
+
+
+def display_regions(regions):
     detections = []
-    for region in mock["detections"]:
+    for region in regions:
         fields = ("id", "category", "bbox")
         if region["category"] == "text":
             fields += ("text", "detectionType", "matchReason")
         else:
             fields += ("confidence",)
+            if region.get("merged_candidates", 1) > 1:
+                fields += ("merged_candidates",)
             if region["category"] == "qr" and valid_qr_corners(region.get("corners")):
                 fields += ("corners",)
         detections.append({field: region[field] for field in fields})
 
-    return {"image": mock["image"], "detections": detections}
+    return detections
+
+
+B_SAMPLES = {"candidate", "mixed", "separate_name", "ordinary", "no_text"}
+
+
+@app.get("/api/mock/text/{name}")
+def text_example(name: str):
+    if name not in B_SAMPLES:
+        raise HTTPException(404, "文字样例不存在。")
+    try:
+        from photoguard_b.mock import load_case, FIXTURES
+        case = load_case(name)
+        image = case["display"]["image"]
+        raw = case["regions"]
+        rows = vision.text_candidates(raw, image["width"], image["height"])
+        svg = (FIXTURES / (name + ".svg")).read_text("utf-8")
+        return {"source": "mock", "image": image, "svg": svg,
+                "detections": display_regions(rows),
+                "text_detection": "ready" if rows else "ordinary" if raw else "no_text"}
+    except (ImportError, OSError, ValueError, KeyError, TypeError):
+        raise HTTPException(503, "B 文字样例未就绪。") from None
+
+
+@app.get("/api/examples/{name}")
+def example(name: str):
+    return FileResponse(vision.example_path(name))
+
+
+MAX_BYTES = 20 * 1024 * 1024
+_slots = asyncio.BoundedSemaphore(2)
+
+
+@asynccontextmanager
+async def image_job(request: Request):
+    # Reserve space before buffering. Keep health and static routes independent.
+    if _slots.locked():
+        raise HTTPException(429, "正在处理其他图片，请稍后重试。", headers={"Retry-After": "2"})
+    async with _slots:
+        try:
+            body = await asyncio.wait_for(image_body(request), timeout=30)
+        except TimeoutError as exc:
+            raise HTTPException(408, "读取图片超时，请重试。") from exc
+        except ClientDisconnect as exc:
+            raise HTTPException(400, "图片传输中断。") from exc
+        yield body
+
+
+async def image_body(request: Request):
+    length = request.headers.get("content-length")
+    if length and length.isdecimal() and int(length) > MAX_BYTES:
+        raise HTTPException(413, "图片不能超过 20 MiB。")
+    body = bytearray()
+    async for chunk in request.stream():
+        if len(body) + len(chunk) > MAX_BYTES:
+            raise HTTPException(413, "图片不能超过 20 MiB。")
+        body.extend(chunk)
+    return body
+
+
+@app.middleware("http")
+async def privacy_headers(request: Request, call_next):
+    response = await call_next(request)
+    if request.url.path in {"/api/detect", "/api/redact", "/"}:
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["Referrer-Policy"] = "no-referrer"
+    return response
+
+
+@app.delete("/api/detect", status_code=204)
+def discard_detection(x_detection: str = Header()):
+    vision.discard(x_detection)
+    return Response(status_code=204)
+
+
+@app.post("/api/detect")
+async def detect(request: Request, example: str | None = None):
+    async with image_job(request) as body:
+        token, image, regions, status = await run_in_threadpool(vision.detect, body, example, with_status=True)
+    return {"image": image, "detections": display_regions(regions),
+            "source": "replay" if example else "live", "token": token,
+            "text_detection": status}
+
+
+@app.post("/api/redact")
+async def redact(request: Request, x_detection: str | None = Header(None),
+                 x_manual: str | None = Header(None),
+                 selected: list[str] = Query(min_length=1),
+                 method: Literal["solid", "mosaic", "blur"] = "solid",
+                 strength: int = Query(60, ge=1, le=100)):
+    async with image_job(request) as body:
+        png = await run_in_threadpool(vision.render, body, x_detection, selected, method, strength, x_manual)
+    return Response(png, media_type="image/png", headers={"Cache-Control": "no-store"})

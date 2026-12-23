@@ -12,8 +12,38 @@ const photoError = document.querySelector('#photo-error');
 
 const photoFeedback = document.querySelector('#photo-feedback');
 
+const detectButton = document.querySelector('#detect');
+const exampleSelect = document.querySelector('#example');
+const configNote = document.querySelector('#config-note');
+let detectionToken = null;
+let photoVersion = 0;
 let selectedFile = null;
 let pendingUrl = null;
+let photoRequest;
+let resultRequest;
+let mockRequest;
+
+function beginChange() {
+  photoVersion++;
+  photoRequest?.abort();
+  photoRequest = new AbortController();
+  cancelPendingPhoto();
+  photoError.textContent = '';
+  if (selectedFile && !detectionToken) {
+    detectButton.disabled = false;
+    localStatus.textContent = '可手动框选，生成时图片将发送到本机服务。';
+  }
+}
+
+function signalFor(controller) {
+  return AbortSignal.any([controller.signal, AbortSignal.timeout(90000)]);
+}
+
+async function checkResponse(response) {
+  if (response.ok) return;
+  const error = await response.json().catch(() => null);
+  throw new Error(typeof error?.detail === 'string' ? error.detail : '服务暂时不可用，请重试。');
+}
 
 function cancelPendingPhoto() {
   if (pendingUrl) URL.revokeObjectURL(pendingUrl);
@@ -21,7 +51,38 @@ function cancelPendingPhoto() {
   photoFeedback.textContent = '';
 }
 
-function showPhoto(file, image) {
+function releaseDetection(token) {
+  if (!token) return;
+  // A closed or offline tab may not finish this request. The server also expires records.
+  fetch('/api/detect', {
+    method: 'DELETE', headers: { 'X-Detection': token }, keepalive: true,
+  }).catch(() => {});
+}
+
+window.addEventListener('pagehide', event => {
+  if (!event.persisted) releaseDetection(detectionToken);
+});
+
+function showPhoto(file, image, sample = null) {
+  setDrawing(false);
+  manualBoxes.clear();
+  nextBox = 1;
+  candidates = [];
+  drawButton.disabled = !file;
+  photoView.reset();
+  releaseDetection(detectionToken);
+  overlapPanel.replaceChildren();
+  overlapPanel.hidden = true;
+  overlapGroups = [];
+  mockRequest?.abort();
+  placeholder.querySelector('image').removeAttribute('href');
+  detectionToken = null;
+  detectButton.hidden = !file;
+  detectButton.disabled = false;
+  localStatus.textContent = '仅在浏览器中预览。点击检测后将照片发送至本地服务。';
+  regionLayer.replaceChildren();
+  regionPaths.clear();
+  for (const group of detectionGroups) group.querySelector('.detection-items').replaceChildren();
   if (selectedFile) URL.revokeObjectURL(preview.src);
   selectedFile = file;
   if (file) {
@@ -40,32 +101,77 @@ function showPhoto(file, image) {
   clearPhoto.hidden = !file;
   for (const element of demoResults) element.hidden = Boolean(file);
   localStatus.hidden = !file;
+  setMode(Boolean(file));
+  if (file) {
+    configureImage(image.src, image.naturalWidth, image.naturalHeight);
+    placeholder.hidden = false;
+    preview.hidden = true;
+    placeholder.querySelector('svg').setAttribute('aria-label','原图与隐私区域');
+    document.querySelector('.detection-list').hidden = false;
+    localStatus.textContent = '可直接框选。点击检测或生成时，图片将发送到本机服务。';
+    displayDetections({image:canvasSize, detections:[]});
+  }
   resetSelection();
+  demoInfo.querySelector('strong').textContent = sample ? 'B 文字模拟' : '访客证示例';
+  demoInfo.querySelector('p').textContent = sample ? sample.image.width + ' × ' + sample.image.height + ' px' : '1280 × 960 px';
+  if (sample) {
+    configureImage(image.src, sample.image.width, sample.image.height);
+    regionLayer.ownerSVGElement.setAttribute('aria-label', 'B 模拟文字区域');
+    localStatus.hidden = false;
+    localStatus.textContent = '虚构样例，未运行 OCR。' + (sample.text_detection === 'ordinary'
+      ? '有普通文字，无敏感候选。' : sample.text_detection === 'no_text' ? '样例无文字。' : '可选择文字框模拟脱敏。');
+    displayDetections(sample);
+    syncSelection();
+  } else if (!file) loadDetections();
   (file ? replacePhoto : choosePhoto).focus({ preventScroll: true });
 }
 
 choosePhoto.addEventListener('click', () => photoInput.click());
 replacePhoto.addEventListener('click', () => photoInput.click());
 clearPhoto.addEventListener('click', () => {
-  cancelPendingPhoto();
-  photoError.textContent = '';
+  beginChange();
   showPhoto(null);
 });
 
 photoInput.addEventListener('change', async () => {
   const [file] = photoInput.files;
-  if (!file) return;
   photoInput.value = '';
-  cancelPendingPhoto();
-  photoError.textContent = '';
+  if (file) openFile(file);
+});
+
+async function openFile(file, example = null) {
+  beginChange();
+  if (file.size > 20 * 1024 * 1024) {
+    photoError.textContent = '图片不能超过 20 MiB，请压缩后重试。';
+    return;
+  }
   const supported = file.type
-    ? ['image/jpeg', 'image/png'].includes(file.type)
-    : /\.(jpe?g|png)$/i.test(file.name);
+    ? ['image/jpeg', 'image/png', 'image/webp'].includes(file.type)
+    : /\.(jpe?g|png|webp)$/i.test(file.name);
   if (!supported) {
-    photoError.textContent = '不支持该格式，请选择 JPG、JPEG 或 PNG 图片。';
+    photoError.textContent = '不支持该格式，请选择 JPG、JPEG、PNG 或静态 WebP 图片。';
     return;
   }
 
+  detectButton.disabled = true;
+  if (file.type === 'image/webp' || /[.]webp$/i.test(file.name)) {
+    const version = photoVersion;
+    try {
+      // WebP 动画标志位于 VP8X 扩展头的第一个字节。
+      const header = new Uint8Array(await file.slice(0, 21).arrayBuffer());
+      if (version !== photoVersion) return;
+      if (String.fromCharCode(...header.slice(8,16)) === 'WEBPVP8X' && (header[20] & 2)) {
+        detectButton.disabled = false;
+        photoError.textContent = '暂不支持动态 WebP，请选择静态图片。';
+        return;
+      }
+    } catch {
+      if (version !== photoVersion) return;
+      detectButton.disabled = false;
+      photoError.textContent = '无法读取 WebP 图片，请重新选择。';
+      return;
+    }
+  }
   const url = URL.createObjectURL(file);
   pendingUrl = url;
   photoFeedback.textContent = '正在读取本地图片…';
@@ -76,15 +182,112 @@ photoInput.addEventListener('change', async () => {
   } catch {
     if (pendingUrl !== url) return;
     cancelPendingPhoto();
+    detectButton.disabled = false;
     photoError.textContent = '无法读取图片，请检查文件是否损坏或重新选择。';
     return;
   }
   // 解码期间可能已换图或清除，只有最新的选择可以更新预览。
   if (pendingUrl !== url) return;
+  if (image.naturalWidth * image.naturalHeight > 24000000) {
+    cancelPendingPhoto();
+    detectButton.disabled = false;
+    photoError.textContent = '图片超过 2400 万像素，请缩小后重试。';
+    return;
+  }
   pendingUrl = null;
   showPhoto(file, image);
-  photoFeedback.textContent = '已加载本地图片';
+  photoFeedback.textContent = example ? '已加载样例图片' : '已加载本地图片';
+  // Sample images exercise A's current detector. Historical replay remains
+  // available through the API, but the UI should not present stale boxes.
+  if (example) await detectPhoto();
+}
+
+document.querySelector('#replay').addEventListener('click', async () => {
+  beginChange();
+  detectButton.disabled = true;
+  const version = photoVersion;
+  const name = exampleSelect.value;
+  try {
+    if (name.startsWith('b-')) {
+      const response = await fetch('/api/mock/text/' + name.slice(2), { signal: signalFor(photoRequest) });
+      await checkResponse(response);
+      const sample = await response.json();
+      const image = new Image();
+      image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sample.svg);
+      await image.decode();
+      if (version !== photoVersion) return;
+      if (image.naturalWidth !== sample.image.width || image.naturalHeight !== sample.image.height) throw new Error();
+      showPhoto(null, image, sample);
+      return;
+    }
+    const response = await fetch('/api/examples/' + name, { signal: signalFor(photoRequest) });
+    if (!response.ok) throw new Error();
+    const blob = await response.blob();
+    if (version !== photoVersion) return;
+    const file = new File([blob], name + (name === 'exif' ? '.jpg' : '.png'), { type: blob.type });
+    await openFile(file, name);
+  } catch {
+    if (version === photoVersion) photoError.textContent = '样例加载失败，请检查本地服务。';
+  } finally {
+    if (version === photoVersion) detectButton.disabled = false;
+  }
 });
+
+detectButton.addEventListener('click', () => detectPhoto());
+
+async function detectPhoto() {
+  const version = photoVersion;
+  detectButton.disabled = true;
+  photoError.textContent = '';
+  localStatus.textContent = '正在本机检测隐私区域…';
+  try {
+    const response = await fetch('/api/detect', {
+      method: 'POST', body: selectedFile, signal: signalFor(photoRequest),
+    });
+    await checkResponse(response);
+    const data = await response.json();
+    if (version !== photoVersion) return releaseDetection(data.token);
+    if (!data.token || !data.image || !Array.isArray(data.detections)) {
+      releaseDetection(data.token);
+      throw new Error('检测响应不完整，请重试。');
+    }
+    if (preview.naturalWidth !== data.image.width || preview.naturalHeight !== data.image.height) {
+      releaseDetection(data.token);
+      throw new Error('图片方向或尺寸不一致，请转换为 PNG 后重试。');
+    }
+    detectionToken = data.token;
+    configureImage(preview.src, data.image.width, data.image.height);
+    placeholder.hidden = false;
+    preview.hidden = true;
+    detectButton.hidden = true;
+    for (const element of demoResults) element.hidden = false;
+    const checkedText = ['ready', 'ordinary', 'no_text'].includes(data.text_detection);
+    const messages = {
+      ready: '发现敏感文字候选，请人工复核。',
+      ordinary: '识别到文字，未命中敏感规则，请人工复核。',
+      no_text: '未识别到文字，请人工复核。',
+      unavailable: 'B 文字模型或依赖未就绪，请手动复核文字。',
+      failed: '文字检测失败，请手动复核文字。',
+    };
+    localStatus.textContent = messages[data.text_detection] || '未执行文字检测，请人工复核。';
+    photoFeedback.textContent = '';
+    setMode(true);
+    if (checkedText) {
+      document.querySelector('.mock-label').textContent = 'A + B 本地检测';
+      document.querySelector('.detection-status').textContent = '人脸、二维码与文字';
+      configNote.textContent = '纯色固定为黑色。分享前请人工复核。';
+    }
+    displayDetections(data);
+    syncSelection();
+  } catch (error) {
+    if (version !== photoVersion) return;
+    photoFeedback.textContent = '';
+    localStatus.textContent = '可手动框选，生成时图片将发送到本机服务。';
+    photoError.textContent = error.name === 'Error' ? error.message : '检测服务无响应或返回异常，请重试。';
+  } finally {
+    if (version === photoVersion) detectButton.disabled = false;
+  }
+}
 
 const detectionStatus = document.querySelector('#detection-status');
 const detectionGroups = document.querySelectorAll('.detection-group');
@@ -93,7 +296,6 @@ const localStatus = document.querySelector('#local-status');
 const selectionCount = document.querySelector('#selection-count');
 const clearSelection = document.querySelector('#clear-selection');
 const selectedIds = new Set();
-const parameterControls = document.querySelector('#controls fieldset');
 const methodInput = document.querySelector('#redaction-method');
 const strengthInput = document.querySelector('#redaction-strength');
 const strengthValue = document.querySelector('#strength-value');
@@ -123,10 +325,31 @@ downloadResult.addEventListener('click', event => {
   }, 180);
 });
 
-const demoRegionPaths = new Map();
+const regionPaths = new Map();
 let resultVersion = 0;
 
-// methodId 只标识前端选项，接入 A 时再映射到实际 method。
+function setMode(usingA) {
+  document.querySelector('.mock-label').textContent = usingA ? 'A 本地检测' : '模拟数据';
+  document.querySelector('.detection-status').textContent = usingA ? '人脸与二维码' : '示例图';
+  generateResult.lastChild.textContent = selectedFile ? '生成脱敏结果' : '生成模拟结果';
+  document.querySelector('#result-title').lastChild.textContent = usingA ? '脱敏结果' : '模拟脱敏结果';
+  resultPreview.alt = usingA ? 'A 脱敏结果' : '模拟脱敏后的示例图';
+  downloadResult.download = usingA ? 'photoguard-redacted.png' : 'photoguard-demo-redacted.png';
+  configNote.hidden = !usingA;
+  configNote.textContent = usingA ? '纯色固定为黑色。未检测文字，分享前请人工复核。' : '';
+}
+
+function configureImage(src, width, height) {
+  const svg = regionLayer.ownerSVGElement;
+  svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+  svg.setAttribute('aria-label', selectedFile ? '本机检测区域' : '模拟访客证检测区域');
+  const image = svg.querySelector('image');
+  image.setAttribute('width', width);
+  image.setAttribute('height', height);
+  image.setAttribute('href', src);
+  resultInfo.querySelector('span').textContent = width + ' × ' + height + ' 像素';
+}
+
 const redactionSettings = { methodId: 'solid', strength: 60 };
 
 function updateSettings() {
@@ -138,22 +361,24 @@ function updateSettings() {
 }
 
 function invalidateResult() {
+  resultRequest?.abort();
   const hadResult = !resultPreview.hidden;
   resultVersion += 1;
   processingStatus.removeAttribute('data-error');
   resultPreview.hidden = true;
   resultEmpty.hidden = false;
+  if (resultPreview.src.startsWith('blob:')) URL.revokeObjectURL(resultPreview.src);
   resultPreview.removeAttribute('src');
   resultInfo.hidden = true;
   downloadResult.removeAttribute('href');
   downloadFeedback.textContent = '';
-  generateResult.disabled = Boolean(selectedFile) || selectedIds.size === 0;
+  generateResult.disabled = selectedIds.size === 0 || hasConflict();
   if (selectedIds.size === 0) {
     delete processingStatus.dataset.stale;
     processingStatus.textContent = '';
   } else if (hadResult || processingStatus.dataset.stale === 'true') {
     processingStatus.dataset.stale = 'true';
-    processingStatus.textContent = '请重新生成模拟结果。';
+    processingStatus.textContent = '请重新生成结果。';
   } else {
     processingStatus.textContent = '';
   }
@@ -167,7 +392,63 @@ function changeSettings() {
 methodInput.addEventListener('change', changeSettings);
 strengthInput.addEventListener('input', changeSettings);
 
+const overlapPanel = document.querySelector('#overlaps');
+let overlapGroups = [];
+
+// A 的矩形半开区间。相交关系可以传递，但不推断物体数量。
+function buildOverlapPanel(detections) {
+  overlapPanel.replaceChildren();
+  overlapGroups = [];
+  overlapPanel.hidden = true;
+  if (!selectedFile) return;
+  const pending = detections.filter(r => regionPaths.has(r.id) && !validCorners(r.corners));
+  while (pending.length) {
+    const group = [pending.shift()];
+    for (const { bbox: [l,t,r,b] } of group) {
+      for (let i = pending.length - 1; i >= 0; i--) {
+        const [x,y,u,v] = pending[i].bbox;
+        if (l < u && x < r && t < v && y < b) group.push(...pending.splice(i, 1));
+      }
+    }
+    if (group.length < 2) continue;
+    const ids = group.map(item => item.id).sort();
+    const section = document.createElement('section');
+    const label = document.createElement('span');
+    label.textContent = ids.join(' · ');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      const clear = ids.every(id => selectedIds.has(id));
+      for (const id of ids) {
+        if (clear) selectedIds.delete(id);
+        else selectedIds.add(id);
+      }
+      syncSelection();
+    });
+    section.append(label, button);
+    overlapGroups.push({ ids, section, button });
+    overlapPanel.append(section);
+  }
+  if (overlapGroups.length) {
+    overlapPanel.prepend('重叠候选框需整组选中或取消');
+    overlapPanel.hidden = false;
+  }
+}
+
+function hasConflict() {
+  return overlapGroups.some(({ ids }) =>
+    ids.some(id => selectedIds.has(id)) && ids.some(id => !selectedIds.has(id)));
+}
+
 function syncSelection() {
+  for (const { ids, button, section } of overlapGroups) {
+    const count = ids.filter(id => selectedIds.has(id)).length;
+    const partial = count > 0 && count < ids.length;
+    section.classList.toggle('partial', partial);
+    button.textContent = partial ? '补选其余 ' + (ids.length - count) + ' 个' :
+      count ? '取消本组' : '选中本组';
+    button.setAttribute('aria-label', button.textContent + ' ' + ids.join(' '));
+  }
   for (const control of document.querySelectorAll('[data-region-id]')) {
     const checked = selectedIds.has(control.dataset.regionId);
     if (control instanceof HTMLInputElement) {
@@ -178,15 +459,14 @@ function syncSelection() {
   }
   selectionCount.textContent = `已选择 ${selectedIds.size} 个区域`;
   clearSelection.disabled = selectedIds.size === 0;
-  parameterControls.disabled = selectedIds.size === 0;
-  selectionHint.hidden = selectedIds.size > 0;
+  const conflict = hasConflict();
+  document.querySelector('#controls').classList.toggle('conflict', conflict);
+  selectionHint.hidden = selectedIds.size > 0 && !conflict;
+  if (conflict) selectionHint.textContent = '部分重叠框未选，请补选本组或取消已选框。';
   if (selectedIds.size === 0) {
-    selectionHint.textContent = selectedFile
-      ? '本地照片暂无可选区域。清除照片可返回示例图。'
-      : '请先在示例图或列表中选择区域。';
-    methodInput.querySelector('[value="solid"]').checked = true;
-    strengthInput.value = strengthInput.defaultValue;
-    updateSettings();
+    selectionHint.textContent = detectionToken ? (regionPaths.size ? '请在图片或列表中选择区域。' : '未检测到候选区域，可手动框选。') : selectedFile
+      ? '可手动框选，或先进行本机检测。'
+      : '可先设置方式和强度，选中区域后即可生成。';
   }
   invalidateResult();
 }
@@ -197,7 +477,7 @@ function resetSelection() {
 }
 
 function toggleRegion(id) {
-  if (selectedFile) return;
+  if (!regionPaths.has(id)) return;
   if (selectedIds.has(id)) {
     selectedIds.delete(id);
   } else {
@@ -207,6 +487,7 @@ function toggleRegion(id) {
 }
 
 clearSelection.addEventListener('click', resetSelection);
+updateSettings();
 syncSelection();
 const scoreFormat = new Intl.NumberFormat(document.documentElement.lang, {
   style: 'percent',
@@ -217,6 +498,19 @@ function createDetectionItem(detection, selectable) {
   const item = document.createElement('li');
   const row = document.createElement('label');
   row.className = 'detection-item';
+  if (selectable) {
+    const frame = regionLayer.querySelector('[data-region-id="' + CSS.escape(detection.id) + '"]');
+    const highlight = active => {
+      frame.classList.toggle('inspect', active);
+      row.classList.toggle('inspect', active);
+    };
+    for (const element of [row, frame]) {
+      element.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') highlight(true); });
+      element.addEventListener('pointerleave', () => highlight(false));
+      element.addEventListener('focusin', () => highlight(true));
+      element.addEventListener('focusout', () => highlight(false));
+    }
+  }
   const checkbox = document.createElement('input');
   checkbox.type = 'checkbox';
   checkbox.dataset.regionId = detection.id;
@@ -229,7 +523,10 @@ function createDetectionItem(detection, selectable) {
   const details = document.createElement('span');
   details.className = 'detection-details';
 
-  if (detection.category === 'face') {
+  if (detection.category === 'manual') {
+    const [l,t,r,b] = detection.bbox;
+    details.textContent = (r-l) + ' × ' + (b-t) + ' px';
+  } else if (detection.category === 'face') {
     details.textContent = `检测分数 ${scoreFormat.format(detection.confidence)}`;
   } else if (detection.category === 'qr' && validBox(detection.bbox)) {
     const [x1, y1, x2, y2] = detection.bbox;
@@ -244,6 +541,12 @@ function createDetectionItem(detection, selectable) {
     metadata.textContent = [detection.detectionType, detection.matchReason].filter(Boolean).join(' · ');
     details.append(recognizedText);
     if (metadata.textContent) details.append(metadata);
+  }
+  if (detection.merged_candidates > 1) {
+    const merged = document.createElement('span');
+    merged.className = 'detection-detail';
+    merged.textContent = `已合并 ${detection.merged_candidates} 个候选框`;
+    details.append(merged);
   }
 
   // 缩略图沿用示例图的像素坐标，方形裁切保留区域上下文。
@@ -260,6 +563,29 @@ function createDetectionItem(detection, selectable) {
   }
   row.append(id, details, checkbox);
   item.append(row);
+  if (selectable && validBox(detection.bbox)) {
+    const locate = document.createElement('button');
+    locate.type = 'button';
+    locate.className = 'locate';
+    locate.title = '定位 ' + detection.id;
+    locate.setAttribute('aria-label', locate.title);
+    locate.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg>';
+    locate.addEventListener('click', () => photoView.locate(detection.bbox));
+    item.append(locate);
+  }
+  if (detection.category === 'manual') {
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'remove-box';
+    remove.textContent = '删除';
+    remove.setAttribute('aria-label', '删除 ' + detection.id);
+    remove.onclick = () => {
+      manualBoxes.delete(detection.id);
+      selectedIds.delete(detection.id);
+      refreshBoxes();
+    };
+    item.append(remove);
+  }
   return item;
 }
 
@@ -295,8 +621,10 @@ function svgElement(tag, attributes) {
   return node;
 }
 
+const badges = [];
+
 function drawRegion({ category, id, bbox, corners }) {
-  if (demoRegionPaths.has(id)) return;
+  if (regionPaths.has(id)) return;
   const group = svgElement('g', {
     class: category, 'data-region-id': id, role: 'button', tabindex: 0,
     'aria-label': id, 'aria-pressed': 'false',
@@ -321,15 +649,30 @@ function drawRegion({ category, id, bbox, corners }) {
     y = category === 'text' ? (top + bottom) / 2 - 28 : top - 60;
   }
   outline.classList.add('region-outline');
-  x = Math.min(x, canvasSize.width - 142);
-  y = Math.max(0, Math.min(y, canvasSize.height - 56));
+  const scale = Math.min(canvasSize.width / 260, canvasSize.height / 160,
+    Math.max(canvasSize.width / 1280, canvasSize.height / 960));
+  const clamp = (value, max) => Math.max(0, Math.min(value, max));
+  x = clamp(x / scale, canvasSize.width / scale - 124);
+  y = clamp((y + (category === 'text' ? 28 : 60)) / scale -
+    (category === 'text' ? 28 : 56), canvasSize.height / scale - 48);
+  // Offset labels only. Never shift the outline or the mask.
+  for (const offset of [0, 130, -130, 260, -260, 390, -390]) {
+    const left = clamp(x + offset, canvasSize.width / scale - 124);
+    if (badges.every(b => Math.abs(b.x - left) >= 128 || Math.abs(b.y - y) >= 52)) {
+      x = left;
+      break;
+    }
+  }
+  badges.push({ x, y });
   const badge = svgElement('rect', { x, y, width: 124, height: 48, rx: 10, fill: 'currentColor' });
   const label = svgElement('text', { x: x + 62, y: y + 36, class: 'region-label', 'text-anchor': 'middle' });
   label.textContent = id;
   const check = svgElement('path', {
     class: 'region-check', d: `M${x + 8} ${y + 24} l9 9 15 -18`,
   });
-  group.append(outline, badge, label, check);
+  const tag = svgElement('g', { transform: 'scale(' + scale + ')' });
+  tag.append(badge, label, check);
+  group.append(outline, tag);
   group.addEventListener('click', () => toggleRegion(id));
   group.addEventListener('keydown', event => {
     if (event.key !== 'Enter' && event.key !== ' ') return;
@@ -337,7 +680,7 @@ function drawRegion({ category, id, bbox, corners }) {
     if (!event.repeat) toggleRegion(id);
   });
   regionLayer.append(group);
-  demoRegionPaths.set(id, path);
+  regionPaths.set(id, path);
   return group;
 }
 
@@ -384,65 +727,215 @@ function renderDemoResult(source, paths, { methodId, strength }) {
   return canvas;
 }
 
+async function requestResult() {
+  resultRequest = new AbortController();
+  const params = new URLSearchParams({
+    method: redactionSettings.methodId === 'gaussian-blur' ? 'blur' : redactionSettings.methodId,
+    strength: redactionSettings.strength,
+  });
+  for (const id of selectedIds) params.append('selected', id);
+  const headers = {};
+  if (detectionToken) headers['X-Detection'] = detectionToken;
+  if (manualBoxes.size) headers['X-Manual'] = JSON.stringify([...manualBoxes.values()].map(({id,bbox}) => [id,...bbox]));
+  const response = await fetch('/api/redact?' + params, {
+    method: 'POST', headers, body: selectedFile,
+    signal: signalFor(resultRequest),
+  });
+  await checkResponse(response);
+  const blob = await response.blob();
+  if (blob.type !== 'image/png') throw new Error('返回的图片格式异常，请重新生成。');
+  return blob;
+}
+
 generateResult.addEventListener('click', async () => {
-  if (selectedFile || selectedIds.size === 0 || generateResult.disabled) return;
-  const paths = [...selectedIds].map(id => demoRegionPaths.get(id));
+  if (selectedIds.size === 0 || generateResult.disabled) return;
+  const paths = [...selectedIds].map(id => regionPaths.get(id));
   if (paths.some(path => !path)) return;
   invalidateResult();
   const version = resultVersion;
   generateResult.disabled = true;
-  processingStatus.textContent = '正在生成模拟结果…';
+  processingStatus.textContent = '正在生成结果…';
   try {
-    const source = new Image();
-    source.src = placeholder.querySelector('image').getAttribute('href');
-    await source.decode();
-    if (version !== resultVersion) return;
-    if (source.naturalWidth !== canvasSize.width || source.naturalHeight !== canvasSize.height) {
-      throw new Error('Unexpected demo image dimensions');
+    let result;
+    if (selectedFile) {
+      const blob = await requestResult();
+      if (version !== resultVersion) return;
+      result = URL.createObjectURL(blob);
+      const output = new Image();
+      output.src = result;
+      try {
+        await output.decode();
+        if (output.naturalWidth !== canvasSize.width || output.naturalHeight !== canvasSize.height) {
+          throw new Error('结果尺寸不正确，请重新生成。');
+        }
+      } catch (error) {
+        URL.revokeObjectURL(result);
+        throw error;
+      }
+      if (version !== resultVersion) {
+        URL.revokeObjectURL(result);
+        return;
+      }
+    } else {
+      const source = new Image();
+      source.src = placeholder.querySelector('image').getAttribute('href');
+      await source.decode();
+      if (version !== resultVersion) return;
+      if (source.naturalWidth !== canvasSize.width || source.naturalHeight !== canvasSize.height) {
+        throw new Error('Unexpected demo image dimensions');
+      }
+      result = renderDemoResult(source, paths, redactionSettings).toDataURL('image/png');
     }
-    const result = renderDemoResult(source, paths, redactionSettings).toDataURL('image/png');
     resultPreview.src = result;
     downloadResult.href = result;
     resultEmpty.hidden = true;
     resultPreview.hidden = false;
     resultInfo.hidden = false;
     delete processingStatus.dataset.stale;
-    processingStatus.textContent = '模拟结果已生成。';
+    processingStatus.textContent = selectedFile ? '脱敏完成，请核对后下载。' : '模拟结果已生成。';
   } catch (error) {
     if (version !== resultVersion) return;
     processingStatus.dataset.error = 'true';
-    processingStatus.textContent = '生成失败，请重试。';
-    console.error('Failed to render demo result:', error);
+    processingStatus.textContent = selectedFile && error.name === 'Error' ? error.message : '生成失败，请重试。';
+    if (!detectionToken) console.error('Failed to render demo result:', error);
   } finally {
     if (version === resultVersion) generateResult.disabled = false;
   }
 });
 
+function displayDetections({ image, detections }) {
+  candidates = detections;
+  drawButton.disabled = false;
+  const combined = [...detections, ...manualBoxes.values()];
+  badges.length = 0;
+  regionLayer.replaceChildren();
+  regionPaths.clear();
+  const matchesDemo = image?.width === canvasSize.width && image?.height === canvasSize.height;
+
+  for (const group of detectionGroups) {
+    const results = combined.filter(detection => detection.category === group.dataset.category);
+    group.hidden = group.dataset.category === 'manual' ? !manualBoxes.size :
+      Boolean(selectedFile) && !detectionToken;
+    const items = group.querySelector('.detection-items');
+    group.querySelector('.detection-count').textContent = `${results.length} 项`;
+    items.replaceChildren(...results.map(result => {
+      const region = matchesDemo && drawRegion(result);
+      return createDetectionItem(result, Boolean(region));
+    }));
+    items.hidden = results.length === 0;
+  }
+  buildOverlapPanel(combined);
+  const kind = detectionToken ? '候选' : '模拟';
+  detectionStatus.textContent = detections.length ? `共 ${detections.length} 个${kind}区域` : `暂无${kind}区域`;
+}
+
 async function loadDetections() {
+  const controller = new AbortController();
+  mockRequest = controller;
+  configureImage('/static/visitor-demo.png', 1280, 960);
+  detectionStatus.textContent = '正在加载模拟数据…';
   try {
-    const response = await fetch('/api/mock/detections');
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const { image, detections } = await response.json();
-    regionLayer.replaceChildren();
-    demoRegionPaths.clear();
-    const matchesDemo = image?.width === canvasSize.width && image?.height === canvasSize.height;
-
-    for (const group of detectionGroups) {
-      const results = detections.filter(detection => detection.category === group.dataset.category);
-      const items = group.querySelector('.detection-items');
-      group.querySelector('.detection-count').textContent = `${results.length} 项`;
-      items.replaceChildren(...results.map(result => {
-        const region = matchesDemo && drawRegion(result);
-        return createDetectionItem(result, Boolean(region));
-      }));
-      items.hidden = results.length === 0;
-    }
-
-    detectionStatus.textContent = detections.length ? `共 ${detections.length} 个模拟区域` : '暂无模拟区域';
-  } catch (error) {
-    detectionStatus.textContent = '模拟数据加载失败，请刷新页面重试。';
-    console.error('Failed to load mock detections:', error);
+    const response = await fetch('/api/mock/detections', { signal: signalFor(controller) });
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    if (!controller.signal.aborted && !selectedFile) displayDetections(data);
+  } catch {
+    if (!controller.signal.aborted && !selectedFile) detectionStatus.textContent = '模拟数据加载失败，请刷新页面重试。';
   }
 }
 
+const manualBoxes = new Map();
+let nextBox = 1;
+let candidates = [];
+const drawButton = document.querySelector('#draw-box');
+const drawTip = document.querySelector('#draw-tip');
+const pane = document.querySelector('.viewfinder-original');
+const drawingSvg = regionLayer.ownerSVGElement;
+let draft = null;
+
+function refreshBoxes() {
+  displayDetections({image:canvasSize, detections:candidates});
+  syncSelection();
+}
+
+function cancelDraft() {
+  if (!draft) return;
+  draft.rect.remove();
+  const id = draft.pointer;
+  draft = null;
+  if (pane.hasPointerCapture(id)) pane.releasePointerCapture(id);
+}
+
+function setDrawing(active) {
+  cancelDraft();
+  pane.classList.toggle('drawing', active);
+  drawButton.setAttribute('aria-pressed', String(active));
+  drawButton.textContent = active ? '结束框选' : '手动框选';
+  drawTip.textContent = active ? '在原图拖动，可连续添加。按 Esc 退出。' : '可补充漏检区域，画好后自动选中。';
+}
+drawButton.onclick = () => setDrawing(!pane.classList.contains('drawing'));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && pane.classList.contains('drawing')) setDrawing(false);
+});
+
+function originalPoint(e) {
+  const transform = drawingSvg.getScreenCTM();
+  if (!transform) return null;
+  return new DOMPoint(e.clientX,e.clientY).matrixTransform(transform.inverse());
+}
+pane.addEventListener('pointerdown', e => {
+  if (!pane.classList.contains('drawing')) return;
+  e.stopImmediatePropagation();
+  if (!e.isPrimary || e.button !== 0 || draft) return;
+  const start = originalPoint(e);
+  if (!start || start.x<0 || start.y<0 || start.x>=canvasSize.width || start.y>=canvasSize.height) return;
+  e.preventDefault();
+  pane.setPointerCapture(e.pointerId);
+  const rect = svgElement('rect', {class:'draft'});
+  drawingSvg.append(rect);
+  draft = {start, rect, pointer:e.pointerId, x:e.clientX, y:e.clientY};
+}, true);
+
+function bounds(e) {
+  const end = originalPoint(e);
+  if (!end) return null;
+  const {start} = draft;
+  return [Math.max(0,Math.floor(Math.min(start.x,end.x))),
+          Math.max(0,Math.floor(Math.min(start.y,end.y))),
+          Math.min(canvasSize.width,Math.ceil(Math.max(start.x,end.x))),
+          Math.min(canvasSize.height,Math.ceil(Math.max(start.y,end.y)))];
+}
+pane.addEventListener('pointermove', e => {
+  if (draft?.pointer !== e.pointerId) return;
+  const box = bounds(e);
+  if (!box) return;
+  const [x,y,r,b] = box;
+  for (const [key,value] of Object.entries({x,y,width:r-x,height:b-y})) draft.rect.setAttribute(key,value);
+});
+pane.addEventListener('pointerup', e => {
+  if (draft?.pointer !== e.pointerId) return;
+  const bbox = bounds(e);
+  const tiny = Math.abs(e.clientX-draft.x)<3 || Math.abs(e.clientY-draft.y)<3;
+  cancelDraft();
+  if (tiny || !validBox(bbox)) {
+    drawTip.textContent = '请拖出矩形，较小的区域可先放大。';
+    return;
+  }
+  if (manualBoxes.size >= 100) {
+    drawTip.textContent = '最多保留 100 个手动区域，请先删除多余区域。';
+    return;
+  }
+  const id = 'M' + String(nextBox++).padStart(3,'0');
+  manualBoxes.set(id,{id,category:'manual',bbox});
+  selectedIds.add(id);
+  refreshBoxes();
+  drawTip.textContent = id + ' 已选中，可继续框选或点击结束框选。';
+});
+for (const type of ['pointercancel','lostpointercapture']) {
+  pane.addEventListener(type, e => { if (draft?.pointer === e.pointerId) cancelDraft(); });
+}
+pane.addEventListener('wheel', e => {
+  if (draft) { e.preventDefault(); e.stopImmediatePropagation(); }
+}, {capture:true,passive:false});
+window.addEventListener('blur',cancelDraft);
 loadDetections();
