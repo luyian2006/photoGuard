@@ -1,0 +1,511 @@
+{
+  "notice": "Handwritten fictional integration fixture, not OCR inference or accuracy evidence.",
+  "image": {
+    "width": 1000,
+    "height": 620
+  },
+  "regions": [
+    {
+      "id": "T0001",
+      "category": "text",
+      "bbox": [
+        20,
+        20,
+        920,
+        60
+      ],
+      "corners": [
+        [
+          20,
+          20
+        ],
+        [
+          920,
+          20
+        ],
+        [
+          920,
+          60
+        ],
+        [
+          20,
+          60
+        ]
+      ],
+      "text": "邮箱：demo@example.com",
+      "confidence": 1.0,
+      "source": "handwritten_fixture",
+      "hits": [
+        {
+          "category": "email",
+          "reason": "邮箱格式候选",
+          "span": [
+            3,
+            19
+          ]
+        }
+      ],
+      "sensitive_type": "email",
+      "rule_version": "2.0.0"
+    },
+    {
+      "id": "T0002",
+      "category": "text",
+      "bbox": [
+        20,
+        75,
+        920,
+        115
+      ],
+      "corners": [
+        [
+          20,
+          75
+        ],
+        [
+          920,
+          75
+        ],
+        [
+          920,
+          115
+        ],
+        [
+          20,
+          115
+        ]
+      ],
+      "text": "学号：2026001234",
+      "confidence": 1.0,
+      "source": "handwritten_fixture",
+      "hits": [],
+      "sensitive_type": null,
+      "rule_version": "2.0.0"
+    },
+    {
+      "id": "T0003",
+      "category": "text",
+      "bbox": [
+        20,
+        130,
+        920,
+        170
+      ],
+      "corners": [
+        [
+          20,
+          130
+        ],
+        [
+          920,
+          130
+        ],
+        [
+          920,
+          170
+        ],
+        [
+          20,
+          170
+        ]
+      ],
+      "text": "姓名：张三",
+      "confidence": 1.0,
+      "source": "handwritten_fixture",
+      "hits": [
+        {
+          "category": "person_name",
+          "reason": "字段标签及内容格式候选（不保证隐私判断正确）",
+          "span": [
+            3,
+            5
+          ]
+        }
+      ],
+      "sensitive_type": "person_name",
+      "rule_version": "2.0.0"
+    },
+    {
+      "id": "T0004",
+      "category": "text",
+      "bbox": [
+        20,
+        185,
+        920,
+        225
+      ],
+      "corners": [
+        [
+          20,
+          185
+        ],
+        [
+          920,
+          185
+        ],
+        [
+          920,
+          225
+        ],
+        [
+          20,
+          225
+        ]
+      ],
+      "text": "地址：示例市示例区测试路1号",
+      "confidence": 1.0,
+      "source": "handwritten_fixture",
+      "hits": [
+        {
+          "category": "address",
+          "reason": "字段标签及内容格式候选（不保证隐私判断正确）",
+          "span": [
+            3,
+            14
+          ]
+        }
+      ],
+      "sensitive_type": "address",
+      "rule_version": "2.0.0"
+    },
+    {
+      "id": "T0005",
+      "category": "text",
+      "bbox": [
+        20,
+        240,
+        920,
+        280
+      ],
+      "corners": [
+        [
+          20,
+          240
+        ],
+        [
+          920,
+          240
+        ],
+        [
+          920,
+          280
+        ],
+        [
+          20,
+          280
+        ]
+      ],
+      "text": "护照号：E12345678",
+      "confidence": 1.0,
+      "source": "handwritten_fixture",
+      "hits": [
+        {
+          "category": "id_number",
+          "reason": "字段标签及内容格式候选（不保证隐私判断正确）",
+          "span": [
+            4,
+            13
+          ]
+        }
+      ],
+      "sensitive_type": "id_number",
+      "rule_version": "2.0.0"
+    },
+    {
+      "id": "T0006",
+      "category": "text",
+      "bbox": [
+        20,
+        295,
+        920,
+        335
+      ],
+      "corners": [
+        [
+          20,
+          295
+        ],
+        [
+          920,
+          295
+        ],
+        [
+          920,
+          335
+        ],
+        [
+          20,
+          335
+        ]
+      ],
+      "text": "银行账号：TEST123456",
+      "confidence": 1.0,
+      "source": "handwritten_fixture",
+      "hits": [
+        {
+          "category": "bank_account",
+          "reason": "字段标签及内容格式候选（不保证隐私判断正确）",
+          "span": [
+            5,
+            15
+          ]
+        }
+      ],
+      "sensitive_type": "bank_account",
+      "rule_version": "2.0.0"
+    },
+    {
+      "id": "T0007",
+      "category": "text",
+      "bbox": [
+        20,
+        350,
+        920,
+        390
+      ],
+      "corners": [
+        [
+          20,
+          350
+        ],
+        [
+          920,
+          350
+        ],
+        [
+          920,
+          390
+        ],
+        [
+          20,
+          390
+        ]
+      ],
+      "text": "验证码：TEST42",
+      "confidence": 1.0,
+      "source": "handwritten_fixture",
+      "hits": [
+        {
+          "category": "other_sensitive",
+          "reason": "字段标签及内容格式候选（不保证隐私判断正确）",
+          "span": [
+            4,
+            10
+          ]
+        }
+      ],
+      "sensitive_type": "other_sensitive",
+      "rule_version": "2.0.0"
+    },
+    {
+      "id": "T0008",
+      "category": "text",
+      "bbox": [
+        20,
+        405,
+        920,
+        445
+      ],
+      "corners": [
+        [
+          20,
+          405
+        ],
+        [
+          920,
+          405
+        ],
+        [
+          920,
+          445
+        ],
+        [
+          20,
+          445
+        ]
+      ],
+      "text": "订单号：2026001234",
+      "confidence": 1.0,
+      "source": "handwritten_fixture",
+      "hits": [],
+      "sensitive_type": null,
+      "rule_version": "2.0.0"
+    },
+    {
+      "id": "T0009",
+      "category": "text",
+      "bbox": [
+        20,
+        460,
+        920,
+        500
+      ],
+      "corners": [
+        [
+          20,
+          460
+        ],
+        [
+          920,
+          460
+        ],
+        [
+          920,
+          500
+        ],
+        [
+          20,
+          500
+        ]
+      ],
+      "text": "访客证号 PG-DEMO-042",
+      "confidence": 1.0,
+      "source": "handwritten_fixture",
+      "hits": [],
+      "sensitive_type": null,
+      "rule_version": "2.0.0"
+    },
+    {
+      "id": "T0010",
+      "category": "text",
+      "bbox": [
+        20,
+        515,
+        920,
+        555
+      ],
+      "corners": [
+        [
+          20,
+          515
+        ],
+        [
+          920,
+          515
+        ],
+        [
+          920,
+          555
+        ],
+        [
+          20,
+          555
+        ]
+      ],
+      "text": "活动批次：13800138000",
+      "confidence": 1.0,
+      "source": "handwritten_fixture",
+      "hits": [
+        {
+          "category": "phone",
+          "reason": "中国大陆手机号格式候选",
+          "span": [
+            5,
+            16
+          ]
+        }
+      ],
+      "sensitive_type": "phone",
+      "rule_version": "2.0.0"
+    }
+  ],
+  "display": {
+    "image": {
+      "width": 1000,
+      "height": 620
+    },
+    "detections": [
+      {
+        "id": "T0001",
+        "category": "text",
+        "bbox": [
+          20,
+          20,
+          920,
+          60
+        ],
+        "text": "邮箱：demo@example.com",
+        "detectionType": "电子邮箱",
+        "matchReason": "邮箱格式候选"
+      },
+      {
+        "id": "T0003",
+        "category": "text",
+        "bbox": [
+          20,
+          130,
+          920,
+          170
+        ],
+        "text": "姓名：张三",
+        "detectionType": "姓名",
+        "matchReason": "字段标签及内容格式候选（不保证隐私判断正确）"
+      },
+      {
+        "id": "T0004",
+        "category": "text",
+        "bbox": [
+          20,
+          185,
+          920,
+          225
+        ],
+        "text": "地址：示例市示例区测试路1号",
+        "detectionType": "地址",
+        "matchReason": "字段标签及内容格式候选（不保证隐私判断正确）"
+      },
+      {
+        "id": "T0005",
+        "category": "text",
+        "bbox": [
+          20,
+          240,
+          920,
+          280
+        ],
+        "text": "护照号：E12345678",
+        "detectionType": "证件号码",
+        "matchReason": "字段标签及内容格式候选（不保证隐私判断正确）"
+      },
+      {
+        "id": "T0006",
+        "category": "text",
+        "bbox": [
+          20,
+          295,
+          920,
+          335
+        ],
+        "text": "银行账号：TEST123456",
+        "detectionType": "银行卡／账户",
+        "matchReason": "字段标签及内容格式候选（不保证隐私判断正确）"
+      },
+      {
+        "id": "T0007",
+        "category": "text",
+        "bbox": [
+          20,
+          350,
+          920,
+          390
+        ],
+        "text": "验证码：TEST42",
+        "detectionType": "其他敏感文字",
+        "matchReason": "字段标签及内容格式候选（不保证隐私判断正确）"
+      },
+      {
+        "id": "T0010",
+        "category": "text",
+        "bbox": [
+          20,
+          515,
+          920,
+          555
+        ],
+        "text": "活动批次：13800138000",
+        "detectionType": "手机号",
+        "matchReason": "中国大陆手机号格式候选"
+      }
+    ]
+  }
+}

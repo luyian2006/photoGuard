@@ -1,0 +1,62 @@
+{
+  "checked_on": "2026-12-13",
+  "observations": [
+    {
+      "source": "PyPI JSON, first request series",
+      "packages": {
+        "paddlepaddle": {
+          "version": "3.3.1",
+          "requires_python": null,
+          "windows_cp313_wheels": [
+            "paddlepaddle-3.3.1-cp313-cp313-win_amd64.whl"
+          ],
+          "universal_wheels": []
+        },
+        "paddleocr": {
+          "version": "3.8.0",
+          "requires_python": ">=3.9",
+          "windows_cp313_wheels": [],
+          "universal_wheels": [
+            "paddleocr-3.8.0-py3-none-any.whl"
+          ]
+        },
+        "paddlex": {
+          "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+        },
+        "opencv-contrib-python": {
+          "error": "<urlopen error _ssl.c:1001: The handshake operation timed out>"
+        },
+        "numpy": {
+          "error": "The read operation timed out"
+        }
+      }
+    },
+    {
+      "source": "PyPI JSON, second request series",
+      "packages": {
+        "paddlepaddle": {
+          "error": "The read operation timed out"
+        },
+        "paddleocr": {
+          "error": "<urlopen error _ssl.c:1001: The handshake operation timed out>"
+        },
+        "paddlex": {
+          "error": "The read operation timed out"
+        },
+        "aiohappyeyeballs": {
+          "version": "2.7.1",
+          "requires_python": ">=3.10",
+          "windows_cp313": [],
+          "universal": [
+            "aiohappyeyeballs-2.7.1-py3-none-any.whl"
+          ]
+        }
+      }
+    }
+  ],
+  "resolution": {
+    "status": "incomplete",
+    "first_error": "No matching distribution found for aiohappyeyeballs==2.7.1",
+    "note": "A later metadata request found a Python >=3.10 universal wheel for that exact version. Index/network failure is not evidence of Python 3.13 incompatibility."
+  }
+}

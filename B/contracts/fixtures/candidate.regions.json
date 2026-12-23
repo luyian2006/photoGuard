@@ -1,0 +1,45 @@
+[
+  {
+    "id": "T0001",
+    "category": "text",
+    "bbox": [
+      30,
+      60,
+      500,
+      110
+    ],
+    "corners": [
+      [
+        30,
+        60
+      ],
+      [
+        500,
+        60
+      ],
+      [
+        500,
+        110
+      ],
+      [
+        30,
+        110
+      ]
+    ],
+    "text": "Email: demo@example.com",
+    "confidence": 0.95,
+    "source": "fictional_fixture",
+    "hits": [
+      {
+        "category": "email",
+        "reason": "邮箱格式候选",
+        "span": [
+          7,
+          23
+        ]
+      }
+    ],
+    "sensitive_type": "email",
+    "rule_version": "2.0.0"
+  }
+]
