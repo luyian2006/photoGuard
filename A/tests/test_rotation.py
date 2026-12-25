@@ -25,8 +25,8 @@ class Rotation(unittest.TestCase):
 
     def test_mixed_orientation_faces_are_both_detected(self):
         image=np.zeros((100,200,3),np.uint8)
-        outputs=[(np.array([[10,10,40,40,.8]]),[[{'source':'A','score':.8}]]),
-                 (np.array([[20,120,60,160,.7]]),[[{'source':'B','score':.7}]]),
+        outputs=[(np.array([[10,10,40,40,.95]]),[[{'source':'A','score':.95}]]),
+                 (np.array([[20,120,60,160,.95]]),[[{'source':'B','score':.95}]]),
                  (np.empty((0,5)),[]),(np.empty((0,5)),[])]
         with patch('algorithms.face_detector.detect_rows',side_effect=outputs) as raw:
             result=detect_faces(image,'unused')
@@ -36,7 +36,7 @@ class Rotation(unittest.TestCase):
 
     def test_multiview_same_face_is_merged(self):
         image=np.zeros((100,100,3),np.uint8)
-        outputs=[(np.array([[20,20,80,80,.8]]),[[{'source':'A','score':.8}]])]*4
+        outputs=[(np.array([[20,20,80,80,.95]]),[[{'source':'A','score':.95}]])]*4
         with patch('algorithms.face_detector.detect_rows',side_effect=outputs):
             result=detect_faces(image,'unused')
         self.assertEqual(len(result),1)

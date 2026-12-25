@@ -68,7 +68,7 @@ def run(input_path, output_dir=ROOT / "outputs", selection="none", method="solid
         "image": {"width": image.shape[1], "height": image.shape[0],
                   "coordinate_space": "EXIF-corrected original image",
                   "bbox_format": "[x1, y1, x2, y2)"},
-        "detectors": {"face": "F7 B_F4 .50 + SCRFD-10G BN KPS .30; rotations 0/90/180/270",
+        "detectors": {"face": "F7 raw .50/.30 + source-specific quality gates; bounded rotations + dark-proposal rescue",
                       "face_rotations_clockwise": [0,90,180,270],
                       "score_threshold": SCORE_THRESHOLD, "nms_threshold": NMS_THRESHOLD,
                       "qr": DETECTOR_NAME, "opencv": cv2.__version__},
@@ -76,7 +76,7 @@ def run(input_path, output_dir=ROOT / "outputs", selection="none", method="solid
         "postprocessing": {"policy": POLICY,
                            "face_candidates_before_merge": sum(r.get("merged_candidates", 1) for r in faces),
                            "qr_candidates_before_merge": sum(r.get("merged_candidates", 1) for r in codes),
-                           "box_policy": "union of grouped candidates; fixed-anchor grouping"},
+                           "box_policy": "fixed-anchor union; QR square-edge coverage compensation"},
         "counts": {"face": len(faces), "qr": len(codes)}, "regions": regions}
     output_dir.mkdir(parents=True, exist_ok=True)
     save_image(output_dir / "preview.png", draw_regions(image, regions))
