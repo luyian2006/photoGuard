@@ -25,6 +25,7 @@ let mockRequest;
 
 function beginChange() {
   photoVersion++;
+  invalidateResult();
   photoRequest?.abort();
   photoRequest = new AbortController();
   cancelPendingPhoto();
@@ -35,8 +36,8 @@ function beginChange() {
   }
 }
 
-function signalFor(controller) {
-  return AbortSignal.any([controller.signal, AbortSignal.timeout(90000)]);
+function signalFor(controller, timeout = 90000) {
+  return AbortSignal.any([controller.signal, AbortSignal.timeout(timeout)]);
 }
 
 async function checkResponse(response) {
@@ -78,6 +79,7 @@ function showPhoto(file, image, sample = null) {
   placeholder.querySelector('image').removeAttribute('href');
   detectionToken = null;
   detectButton.hidden = !file;
+  detectButton.textContent = '本机检测';
   detectButton.disabled = false;
   localStatus.textContent = '仅在浏览器中预览。点击检测后将照片发送至本地服务。';
   regionLayer.replaceChildren();
@@ -239,10 +241,17 @@ async function detectPhoto() {
   const version = photoVersion;
   detectButton.disabled = true;
   photoError.textContent = '';
-  localStatus.textContent = '正在本机检测隐私区域…';
+  const started = performance.now();
+  localStatus.textContent = '正在本机检测人脸、二维码和文字，首次加载模型可能较慢。';
+  const timer = setInterval(() => {
+    if (version !== photoVersion) return;
+    const seconds = Math.floor((performance.now() - started) / 1000);
+    localStatus.textContent = `正在本机检测 · 已用 ${seconds} 秒。请稍候，可换图取消。`;
+  }, 1000);
   try {
     const response = await fetch('/api/detect', {
-      method: 'POST', body: selectedFile, signal: signalFor(photoRequest),
+      // B 的独立 OCR 最长等待 180 秒，另留时间给 A 和上传。
+      method: 'POST', body: selectedFile, signal: signalFor(photoRequest, 240000),
     });
     await checkResponse(response);
     const data = await response.json();
@@ -255,13 +264,17 @@ async function detectPhoto() {
       releaseDetection(data.token);
       throw new Error('图片方向或尺寸不一致，请转换为 PNG 后重试。');
     }
+    releaseDetection(detectionToken);
+    // 重新检测后自动编号可能变化，仅保留用户画的选区。
+    for (const id of selectedIds) if (!manualBoxes.has(id)) selectedIds.delete(id);
     detectionToken = data.token;
     configureImage(preview.src, data.image.width, data.image.height);
     placeholder.hidden = false;
     preview.hidden = true;
-    detectButton.hidden = true;
     for (const element of demoResults) element.hidden = false;
     const checkedText = ['ready', 'ordinary', 'no_text'].includes(data.text_detection);
+    detectButton.hidden = checkedText;
+    detectButton.textContent = checkedText ? '本机检测' : '重新检测';
     const messages = {
       ready: '发现敏感文字候选，请人工复核。',
       ordinary: '识别到文字，未命中敏感规则，请人工复核。',
@@ -283,8 +296,10 @@ async function detectPhoto() {
     if (version !== photoVersion) return;
     photoFeedback.textContent = '';
     localStatus.textContent = '可手动框选，生成时图片将发送到本机服务。';
-    photoError.textContent = error.name === 'Error' ? error.message : '检测服务无响应或返回异常，请重试。';
+    photoError.textContent = error.name === 'TimeoutError' ? '检测超时，请重试或手动框选。'
+      : error.name === 'Error' ? error.message : '检测服务无响应或返回异常，请重试。';
   } finally {
+    clearInterval(timer);
     if (version === photoVersion) detectButton.disabled = false;
   }
 }
@@ -294,6 +309,7 @@ const detectionGroups = document.querySelectorAll('.detection-group');
 const demoResults = document.querySelectorAll('#detections .mock-label, .detection-status, #detection-status, .detection-list');
 const localStatus = document.querySelector('#local-status');
 const selectionCount = document.querySelector('#selection-count');
+const selectAll = document.querySelector('#select-all');
 const clearSelection = document.querySelector('#clear-selection');
 const selectedIds = new Set();
 const methodInput = document.querySelector('#redaction-method');
@@ -458,6 +474,7 @@ function syncSelection() {
     }
   }
   selectionCount.textContent = `已选择 ${selectedIds.size} 个区域`;
+  selectAll.disabled = regionPaths.size === selectedIds.size;
   clearSelection.disabled = selectedIds.size === 0;
   const conflict = hasConflict();
   document.querySelector('#controls').classList.toggle('conflict', conflict);
@@ -486,6 +503,10 @@ function toggleRegion(id) {
   syncSelection();
 }
 
+selectAll.addEventListener('click', () => {
+  for (const id of regionPaths.keys()) selectedIds.add(id);
+  syncSelection();
+});
 clearSelection.addEventListener('click', resetSelection);
 updateSettings();
 syncSelection();
@@ -825,6 +846,7 @@ function displayDetections({ image, detections }) {
     items.hidden = results.length === 0;
   }
   buildOverlapPanel(combined);
+  selectAll.disabled = regionPaths.size === selectedIds.size;
   const kind = detectionToken ? '候选' : '模拟';
   detectionStatus.textContent = detections.length ? `共 ${detections.length} 个${kind}区域` : `暂无${kind}区域`;
 }
