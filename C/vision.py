@@ -2,6 +2,7 @@
 import hashlib
 import json
 import secrets
+import struct
 import sys
 import time
 from io import BytesIO
@@ -9,22 +10,17 @@ from pathlib import Path
 from threading import Lock
 
 from fastapi import HTTPException
-from PIL import Image
+from PIL import Image, ImageOps
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 # B is optional at runtime. Keep its adapter isolated from A and only load
 # PaddleOCR lazily when local B model files are available.
 B_ROOT = ROOT / "B"
-b_snapshot = ROOT / "C/outputs/b-main/B"
-if not (B_ROOT / "photoguard_b/service.py").is_file() and (b_snapshot / "photoguard_b/service.py").is_file():
-    B_ROOT = b_snapshot
 if B_ROOT.is_dir():
     sys.path.insert(0, str(B_ROOT))
-# Prefer the team's checkout once it includes rotation support.
-snapshot = ROOT / "C" / "outputs" / "a8abc87"
-if not (ROOT / "A/algorithms/rotation.py").is_file() and (snapshot / "A/algorithms/rotation.py").is_file():
-    sys.path.insert(0, str(snapshot))
+from A.algorithms.inference_limits import bounded_image
 from A.algorithms.image_io import read_image
 import cv2
 from A.algorithms.masks import build_mask, region_mask
@@ -118,6 +114,10 @@ def example_path(name):
     return EXAMPLES / (name + (".jpg" if name == "exif" else ".png"))
 
 
+# Only OCR uses this limit. A controls its own tiles in original coordinates.
+MAX_DETECT_EDGE = 1440
+
+
 def decode(body):
     try:
         with Image.open(BytesIO(body), formats=["JPEG", "PNG", "WEBP"]) as image:
@@ -125,10 +125,29 @@ def decode(body):
                 raise HTTPException(400, "暂不支持动态 WebP，请选择静态图片。")
             if image.width * image.height > 24_000_000:
                 raise HTTPException(413, "图片超过 2400 万像素，请缩小后重试。")
-        # A uses Pillow, which also accepts seekable in-memory files.
-        return read_image(BytesIO(body))
-    except (Image.DecompressionBombError, OSError, ValueError, SyntaxError, cv2.error) as exc:
+            ImageOps.exif_transpose(image, in_place=True)
+            rgb = image if image.mode == "RGB" else image.convert("RGB")
+            pixels = np.frombuffer(rgb.tobytes("raw", "BGR"), dtype=np.uint8)
+            return pixels.reshape(rgb.height, rgb.width, 3)
+    except (Image.DecompressionBombError, OSError, ValueError, SyntaxError, OverflowError, struct.error) as exc:
         raise HTTPException(400, "无法读取 JPG、PNG 或 WebP 图片。") from exc
+
+
+def restore_regions(rows, shape, width, height):
+    h, w = shape[:2]
+    if (w, h) == (width, height):
+        return rows
+    restored = []
+    for row in rows:
+        l, t, r, b = row["bbox"]
+        # Round outwards to retain the complete half-open box.
+        box = [l * width // w, t * height // h,
+               (r * width + w - 1) // w, (b * height + h - 1) // h]
+        item = {**row, "bbox": box}
+        if row.get("corners"):
+            item["corners"] = [[x * width / w, y * height / h] for x, y in row["corners"]]
+        restored.append(item)
+    return restored
 
 
 def infer(original):
@@ -149,7 +168,12 @@ def infer(original):
         return faces + codes
     except ImportError as exc:
         raise HTTPException(503, "请检查 A 模块版本（需支持旋转检测）和推理依赖。") from exc
-    except (OSError, ValueError, RuntimeError, cv2.error) as exc:
+    except Exception as exc:
+        # ONNX Runtime exposes native failures outside Python's RuntimeError tree.
+        if not isinstance(exc, (OSError, ValueError, RuntimeError, cv2.error)) and not (
+            type(exc).__module__.startswith("onnxruntime.")
+        ):
+            raise
         raise HTTPException(503, "A 检测失败，请检查本地模型和运行环境。") from exc
 
 
@@ -159,8 +183,12 @@ def detect(body, example=None, *, with_status=False):
     height, width = original.shape[:2]
     if example is None:
         regions = infer(original)
-        texts, status = _detect_text(original)
-        regions = regions + texts
+        # Preserve QR rescue crops and coverage compensation from A. Only
+        # project B's final display boxes, including verified inline spans.
+        preview = bounded_image(original, MAX_DETECT_EDGE)
+        del original
+        texts, status = _detect_text(preview)
+        regions = regions + restore_regions(texts, preview.shape, width, height)
     else:
         if body != example_path(example).read_bytes():
             raise HTTPException(409, "样例与图片不一致。")
@@ -243,7 +271,10 @@ def render(body, token, selected, method, strength, manual=None):
                     raise ValueError
     except ValueError as exc:
         raise HTTPException(409, "选区与未选区域重叠，请同时选择或取消重叠的区域。") from exc
+    if boxes:
+        del base
     result = redact(original, mask, method, strength)
+    del original, mask
     ok, png = cv2.imencode(".png", result)
     if not ok:
         raise HTTPException(500, "PNG 编码失败。")

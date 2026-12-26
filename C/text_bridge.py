@@ -32,7 +32,7 @@ class ChildService:
     @staticmethod
     def exchange(child, image):
         child.stdin.write(struct.pack(">II", *image.shape[:2]))
-        child.stdin.write(image.tobytes())
+        child.stdin.write(memoryview(image).cast("B"))
         child.stdin.flush()
         return json.loads(child.stdout.readline())
 

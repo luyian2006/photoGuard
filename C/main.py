@@ -135,6 +135,8 @@ def example(name: str):
 
 MAX_BYTES = 20 * 1024 * 1024
 _slots = asyncio.BoundedSemaphore(2)
+# One image in computation, one queued. Static routes stay responsive.
+_compute = asyncio.Lock()
 
 
 @asynccontextmanager
@@ -150,6 +152,14 @@ async def image_job(request: Request):
         except ClientDisconnect as exc:
             raise HTTPException(400, "图片传输中断。") from exc
         yield body
+
+
+async def compute(function, *args, **kwargs):
+    async with _compute:
+        try:
+            return await run_in_threadpool(function, *args, **kwargs)
+        except MemoryError as exc:
+            raise HTTPException(503, "可用内存不足，请关闭占用内存的程序或缩小图片后重试。") from exc
 
 
 async def image_body(request: Request):
@@ -182,9 +192,10 @@ def discard_detection(x_detection: str = Header()):
 @app.post("/api/detect")
 async def detect(request: Request, example: str | None = None):
     async with image_job(request) as body:
-        token, image, regions, status = await run_in_threadpool(vision.detect, body, example, with_status=True)
+        token, image, regions, status = await compute(vision.detect, body, example, with_status=True)
     return {"image": image, "detections": display_regions(regions),
             "source": "replay" if example else "live", "token": token,
+            "downscaled": example is None and max(image.values()) > vision.MAX_DETECT_EDGE,
             "text_detection": status}
 
 
@@ -195,5 +206,5 @@ async def redact(request: Request, x_detection: str | None = Header(None),
                  method: Literal["solid", "mosaic", "blur"] = "solid",
                  strength: int = Query(60, ge=1, le=100)):
     async with image_job(request) as body:
-        png = await run_in_threadpool(vision.render, body, x_detection, selected, method, strength, x_manual)
+        png = await compute(vision.render, body, x_detection, selected, method, strength, x_manual)
     return Response(png, media_type="image/png", headers={"Cache-Control": "no-store"})

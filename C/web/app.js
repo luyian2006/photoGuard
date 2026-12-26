@@ -282,7 +282,8 @@ async function detectPhoto() {
       unavailable: 'B 文字模型或依赖未就绪，请手动复核文字。',
       failed: '文字检测失败，请手动复核文字。',
     };
-    localStatus.textContent = messages[data.text_detection] || '未执行文字检测，请人工复核。';
+    localStatus.textContent = (messages[data.text_detection] || '未执行文字检测，请人工复核。')
+      + (data.downscaled ? ' 文字检测使用缩略图，导出保留原尺寸。请放大检查小脸、小码和细小文字。' : '');
     photoFeedback.textContent = '';
     setMode(true);
     if (checkedText) {
