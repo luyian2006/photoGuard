@@ -37,3 +37,5 @@ C/.venv/bin/python -m uvicorn C.main:app --host 127.0.0.1 --port 8000
 默认示例只演示交互。上传图片后点击「本机检测」或打开 A 样例会调用真实算法。需要完整检测时，按 [A/B 联调手册](docs/integration-runbook.md) 配置推理环境和模型。请仅用获准的测试图片。
 
 [查看第三周验收记录](docs/acceptance/2026-12-25.md)
+
+启用 017 句中姓名、地址和局部遮挡时，请在启动服务前配置本机 009 权重，详见 [B 接入说明](../B/INTEGRATION.md)。未配置权重时沿用 v2 规则。

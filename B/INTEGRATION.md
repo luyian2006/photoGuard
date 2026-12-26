@@ -1,38 +1,39 @@
 # B 文字检测接口 v1
 
-主分支提供 Python 服务、独立工作进程和展示适配器。安装步骤见[真实 OCR 速查](docs/C_REAL_OCR_QUICKSTART.md)。
+## 在主分支启用 017
 
-## 独立集成分支
+先按 [C 联调手册](../C/docs/integration-runbook.md) 配置 A、B 的推理依赖和 OCR 模型。在仓库根目录的 PowerShell 中设置以下变量，再启动 C。示例假设本机已有 009 版 linear.json，路径可换成其他本地绝对路径。权重不随代码分发，请勿提交。
 
-以下 HTTP、网页和 A 文字掩码扩展仅适用于 [feat/b-integration](https://github.com/luyian2006/photoGuard/tree/feat/b-integration)。主分支的 C 保留模拟接口，A 的掩码入口只支持 face 和 qr。
+```powershell
+$env:PHOTOGUARD_B_PYTHON = (Resolve-Path C/outputs/b-env/Scripts/python.exe -ErrorAction Stop).Path
+$env:PHOTOGUARD_B_LINEAR_MODEL = (Resolve-Path B/models/linear.json -ErrorAction Stop).Path
+$env:PHOTOGUARD_B_CONTEXT = "7"
+C/.venv/Scripts/python.exe -m uvicorn C.main:app --host 127.0.0.1 --port 8000
+```
 
-C 从环境变量 PHOTOGUARD_B_PYTHON 读取 B 解释器的绝对路径，未设置时沿用 C 的解释器。每个 Web 进程按需启动一个独立 B 子进程，串行处理，模型首次使用时加载。建议本地单进程运行。换模型或更新代码后重启服务。
+C 的独立 OCR 子进程、同进程调用和 B 的独立 worker 共用 `photoguard_b.runtime.configured_service()`。更改配置后重启进程。
 
-## 稳定边界
+- 未设置线性模型时使用原有 v2 规则。直接构造 `TextService()` 也保留该行为。
+- 已设置模型时默认使用模式 7（017）。模式 6 可回退到 016。模式 0–5 分别保留线性分类、上下文、表单、字段、局部遮挡和表单上下文逻辑。
+- 已指定的模型缺失或内容无效时，检查 C 的 `text_detection` 状态和模型路径。OCR 失败不能视为图片没有隐私。
 
-POST /api/v1/text/detections 请求体为原始 JPEG 或 PNG 字节，最大 16 MiB、1600 万像素、单帧。成功为 [display v1](contracts/display.schema.json)，仅返回命中的文字候选。响应禁止缓存。没有候选时 detections 为空，仍需用户核对。原图和原始 OCR 不写入业务文件。C 通过图片版本丢弃切图后的旧响应，结果 ID 仅在本次检测内有效。
+## 检测与导出
 
-失败响应包含 error 字符串。400 INVALID_IMAGE，413 IMAGE_TOO_LARGE，503 MODEL_UNAVAILABLE 或 OCR_BUSY，504 OCR_TIMEOUT，502 OCR_FAILED。180 秒超时会结束子进程，下次请求重新启动。此接口仅用于本机检测，导出由浏览器在原图上执行。
+主分支网页上传图片后点击「本机检测」。C 的 `POST /api/detect` 将同一份已校正方向的 BGR 图像交给 A 和 B。文字结果按 ID 合并。选择候选后通过 `POST /api/redact` 导出 PNG。旧集成分支的 `/api/v1/text/detections` 仅用于旧版启动器。
 
-## 修改 B 算法
-
-在 B 目录下可以直接调用以下接口。
+在 B 目录中也可直接调用以下接口。
 
 ```python
-from photoguard_b.service import TextService
+from photoguard_b.runtime import configured_service
 
-service = TextService()
+service = configured_service()
 result = service.detect_for_c("examples/email.png")
 display = result["display"]
 raw_regions = result["regions"]
 ```
 
-已有 EXIF 校正后的 uint8 BGR 数组可用 service.detect_bgr(image)。默认启用稳定 OCR 和规则 v2。将新的模型工厂和分类函数通过 TextService(factory=..., classify=...) 注入 worker.py 的服务构造处即可。工厂无参数，返回实现 detect(bgr) 的对象。分类函数接收整页原始区域列表，返回符合 [B 原始契约](B_API.md) 的列表，保留 ID、坐标、原文和置信度，更新 hits、sensitive_type 和 rule_version。实验模型输出需要先经该适配，不能直接返回分类分数或简化列表。新增必填字段或更改坐标语义请另开 v2，维持 v1 兼容。
-
-仅在集成分支中，网页使用原图半开 bbox 选区和 Canvas 导出。Python 端需要多边形遮挡时，向 A 的 build_mask 传入同图全部可选区域及选中 ID，文字使用 raw_regions 中的 corners，避免把文字改成 qr。A 的人脸及二维码检测未接入真实照片按钮。示例页继续读取 /api/mock/detections。
+已有 uint8 BGR 数组时使用 `service.detect_bgr(image)`。原始 regions 保留整行坐标和 OCR 原文。display 中的 text 仍为整行，bbox 是实际遮挡的半开矩形。017 增强句中姓名和地址识别。单一命中且方向、置信度、字符间隙满足要求时才尝试句中缩框，局部复识结果需一致且得分至少 0.96，否则保留上一层选区。导出前仍需检查漏检和边界，必要时手动补框。
 
 ## 验证
 
-打开 B/examples/email.png，点击检测，选择邮箱候选，生成纯色脱敏并下载。检查输出尺寸 1400 × 900，选区外像素不变。清除照片后应回到访客证示例，旧下载失效。改变选择或参数后必须重新生成。
-
-算法开发建议从已集成版本创建独立分支，限于 B 内实现和测试。旧实验分支包含历史交接文件，移植需要的算法模块即可。
+在 B 目录执行 `python -m unittest discover -s tests`。在仓库根目录使用 C 环境执行 `python -m unittest discover -s C/tests`。启动本机服务后执行 `python C/tests/e2e_local.py` 检查真实联合检测和导出。默认使用 8000 端口，可通过 PHOTOGUARD_C_URL 指定其他本机地址。

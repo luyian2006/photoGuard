@@ -34,10 +34,10 @@ from A.algorithms.regions import assign_ids
 
 try:
     from photoguard_b.c_adapter import to_c_display as _b_to_c_display
-    from photoguard_b.service import TextService
+    from photoguard_b.runtime import configured_service
 except ImportError:
     _b_to_c_display = None
-    TextService = None
+    configured_service = None
 
 if __package__:
     from .text_bridge import create_service
@@ -92,12 +92,12 @@ def close_text():
 
 def _detect_text(original):
     global _text_detector
-    if TextService is None:
+    if configured_service is None:
         return [], "unavailable"
     try:
         with _inference:
             if _text_detector is None:
-                _text_detector = create_service(B_ROOT, TextService)
+                _text_detector = create_service(B_ROOT, configured_service)
             result = _text_detector.detect_bgr(original)
         raw = result["regions"]
         h, w = original.shape[:2]

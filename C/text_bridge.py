@@ -1,4 +1,4 @@
-"""Run B's TextService on the same corrected pixels as A, without sharing dependencies."""
+"""Run B's configured service on the same corrected pixels as A, without sharing dependencies."""
 import json
 import os
 from pathlib import Path
@@ -63,8 +63,8 @@ def serve():
     output = os.fdopen(os.dup(1), "wb")
     os.dup2(2, 1)
     sys.path.insert(0, sys.argv[1])
-    from photoguard_b.service import TextService
-    service = TextService()
+    from photoguard_b.runtime import configured_service
+    service = configured_service()
     stream = sys.stdin.buffer
     while header := stream.read(8):
         h, w = struct.unpack(">II", header)

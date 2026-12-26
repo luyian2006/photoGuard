@@ -34,3 +34,22 @@ class TextBridge(unittest.TestCase):
             detector.detect_bgr.side_effect = RuntimeError()
             self.assertEqual(vision._detect_text(src), ([], "failed"))
             self.assertEqual(vision.detect(vision.example_path("blank").read_bytes(), "blank", with_status=True)[3], "skipped")
+
+    def test_narrow_display_box_controls_export(self):
+        from photoguard_b.mock import load_case
+        result = load_case("mixed")
+        row = result["display"]["detections"][0]
+        orig = next(r for r in result["regions"] if r["id"] == row["id"])
+        x, y, right, bottom = orig["bbox"]
+        row["bbox"] = [x + 10, y, right - 10, bottom]
+        src = np.full((400, 960, 3), 224, np.uint8)
+        body = vision.cv2.imencode(".png", src)[1].tobytes()
+        with patch.object(vision, "infer", return_value=[]), patch.object(vision, "_text_detector") as detector:
+            detector.detect_bgr.return_value = result
+            token, _, rows = vision.detect(body)
+        self.addCleanup(vision.discard, token)
+        self.assertEqual(main.display_regions(rows)[0]["bbox"], row["bbox"])
+        self.assertEqual(orig["bbox"], [x, y, right, bottom])
+        exported = vision.render(body, token, [row["id"]], "solid", 100)
+        src[y:bottom, x+10:right-10] = 0
+        np.testing.assert_array_equal(vision.decode(exported), src)

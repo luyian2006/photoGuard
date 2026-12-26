@@ -2,13 +2,14 @@
 import json
 import os
 import sys
-from .service import TextService, InvalidImage
+from .service import InvalidImage
+from .runtime import configured_service
 
 
 def main():
     output = os.fdopen(os.dup(1), "wb")
     os.dup2(2, 1)  # Keep native model diagnostics off the response pipe.
-    service = TextService()
+    service = configured_service()
     stream = sys.stdin.buffer
     while header := stream.read(4):
         size = int.from_bytes(header, "big")

@@ -1,0 +1,37 @@
+"""Select the same B implementation for both C and the standalone worker."""
+import os
+
+from .service import TextService
+
+
+def configured_service():
+    model = os.environ.get("PHOTOGUARD_B_LINEAR_MODEL")
+    if not model:
+        return TextService()
+    mode = os.environ.get("PHOTOGUARD_B_CONTEXT", "7")
+    if mode == "7":
+        from .inline import InlineService
+        return InlineService(model)
+    elif mode == "6":
+        from .prose import ProseService
+        return ProseService(model)
+    elif mode == "5":
+        from .form_context import FormContextService
+        return FormContextService(model)
+    elif mode == "4":
+        from .local_mask import LocalDisplayService
+        return LocalDisplayService(model)
+    elif mode == "3":
+        from .fields import FieldClassifier
+        return TextService(classify=FieldClassifier(model))
+    elif mode == "2":
+        from .forms import FormClassifier
+        return TextService(classify=FormClassifier(model))
+    elif mode == "1":
+        from .context import ContextClassifier
+        return TextService(classify=ContextClassifier(model))
+    elif mode in ("", "0"):
+        from .enhanced import EnhancedClassifier
+        return TextService(classify=EnhancedClassifier(model))
+    else:
+        raise ValueError("PHOTOGUARD_B_CONTEXT must be 0 through 7")
