@@ -11,7 +11,7 @@ from paddleocr import PaddleOCR
 
 
 def main():
-    models = ROOT / "models" / "paddlex" / "official_models"
+    models = ROOT / "pretrained"
     output = ROOT / "outputs" / "model_smoke"
     output.mkdir(parents=True, exist_ok=True)
     image = Image.new("RGB", (1100, 320), "white")

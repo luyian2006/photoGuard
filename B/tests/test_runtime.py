@@ -23,3 +23,15 @@ class RuntimeTests(unittest.TestCase):
         os.environ["PHOTOGUARD_B_CONTEXT"] = "invalid"
         with self.assertRaises(ValueError):
             configured_service()
+
+    @patch.dict(os.environ)
+    def test_bundled_model_and_explicit_v2(self):
+        os.environ.pop("PHOTOGUARD_B_LINEAR_MODEL", None)
+        os.environ.pop("PHOTOGUARD_B_CONTEXT", None)
+        service = configured_service()
+        self.assertIs(type(service), InlineService)
+        model = service.classify._load()
+        self.assertEqual(model["feature_encoding"], "sha256")
+        self.assertEqual(len(model["address"]["weights"]), 60488)
+        os.environ["PHOTOGUARD_B_CONTEXT"] = "v2"
+        self.assertIsNone(configured_service().classify)

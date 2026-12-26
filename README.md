@@ -26,4 +26,4 @@ python -m venv .venv
 
 ### 本地 A/B 联调
 
-C 的基础运行环境只包含 Web 服务与图像依赖。实时联调还需要 A/B 各自依赖与已核验模型。B 依赖使用独立 Python 环境，避免与 A/C 冲突。环境变量 `PHOTOGUARD_B_PYTHON` 指定该环境的解释器路径。详细步骤、隔离方式和验收命令见 [C 联调与部署说明](C/docs/integration-runbook.md)。所有环境、缓存和模型副本放在 `C/outputs/`，该目录不纳入 Git。
+C 的基础运行环境只包含 Web 服务与图像依赖。实时联调还需要 A/B 各自依赖与已核验模型。B 依赖使用独立 Python 环境，避免与 A/C 冲突。环境变量 `PHOTOGUARD_B_PYTHON` 指定该环境的解释器路径。详细步骤、隔离方式和验收命令见 [C 联调与部署说明](C/docs/integration-runbook.md)。A/models 和 B/pretrained 随仓库提供运行权重。B 默认使用 017，详见 [模型说明](B/pretrained/README.md)。本地环境、缓存和额外模型副本放在 `C/outputs/`，该目录不纳入 Git。

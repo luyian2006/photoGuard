@@ -38,4 +38,4 @@ C/.venv/bin/python -m uvicorn C.main:app --host 127.0.0.1 --port 8000
 
 [查看第三周验收记录](docs/acceptance/2026-12-25.md)
 
-启用 017 句中姓名、地址和局部遮挡时，请在启动服务前配置本机 009 权重，详见 [B 接入说明](../B/INTEGRATION.md)。未配置权重时沿用 v2 规则。
+主分支自带 B 的 OCR 模型与 009 分类器，安装推理依赖后默认启用 017。详见 [B 接入说明](../B/INTEGRATION.md)。

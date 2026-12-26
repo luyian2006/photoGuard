@@ -15,8 +15,12 @@ def main():
     parser.add_argument("--download", action="store_true")
     args = parser.parse_args()
     manifest = json.loads((ROOT / "models-manifest.json").read_text(encoding="utf-8"))
+    classifier = manifest["classifier"]
+    bundled = ROOT / "pretrained" / classifier["path"]
+    if not bundled.is_file() or hashlib.sha256(bundled.read_bytes()).hexdigest() != classifier["sha256"]:
+        raise SystemExit("Restore B/pretrained/linear-009.json.gz from this Git revision")
     for entry in manifest["files"]:
-        target = ROOT / "models/paddlex/official_models" / entry["path"]
+        target = ROOT / "pretrained" / entry["path"]
         if target.is_file() and hashlib.sha256(target.read_bytes()).hexdigest() == entry["sha256"]:
             continue
         target.parent.mkdir(parents=True, exist_ok=True)

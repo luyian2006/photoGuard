@@ -1,6 +1,8 @@
 """Optional v1 classifier. No model imports or file access at import time."""
 from collections import Counter
 from copy import deepcopy
+import gzip
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -104,7 +106,13 @@ class EnhancedClassifier:
     def _load(self):
         if self.model is None:
             try:
-                model = json.loads(self.path.read_text(encoding="utf8"))
+                if self.path.suffix == ".gz":
+                    with gzip.open(self.path, "rt", encoding="utf8") as stream:
+                        model = json.load(stream)
+                else:
+                    model = json.loads(self.path.read_text(encoding="utf8"))
+                if model.get("feature_encoding") not in (None, "sha256"):
+                    raise ValueError("Unsupported feature encoding")
                 if model["version"] != 1:
                     raise ValueError("Unsupported model")
                 for key in ("name", "address"):
@@ -117,7 +125,7 @@ class EnhancedClassifier:
                 if (address["weights"].keys() != address["idf"].keys()
                         or not all(math.isfinite(x) and x > 0 for x in address["idf"].values())):
                     raise ValueError("Invalid IDF")
-            except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            except (EOFError, OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
                 raise FileNotFoundError("Enhanced model unavailable") from exc
             self.model = model
         return self.model
@@ -125,6 +133,11 @@ class EnhancedClassifier:
     def __call__(self, regions):
         model = self._load()
         name, addr = model["name"], model["address"]
+        def feature_id(token):
+            if model.get("feature_encoding") == "sha256":
+                return hashlib.sha256(token.encode("utf8")).hexdigest()
+            return token
+
         output = deepcopy(regions)
         texts = [normalize(r["text"]) for r in output]
         names, addresses = layout_candidates([s.strip(":") for s in texts], aligned_boxes(output))
@@ -138,13 +151,17 @@ class EnhancedClassifier:
                 features = {"first="+s[0], "length="+str(len(s))} | {"rest="+c for c in s[1:]}
                 if i in names:
                     add("person_name", "姓名表头及多行对齐")
-                elif name["bias"] + sum(name["weights"].get(k, 0) for k in features) >= THRESHOLD:
+                elif name["bias"] + sum(name["weights"].get(feature_id(k), 0) for k in features) >= THRESHOLD:
                     add("person_name", "姓名字符特征候选")
             if i in addresses:
                 add("address", "地址标签及相邻行")
             elif len(s) >= 5:
                 counts = Counter(s[j:j+n] for n in (1, 2, 3) for j in range(len(s)-n+1))
-                vec = {k: v*addr["idf"][k] for k, v in counts.items() if k in addr["idf"]}
+                vec = {}
+                for token, count in counts.items():
+                    k = feature_id(token)
+                    if k in addr["idf"]:
+                        vec[k] = count * addr["idf"][k]
                 norm = math.sqrt(sum(x*x for x in vec.values()))
                 if norm and addr["bias"] + sum(addr["weights"][k]*v for k,v in vec.items())/norm >= THRESHOLD:
                     add("address", "地址字符特征候选")

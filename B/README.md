@@ -1,6 +1,6 @@
 # B：OCR 与敏感文字候选
 
-主分支可直接调用 [TextService](INTEGRATION.md)。完整网页联调示例位于 [feat/b-integration](https://github.com/luyian2006/photoGuard/tree/feat/b-integration)。
+主分支网页默认使用 [017 文字检测](INTEGRATION.md)，[模型](pretrained/README.md) 随仓库提供。
 
 **C 先行开发入口（2026-12-17）：[API.md](API.md) → [接口素材](contracts/README.md)。** 已提供无需 Paddle 的 Python mock、5 组成功场景/3 组错误场景、JSON Schema 与配套 SVG。直接 `python B/examples/mock_for_c.py --case candidate`（仓库根目录），不访问人工标注或加载模型。
 
@@ -8,31 +8,17 @@
 
 2026-12-15 文档入口：[实验设计（仅设计，未执行）](docs/EXPERIMENT_DESIGN.md) · [新 agent 交接](../../OCR_Privacy_B/docs/AGENT_HANDOFF.md) · [流程与文件结构](../../OCR_Privacy_B/docs/WORKFLOW_STRUCTURE.md)。后两个链接依赖当前本地目录布局，单独克隆团队仓库时需由实验工作区提供。
 
-## 当前可复现运行
-
-已在 Windows CPU、Python 3.11.18 环境验证 PaddlePaddle 3.3.1、PaddleOCR/PaddleX 3.8.0。当前工作区可直接运行：
-
-```powershell
-cd D:\Homework\CV\photoGuard\B
-$bPython = 'D:\Homework\CV\OCR_Privacy_B\.conda\envs\photoguard_b\python.exe'
-& $bPython tools/prepare_models.py
-& $bPython -m unittest discover -s tests -v
-& $bPython examples/integrate.py
-```
-
-最后一步实际执行 OCR，写出 `outputs/integration-smoke/c-display.json`。此目录默认忽略，不将 OCR 原文写到终端日志。
-
 ## 新机器安装
 
 ```powershell
 conda create -n photoguard_b python=3.11 -y
 conda activate photoguard_b
 python -m pip install -r requirements-b-lock.txt
-python tools/prepare_models.py --download
+python tools/prepare_models.py
 python examples/integrate.py
 ```
 
-锁定文件为已运行环境导出快照；本轮未完成全新安装复核。如下载源无法解析锁定版本，保留错误输出后核查包源，不擅自用最新版本替代。模型也可离线获取：`python tools/prepare_models.py --source-dir <包含两个模型子目录的路径>`。模型约 22 MB，当前本地副本已就绪，不提交二进制到 Git；获取脚本按 `models-manifest.json` 的 SHA256 校验。远程 main 更新导致哈希变化时会停止，需复核版本后更新清单。
+在 B 目录执行以上命令。校验无需联网。OCR 文件损坏时可使用 `python tools/prepare_models.py --download` 从上游恢复，009 分类器请从同一 Git 提交恢复。
 
 模型来自 PaddlePaddle 官方 PP-OCRv5 mobile 检测/识别模型，来源 URL 逐文件记录在清单中；模型卡声明 Apache-2.0，卡片随模型一同保存。Python 包许可分别遵循上游包的许可。样例 `email.png` 为本项目程序生成的虚构邮件场景，不含真实个人资料。
 

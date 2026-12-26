@@ -1,12 +1,14 @@
 """Select the same B implementation for both C and the standalone worker."""
 import os
+from pathlib import Path
 
 from .service import TextService
 
 
 def configured_service():
-    model = os.environ.get("PHOTOGUARD_B_LINEAR_MODEL")
-    if not model:
+    default = Path(__file__).resolve().parents[1] / "pretrained/linear-009.json.gz"
+    model = os.environ.get("PHOTOGUARD_B_LINEAR_MODEL", default)
+    if not model or os.environ.get("PHOTOGUARD_B_CONTEXT") == "v2":
         return TextService()
     mode = os.environ.get("PHOTOGUARD_B_CONTEXT", "7")
     if mode == "7":
@@ -34,4 +36,4 @@ def configured_service():
         from .enhanced import EnhancedClassifier
         return TextService(classify=EnhancedClassifier(model))
     else:
-        raise ValueError("PHOTOGUARD_B_CONTEXT must be 0 through 7")
+        raise ValueError("PHOTOGUARD_B_CONTEXT must be v2 or 0 through 7")

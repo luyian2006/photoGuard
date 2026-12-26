@@ -2,12 +2,6 @@
   "license": "Apache-2.0 (model cards)",
   "files": [
     {
-      "path": "PP-OCRv5_mobile_det/.gitattributes",
-      "sha256": "16a369b9b94903ada962eff2255c71a84238e4d8e475b6ce64768b0c1bd4d811",
-      "bytes": 2132,
-      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/main/.gitattributes"
-    },
-    {
       "path": "PP-OCRv5_mobile_det/config.json",
       "sha256": "7ac1c33f377ba58561f4b89d3180b6add2b7c5c60a4edac90fa4e0ceccdc6665",
       "bytes": 2871,
@@ -36,12 +30,6 @@
       "sha256": "4cc20ad6d41af86b3ce9885ffb0956e152574a2eb14179aeb07fd2d3956161ca",
       "bytes": 16243,
       "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det/resolve/main/README.md"
-    },
-    {
-      "path": "PP-OCRv5_mobile_rec/.gitattributes",
-      "sha256": "16a369b9b94903ada962eff2255c71a84238e4d8e475b6ce64768b0c1bd4d811",
-      "bytes": 2132,
-      "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_rec/resolve/main/.gitattributes"
     },
     {
       "path": "PP-OCRv5_mobile_rec/config.json",
@@ -73,5 +61,10 @@
       "bytes": 16075,
       "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_rec/resolve/main/README.md"
     }
-  ]
+  ],
+  "classifier": {
+    "path": "linear-009.json.gz",
+    "sha256": "8e861574db23535ad02b4b45b81bea67f647e9224ed11717107c9cbd252e45eb",
+    "bytes": 5301258
+  }
 }

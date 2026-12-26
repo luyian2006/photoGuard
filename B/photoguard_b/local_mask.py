@@ -103,7 +103,7 @@ class LocalRecognizer:
         if self.model is None:
             root = Path(__file__).resolve().parents[1]/"models/paddlex"
             name = "PP-OCRv5_mobile_rec"
-            weights = root/"official_models"/name
+            weights = Path(__file__).resolve().parents[1] / "pretrained" / name
             if not (weights/"inference.pdiparams").is_file():
                 raise FileNotFoundError(weights)
             os.environ.setdefault("PADDLE_PDX_CACHE_HOME",str(root))

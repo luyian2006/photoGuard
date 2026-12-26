@@ -13,7 +13,7 @@ class TextDetector:
         os.environ.setdefault("PADDLE_PDX_CACHE_HOME", str(ROOT / "models" / "paddlex"))
         os.environ.setdefault("PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK", "True")
         from paddleocr import PaddleOCR
-        models = Path(models or ROOT / "models/paddlex/official_models")
+        models = Path(models or ROOT / "pretrained")
         for name in ("PP-OCRv5_mobile_det", "PP-OCRv5_mobile_rec"):
             if not (models / name / "inference.pdiparams").is_file():
                 raise FileNotFoundError(f"Missing local model: {models / name}")

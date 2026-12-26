@@ -2,19 +2,19 @@
 
 ## 在主分支启用 017
 
-先按 [C 联调手册](../C/docs/integration-runbook.md) 配置 A、B 的推理依赖和 OCR 模型。在仓库根目录的 PowerShell 中设置以下变量，再启动 C。示例假设本机已有 009 版 linear.json，路径可换成其他本地绝对路径。权重不随代码分发，请勿提交。
+主分支自带 [009 分类器与 PP-OCRv5 模型](pretrained/README.md)。按 [C 联调手册](../C/docs/integration-runbook.md) 安装依赖，在仓库根目录的 PowerShell 中校验并启动。
 
 ```powershell
 $env:PHOTOGUARD_B_PYTHON = (Resolve-Path C/outputs/b-env/Scripts/python.exe -ErrorAction Stop).Path
-$env:PHOTOGUARD_B_LINEAR_MODEL = (Resolve-Path B/models/linear.json -ErrorAction Stop).Path
-$env:PHOTOGUARD_B_CONTEXT = "7"
+& $env:PHOTOGUARD_B_PYTHON B/tools/prepare_models.py
+if ($LASTEXITCODE -ne 0) { throw "Model verification failed" }
 C/.venv/Scripts/python.exe -m uvicorn C.main:app --host 127.0.0.1 --port 8000
 ```
 
 C 的独立 OCR 子进程、同进程调用和 B 的独立 worker 共用 `photoguard_b.runtime.configured_service()`。更改配置后重启进程。
 
-- 未设置线性模型时使用原有 v2 规则。直接构造 `TextService()` 也保留该行为。
-- 已设置模型时默认使用模式 7（017）。模式 6 可回退到 016。模式 0–5 分别保留线性分类、上下文、表单、字段、局部遮挡和表单上下文逻辑。
+- 默认使用随仓库提供的 009 分类器。可用 PHOTOGUARD_B_LINEAR_MODEL 指向其他本地 JSON 权重。显式设置 PHOTOGUARD_B_CONTEXT=v2 可切回原有规则。直接构造 `TextService()` 也保留该行为。
+- 默认使用模式 7（017）。模式 6 可回退到 016。模式 0–5 分别保留线性分类、上下文、表单、字段、局部遮挡和表单上下文逻辑。
 - 已指定的模型缺失或内容无效时，检查 C 的 `text_detection` 状态和模型路径。OCR 失败不能视为图片没有隐私。
 
 ## 检测与导出

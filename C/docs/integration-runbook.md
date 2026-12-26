@@ -5,7 +5,7 @@
 - `A/`、`B/` 是仓库交付源码，各模块保留独立依赖清单。
 - `C/` 是网页、FastAPI、集成适配及 C 测试。
 - `C/outputs/` 用于忽略的虚拟环境、模型、日志和本地测试图片，不提交 Git。
-- 不要将个人照片、识别文字、模型权重或运行环境加入版本库。
+- 不要将个人照片、识别文字、实验权重或运行环境加入版本库。
 
 ## 启动网页与 A
 
@@ -27,10 +27,10 @@ $env:UV_CACHE_DIR = "$PWD/C/outputs/uv-cache"
 uv pip install --python C/outputs/b-env/Scripts/python.exe -r B/requirements-b-lock.txt
 ```
 
-B 的模型准备脚本会逐文件核验 SHA-256：
+B/pretrained 已包含 PP-OCRv5 检测、识别模型及 009 分类器。默认运行 017，无需设置额外模型路径。以下命令离线核验 SHA-256。
 
 ```powershell
-C/outputs/b-env/Scripts/python.exe B/tools/prepare_models.py --download
+C/outputs/b-env/Scripts/python.exe B/tools/prepare_models.py
 ```
 
 如果脚本报告模型清单哈希不匹配，应停下并让 B 核对上游修订与清单。禁止关闭哈希检查或替换为未确认的权重。配置解释器并启动 C：
