@@ -40,8 +40,14 @@ def main():
     outside = np.ones(before.shape[:2], dtype=bool)
     outside[y:bottom, x:right] = False
     assert np.array_equal(before[outside], after[outside])
-    assert any(row["category"] in {"face", "qr"} for row in rows), "A returned no visual region"
+    # The email fixture contains only text. A QR detection on it is a false positive.
+    assert not any(row["category"] in {"face", "qr"} for row in rows)
     request("/api/detect", headers={"X-Detection": detected["token"]}, method="DELETE").close()
+    mixed = SAMPLE.parents[2] / "A/examples/multi_small_edge_occluded.png"
+    visual = json.load(request("/api/detect", mixed.read_bytes(), {"Content-Type": "image/png"}))
+    assert visual["source"] == "live"
+    assert {"face", "qr"} <= {r["category"] for r in visual["detections"]}
+    request("/api/detect", headers={"X-Detection": visual["token"]}, method="DELETE").close()
     print(f"PASS: A/B live response, {len(rows)} regions, sensitive candidate, PNG and mask bounds verified")
 
 

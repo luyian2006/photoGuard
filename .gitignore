@@ -15,3 +15,7 @@ __pycache__/
 *.tmp
 outputs/
 private-photos/
+
+/B/pretrained/ner035/
+
+/B/photoguard_b/review035/hard_model.json

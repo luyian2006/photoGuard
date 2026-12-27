@@ -1,0 +1,212 @@
+[
+  {
+    "kind": "qq",
+    "pattern": "[1-9][0-9]{4,11}",
+    "aliases": [
+      "QQ",
+      "QQ号",
+      "QQ号码",
+      "QQ账号",
+      "企鹅号"
+    ]
+  },
+  {
+    "kind": "wechat",
+    "pattern": "[a-z0-9][a-z0-9_.-]{3,31}",
+    "aliases": [
+      "微信",
+      "微信号",
+      "微信账号",
+      "微信ID",
+      "WeChat",
+      "WeChat ID",
+      "Weixin",
+      "Weixin ID"
+    ]
+  },
+  {
+    "kind": "social",
+    "pattern": "[a-z0-9_@.-]{3,40}",
+    "aliases": [
+      "微博号",
+      "抖音号",
+      "小红书号",
+      "钉钉号",
+      "支付宝账号",
+      "登录账号",
+      "用户名",
+      "Telegram ID",
+      "Line ID",
+      "User ID"
+    ]
+  },
+  {
+    "kind": "otp",
+    "pattern": "[0-9]{4,8}",
+    "aliases": [
+      "验证码",
+      "短信验证码",
+      "动态码",
+      "校验码",
+      "手机验证码",
+      "动态口令",
+      "安全验证码",
+      "一次性密码",
+      "OTP",
+      "verification code",
+      "one-time code",
+      "security code"
+    ]
+  },
+  {
+    "kind": "secret",
+    "pattern": "[a-z0-9!@#$%*._-]{3,48}",
+    "aliases": [
+      "密码",
+      "支付密码",
+      "登录密码",
+      "取款密码",
+      "PIN",
+      "PIN code",
+      "CVV",
+      "CVC",
+      "卡安全码",
+      "password",
+      "passcode"
+    ]
+  },
+  {
+    "kind": "bank",
+    "pattern": "[0-9]{12,21}",
+    "aliases": [
+      "银行卡号",
+      "卡号",
+      "银行账号",
+      "银行帐号",
+      "收款账号",
+      "信用卡号",
+      "储蓄卡号",
+      "借记卡号",
+      "bank account",
+      "bank card number",
+      "card number",
+      "account number"
+    ]
+  },
+  {
+    "kind": "id",
+    "pattern": "(?:[0-9]{15}|[0-9]{17}[0-9x])",
+    "aliases": [
+      "身份证号",
+      "身份证号码",
+      "身份证",
+      "公民身份号码",
+      "居民身份证号码",
+      "公民身份证号码",
+      "身份证件号码",
+      "national ID",
+      "identity number"
+    ]
+  },
+  {
+    "kind": "document",
+    "pattern": "[a-z0-9]{5,24}",
+    "aliases": [
+      "证件号",
+      "证件号码",
+      "护照号",
+      "护照号码",
+      "驾驶证号",
+      "社保号",
+      "医保号",
+      "病历号",
+      "就诊号",
+      "档案号",
+      "passport no",
+      "passport number",
+      "ID number"
+    ]
+  },
+  {
+    "kind": "campus",
+    "pattern": "[a-z0-9]{3,24}",
+    "aliases": [
+      "学号",
+      "学生号",
+      "考号",
+      "准考证号",
+      "学籍号",
+      "工号",
+      "员工编号",
+      "职工号",
+      "student ID",
+      "employee ID",
+      "staff ID"
+    ]
+  },
+  {
+    "kind": "phone",
+    "pattern": "[+0-9]{6,18}",
+    "aliases": [
+      "电话",
+      "联系电话",
+      "手机号",
+      "手机号码",
+      "联系方式",
+      "联系电话号码",
+      "座机",
+      "紧急联系电话",
+      "phone",
+      "mobile",
+      "tel",
+      "phone number"
+    ]
+  },
+  {
+    "kind": "mail",
+    "pattern": "[a-z0-9_.+-]+@[a-z0-9.-]+",
+    "aliases": [
+      "邮箱",
+      "电子邮件",
+      "电子邮箱",
+      "邮件地址",
+      "email",
+      "e-mail",
+      "email address"
+    ]
+  },
+  {
+    "kind": "address",
+    "pattern": ".{5,80}",
+    "aliases": [
+      "住址",
+      "居住地",
+      "家庭地址",
+      "现住址",
+      "户籍地址",
+      "收件地址",
+      "通讯地址",
+      "送货地址",
+      "home address",
+      "shipping address"
+    ]
+  },
+  {
+    "kind": "person",
+    "pattern": "[一-鿿a-z·.'-]{2,35}",
+    "aliases": [
+      "姓名",
+      "本人姓名",
+      "联系人",
+      "收件人",
+      "持卡人",
+      "户主",
+      "监护人",
+      "紧急联系人",
+      "签收人",
+      "full name",
+      "cardholder name",
+      "recipient name"
+    ]
+  }
+]

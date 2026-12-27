@@ -75,7 +75,8 @@ def text_candidates(raw, width, height):
 
 def _join_text(raw, display):
     by_id = {r["id"]: r for r in raw}
-    return [{**by_id[d["id"]], **d} for d in display]
+    # A merged digit grid can cover multiple OCR rows or have no OCR ID.
+    return [{**by_id.get(d["id"], {}), **d} for d in display]
 
 
 def close_text():
@@ -100,6 +101,9 @@ def _detect_text(original):
         if result["display"]["image"] != {"width": w, "height": h}:
             return [], "failed"
         texts = _join_text(raw, result["display"]["detections"])
+        raw_boxes = {row["id"]: row.get("_core") for row in raw}
+        for text in texts:
+            text["_ocr_box"] = raw_boxes.get(text["id"])
         return texts, ("ready" if texts else "ordinary" if result.get("has_text", raw) else "no_text")
     except (ImportError, FileNotFoundError):
         return [], "unavailable"
@@ -177,6 +181,35 @@ def infer(original):
         raise HTTPException(503, "A 检测失败，请检查本地模型和运行环境。") from exc
 
 
+def separate_padding(texts, regions, preview_shape, width, height):
+    """Only trim display padding that would obstruct a separate visual selection."""
+    ph, pw = preview_shape[:2]
+    for text in texts:
+        raw = text.pop("_ocr_box", None)
+        if not raw:
+            continue
+        x, y, r, b = raw
+        core = (x * width // pw, y * height // ph,
+                (r * width + pw - 1) // pw, (b * height + ph - 1) // ph)
+        left, top, right, bottom = text["bbox"]
+        if not (left <= core[0] and top <= core[1] and right >= core[2] and bottom >= core[3]):
+            continue  # Preserve verified inline substrings.
+        for region in regions:
+            l, t, u, v = region["bbox"]
+            if right <= l or bottom <= t or left >= u or top >= v:
+                continue
+            # QR polygon rasterization can include the last edge pixel.
+            if u < core[0]:
+                left = max(left, int(u) + 1)
+            elif v < core[1]:
+                top = max(top, int(v) + 1)
+            elif l >= core[2]:
+                right = min(right, int(l))
+            elif t >= core[3]:
+                bottom = min(bottom, int(t))
+        text["bbox"] = [left, top, right, bottom]
+
+
 def detect(body, example=None, *, with_status=False):
     status = "skipped"
     original = decode(body)
@@ -188,7 +221,9 @@ def detect(body, example=None, *, with_status=False):
         preview = bounded_image(original, MAX_DETECT_EDGE)
         del original
         texts, status = _detect_text(preview)
-        regions = regions + restore_regions(texts, preview.shape, width, height)
+        texts = restore_regions(texts, preview.shape, width, height)
+        separate_padding(texts, regions, preview.shape, width, height)
+        regions = regions + texts
     else:
         if body != example_path(example).read_bytes():
             raise HTTPException(409, "样例与图片不一致。")

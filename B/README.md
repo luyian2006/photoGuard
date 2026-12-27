@@ -1,6 +1,6 @@
 # B：OCR 与敏感文字候选
 
-主分支网页默认使用 [017 文字检测](INTEGRATION.md)，[模型](pretrained/README.md) 随仓库提供。
+主分支网页默认使用 [D045 文字检测](INTEGRATION.md)，[模型说明](pretrained/README.md) 列出了另需准备的 NER 文件。
 
 **C 先行开发入口（2026-12-17）：[API.md](API.md) → [接口素材](contracts/README.md)。** 已提供无需 Paddle 的 Python mock、5 组成功场景/3 组错误场景、JSON Schema 与配套 SVG。直接 `python B/examples/mock_for_c.py --case candidate`（仓库根目录），不访问人工标注或加载模型。
 
@@ -14,11 +14,11 @@
 conda create -n photoguard_b python=3.11 -y
 conda activate photoguard_b
 python -m pip install -r requirements-b-lock.txt
-python tools/prepare_models.py
+python tools/prepare_models.py --download
 python examples/integrate.py
 ```
 
-在 B 目录执行以上命令。校验无需联网。OCR 文件损坏时可使用 `python tools/prepare_models.py --download` 从上游恢复，009 分类器请从同一 Git 提交恢复。
+在 B 目录执行以上命令。首次准备 D045 会联网下载 NER 文件，后续校验无需联网。OCR 文件损坏时可使用 `python tools/prepare_models.py --download` 从上游恢复，009 分类器请从同一 Git 提交恢复。
 
 模型来自 PaddlePaddle 官方 PP-OCRv5 mobile 检测/识别模型，来源 URL 逐文件记录在清单中；模型卡声明 Apache-2.0，卡片随模型一同保存。Python 包许可分别遵循上游包的许可。样例 `email.png` 为本项目程序生成的虚构邮件场景，不含真实个人资料。
 

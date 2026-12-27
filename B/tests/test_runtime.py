@@ -17,6 +17,9 @@ class RuntimeTests(unittest.TestCase):
     @patch.dict(os.environ, {"PHOTOGUARD_B_LINEAR_MODEL": "unused.json"})
     def test_default_and_rollback(self):
         os.environ.pop("PHOTOGUARD_B_CONTEXT", None)
+        os.environ.pop("PHOTOGUARD_B_PROFILE", None)
+        self.assertIsInstance(configured_service(), InlineService)
+        os.environ["PHOTOGUARD_B_PROFILE"] = "017"
         self.assertIs(type(configured_service()), InlineService)
         os.environ["PHOTOGUARD_B_CONTEXT"] = "6"
         self.assertIs(type(configured_service()), ProseService)
@@ -29,7 +32,7 @@ class RuntimeTests(unittest.TestCase):
         os.environ.pop("PHOTOGUARD_B_LINEAR_MODEL", None)
         os.environ.pop("PHOTOGUARD_B_CONTEXT", None)
         service = configured_service()
-        self.assertIs(type(service), InlineService)
+        self.assertIsInstance(service, InlineService)
         model = service.classify._load()
         self.assertEqual(model["feature_encoding"], "sha256")
         self.assertEqual(len(model["address"]["weights"]), 60488)
