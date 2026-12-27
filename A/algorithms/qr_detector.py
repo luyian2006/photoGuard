@@ -8,7 +8,8 @@ from .deduplication import merge_duplicate_regions, POLICY
 from .cpu_runtime import configure_opencv, configure_torch
 from .inference_limits import bounded_image, local_windows, allocation_failure
 from .rotation import rotate_image, inverse_bbox
-DETECTOR_NAME='YOLOv8n V2 .025 + bounded contrast/crop/structure rescue; geometry-union-v3'
+from .qr_evidence import candidate_evidence
+DETECTOR_NAME='YOLOv8n V2 .025 + bounded rescue + qr-text-evidence-v1; geometry-union-v3'
 NMS=dict(imgsz=640,batch=1,iou=.70,max_det=300,agnostic_nms=False,classes=[0],half=False)
 _INFERENCE_LOCK = threading.RLock()
 
@@ -130,7 +131,7 @@ def _detect_qr_codes(image,diagnostics=None):
                     bbox=clip_bbox(x+x1*sx,y+y1*sy,x+bx2*sx,y+by2*sy,w,h)
                     if bbox[2]<=bbox[0] or bbox[3]<=bbox[1]:continue
                     regions.append(dict(category='qr',bbox=bbox,confidence=None,corners=[],geometry='bbox_fallback',source=source,
-                                        sources=[dict(source=source,window=window,contrast_enhanced=enhanced,rotation_degrees=angle)]))
+                                        sources=[dict(source=source,window=window,contrast_enhanced=enhanced,rotation_degrees=angle,score=float(score))]))
             # Structural detection may introduce a new target, using all three
             # finder patterns. It never decodes the QR payload.
             for box in structural_anchors(current):
@@ -147,6 +148,16 @@ def _detect_qr_codes(image,diagnostics=None):
     # Resolve those group envelopes once; distinct structural anchors still
     # protect separate codes. Face grouping remains a single fixed-anchor pass.
     regions = merge_duplicate_regions(regions,qr_structural_anchors=anchors)
+    # Audit before compensation: a weak text proposal must not become a large
+    # redaction rectangle. View agreement alone is correlated model evidence.
+    audited=[]; accepted=[]
+    for region in regions:
+        evidence=candidate_evidence(image,region)
+        audited.append(dict(bbox=list(region['bbox']),**evidence))
+        if evidence['accepted']:
+            region['qr_evidence']=evidence
+            accepted.append(region)
+    regions=accepted
     # Expand only after grouping, so compensation never links two neighbors.
     for region in regions:
         before=region['bbox']
@@ -156,5 +167,5 @@ def _detect_qr_codes(image,diagnostics=None):
         margin_ratio=.06 if trusted else .12
         region['bbox']=_cover_fragment(before,w,h,margin_ratio)
         region['coverage_compensation']=dict(original_bbox=before,policy='square-edge-hypotheses+margin',margin_ratio=margin_ratio)
-    if diagnostics is not None:diagnostics.update(detector=DETECTOR_NAME,total_ms=(time.perf_counter()-start)*1000,rectangle_fallback=True,postprocessing=POLICY,candidates_before_merge=raw_count,candidates_after_merge=len(regions),structural_anchor_boxes=anchors,windows=len(windows),inference_passes=passes,allocation_retries=retries,max_model_side=1280)
+    if diagnostics is not None:diagnostics.update(detector=DETECTOR_NAME,total_ms=(time.perf_counter()-start)*1000,rectangle_fallback=True,postprocessing=POLICY,candidates_before_merge=raw_count,candidates_after_merge=len(audited),candidates_after_evidence=len(regions),candidates_rejected=len(audited)-len(regions),candidate_audit=audited,structural_anchor_boxes=anchors,windows=len(windows),inference_passes=passes,allocation_retries=retries,max_model_side=1280)
     return regions
