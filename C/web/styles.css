@@ -113,6 +113,25 @@ h1 { padding-left: 18px; margin-left: 8px; border-left: 1px solid var(--line); c
 
 #detections, #controls { min-width: 0; padding: 20px 24px; }
 #detections { grid-area: results; }
+.results-scroll {
+  max-height: 45dvh;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  margin-inline: -12px;
+  padding-inline: 12px;
+  scroll-padding-block: 6px;
+}
+@media (min-width: 901px) {
+  /* Reserve space for the controls; result count must not size the photo pane. */
+  .workspace { grid-template-rows: 1fr auto; }
+  #detections { display: flex; flex-direction: column; }
+  .results-scroll {
+    flex: 1 1 0;
+    min-height: 150px;
+    max-height: 55dvh;
+  }
+}
 #controls { grid-area: settings; border-top: 1px solid var(--line); }
 h2 { font-size: 18px; }
 .mock-label { font-size: 12px; color: var(--signal); background: #e2f6f1; padding: 2px 7px; border-radius: 5px; }
