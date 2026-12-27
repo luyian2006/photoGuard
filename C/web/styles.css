@@ -77,7 +77,7 @@ h1 { padding-left: 18px; margin-left: 8px; border-left: 1px solid var(--line); c
 }
 .preview-grid:has(#result-info:not([hidden])) { grid-template-columns: repeat(2,minmax(0,1fr)); padding-inline: 2%; }
 .preview:has(#result-info[hidden]) { display: none; }
-.preview { min-width: 0; width: min(90%,max(580px,calc((100dvh - 300px) * 4 / 3))); margin-inline: auto; padding: 0 10px 10px; background: #fffefee8; border: 1px solid #ffffffd9; border-radius: 8px;
+.preview { min-width: 0; width: min(98%,max(680px,calc((100dvh - 182px) * 4 / 3))); margin-inline: auto; padding: 0 10px 10px; background: #fffefee8; border: 1px solid #ffffffd9; border-radius: 8px;
   box-shadow: 0 18px 40px -14px #164e4633, 0 2px 5px #21423e14, 0 0 0 1px #16373010;
   animation: reveal .18s ease-out; }
 @keyframes reveal { from { opacity: .65; } }
@@ -94,17 +94,19 @@ h1 { padding-left: 18px; margin-left: 8px; border-left: 1px solid var(--line); c
 .qr, [data-category=qr] { --category: #4748b0; }
 .text, [data-category=text] { --category: #a34017; }
 #mock-regions g { cursor: pointer; color: var(--category); }
-#mock-regions g g { pointer-events: auto; }
+
 .region-outline {
-  pointer-events: all; stroke: currentColor; stroke-width: 2; vector-effect: non-scaling-stroke;
+  pointer-events: all; stroke: currentColor; stroke-width: 1.5; vector-effect: non-scaling-stroke;
   fill: currentColor; fill-opacity: .035; transition: fill-opacity .15s, stroke-width .15s;
 }
 #mock-regions g:is(:hover,:focus-visible) .region-outline { fill-opacity: .13; }
 #mock-regions g[aria-pressed=true] .region-outline { stroke-width: 3; fill-opacity: .23; }
-.region-label { fill: white; font: bold 34px Arial,sans-serif; transition: transform .14s; }
-.region-check { stroke: white; stroke-width: 5; fill: none; opacity: 0; transition: opacity .14s; pointer-events: none; }
-[aria-pressed=true] .region-label { transform: translateX(14px); }
-[aria-pressed=true] .region-check { opacity: 1; }
+#region-tip {
+  position: absolute; pointer-events: none; z-index: 1;
+  font: 600 12px/18px Consolas, monospace; padding: 1px 6px;
+  color: white; background: var(--category); border-radius: 4px;
+  box-shadow: 0 0 0 1px #fffd;
+}
 #mock-regions > g[data-region-id]:focus { outline: none; }
 #mock-regions > g[data-region-id]:focus-visible .region-outline {
   stroke-dasharray: 6 3;
@@ -220,8 +222,6 @@ h2 { font-size: 18px; }
   button, #download-result, #redaction-strength { min-height: 44px; }
   .preview { padding-inline: 5px; padding-bottom: 5px; }
   .detection-id { padding-inline: 2px; }
-  .region-label { font-size: 38px; }
-  [aria-pressed=true] .region-label { font-size: 33px; }
 }
 .sample-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; font-size: 13px; }
 .sample-tools select, #replay, #detect {
@@ -242,9 +242,9 @@ h2 { font-size: 18px; }
 #overlaps button { flex: none; padding: 7px; color: var(--signal); background: white; }
 #overlaps button:hover { background: #d6eee8; }
 #overlaps .partial, #controls.conflict #selection-hint { color: #963810; }
-#mock-regions:has(.inspect) > g:not(.inspect) { opacity: .28; }
+#mock-regions:has(.inspect) > g:not(.inspect)[aria-pressed=false] { opacity: .28; }
 #mock-regions .inspect .region-outline { stroke-width: 3; fill-opacity: .18; }
-.detection-item.inspect { outline: 2px solid var(--category); }
+.detection-item.inspect { outline: 2px solid var(--category); outline-offset: -2px; background: color-mix(in srgb,var(--category) 9%,white); }
 .photo-heading, .zoom-tools, .detection-items li { display: flex; align-items: center; }
 .photo-heading { flex-wrap: wrap; justify-content: space-between; margin-block: 4px; }
 .zoom-tools { order: 1; gap: 3px; }

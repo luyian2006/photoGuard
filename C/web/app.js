@@ -70,6 +70,8 @@ function showPhoto(file, image, sample = null) {
   nextBox = 1;
   candidates = [];
   drawButton.disabled = !file;
+  clearInspection();
+  resultsScroll.scrollTo({ top: 0, behavior: 'instant' });
   photoView.reset();
   releaseDetection(detectionToken);
   overlapPanel.replaceChildren();
@@ -210,10 +212,15 @@ document.querySelector('#replay').addEventListener('click', async () => {
   const version = photoVersion;
   const name = exampleSelect.value;
   try {
-    if (name.startsWith('b-')) {
-      const response = await fetch('/api/mock/text/' + name.slice(2), { signal: signalFor(photoRequest) });
-      await checkResponse(response);
-      const sample = await response.json();
+    if (name === 'dense' || name.startsWith('b-')) {
+      let sample;
+      if (name === 'dense') {
+        sample = denseSample();
+      } else {
+        const response = await fetch('/api/mock/text/' + name.slice(2), { signal: signalFor(photoRequest) });
+        await checkResponse(response);
+        sample = await response.json();
+      }
       const image = new Image();
       image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sample.svg);
       await image.decode();
@@ -516,22 +523,111 @@ const scoreFormat = new Intl.NumberFormat(document.documentElement.lang, {
   maximumFractionDigits: 1,
 });
 
+const resultsScroll = document.querySelector('.results-scroll');
+const regionTip = document.querySelector('#region-tip');
+let inspection = null;
+
+function clearInspection(frame) {
+  if (!inspection || (frame && inspection.frame !== frame)) return;
+  inspection.frame.classList.remove('inspect');
+  inspection.row.classList.remove('inspect');
+  regionTip.hidden = true;
+  inspection = null;
+}
+
+function positionTip() {
+  if (!inspection) return;
+  const box = inspection.frame.getBoundingClientRect();
+  const view = regionTip.parentElement.getBoundingClientRect();
+  regionTip.hidden = box.right <= view.left || box.left >= view.right ||
+    box.bottom <= view.top || box.top >= view.bottom;
+  if (regionTip.hidden) return;
+  const { offsetWidth: w, offsetHeight: h } = regionTip;
+  let x = (box.left + box.right - w) / 2 - view.left;
+  let y = box.top - view.top - h - 4;
+  if (inspection.frame.classList.contains('text') &&
+      (view.right - box.right >= w + 6 || box.left - view.left >= w + 6)) {
+    x = view.right - box.right >= w + 6 ? box.right - view.left + 4 : box.left - view.left - w - 4;
+    y = (box.top + box.bottom - h) / 2 - view.top;
+  } else if (y < 0) {
+    y = box.bottom - view.top + 4;
+  }
+  regionTip.style.left = Math.max(2, Math.min(x, view.width - w - 2)) + 'px';
+  regionTip.style.top = Math.max(2, Math.min(y, view.height - h - 2)) + 'px';
+}
+
+function inspectRegion(frame, row) {
+  clearInspection();
+  inspection = { frame, row };
+  frame.classList.add('inspect');
+  row.classList.add('inspect');
+  regionTip.className = frame.classList[0];
+  regionTip.textContent = frame.dataset.regionId;
+  positionTip();
+}
+
+new ResizeObserver(positionTip).observe(regionTip.parentElement);
+new MutationObserver(positionTip).observe(placeholder, { attributes: true, attributeFilter: ['style'] });
+
+function revealRow(item) {
+  // Scroll this panel only. scrollIntoView would also move the document.
+  const panel = resultsScroll.getBoundingClientRect();
+  const row = item.getBoundingClientRect();
+  const offset = (resultsScroll.clientHeight - row.height) / 2;
+  resultsScroll.scrollTo({
+    top: resultsScroll.scrollTop + row.top - panel.top - offset,
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+  });
+}
+
+function denseSample() {
+  const names = '林星禾 周知夏 陈雨桐 江明远 叶清和 苏晓宁 宋云舒 何思齐 方景行 李可欣 张予安 沈泊舟 赵星遥 许若溪 杨亦辰 温思远 徐佳宁 高晨曦 汪云帆 夏听雨 王明月 唐书言 罗青山 陆一鸣'.split(' ');
+  const detections = [];
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="960" font-family="Microsoft YaHei, sans-serif" fill="#203940">
+    <rect width="1280" height="960" fill="#fafcfb"/>
+    <text x="68" y="84" font-size="40" font-weight="bold">开放日 · 志愿者排班表</text>
+    <text x="1212" y="80" text-anchor="end" fill="#217567" font-size="24">交互样例　/　全部为虚构数据</text>`;
+  for (const [i, text] of names.entries()) {
+    const x = i < 12 ? 68 : 660;
+    const y = 218 + (i % 12) * 56;
+    if (i % 12 === 0) {
+      svg += `<rect x="${x}" y="128" width="552" height="62" rx="6" fill="#165d56"/>
+        <text y="168" font-size="25" fill="white"><tspan x="${x+24}">${i ? '下午' : '上午'}</tspan><tspan x="${x+170}">姓名</tspan><tspan x="${x+350}">岗位</tspan></text>`;
+    }
+    const id = 'T' + String(i+1).padStart(4,'0');
+    detections.push({ id, category:'text', text, detectionType:'姓名', matchReason:'模拟排班表',
+      bbox:[x+161,y-20,x+262,y+21] });
+    svg += `<rect x="${x}" y="${y-28}" width="552" height="56" fill="${i%2 ? '#e9f3f0' : '#fff'}"/>
+      <text y="${y+10}" font-size="27"><tspan x="${x+24}">${i+1}</tspan><tspan x="${x+170}">${text}</tspan><tspan x="${x+350}">${['入口引导','来宾签到','展区讲解','物资发放'][i%4]}</tspan></text>`;
+  }
+  svg += '<text x="68" y="922" font-size="22" fill="#486861">试一试　点击右下角的姓名，查看列表中的对应项。</text></svg>';
+  return { svg, image:{ width:1280, height:960 }, detections };
+}
+
 function createDetectionItem(detection, selectable) {
   const item = document.createElement('li');
   const row = document.createElement('label');
   row.className = 'detection-item';
   if (selectable) {
     const frame = regionLayer.querySelector('[data-region-id="' + CSS.escape(detection.id) + '"]');
-    const highlight = active => {
-      frame.classList.toggle('inspect', active);
-      row.classList.toggle('inspect', active);
-    };
-    for (const element of [row, frame]) {
-      element.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') highlight(true); });
-      element.addEventListener('pointerleave', () => highlight(false));
-      element.addEventListener('focusin', () => highlight(true));
-      element.addEventListener('focusout', () => highlight(false));
+    const highlight = () => inspectRegion(frame, row);
+    for (const element of [item, frame]) {
+      element.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') highlight(); });
+      element.addEventListener('pointerleave', () => clearInspection(frame));
+      element.addEventListener('focusin', highlight);
+      element.addEventListener('focusout', () => clearInspection(frame));
     }
+    const activate = () => {
+      toggleRegion(detection.id);
+      highlight();
+      revealRow(item);
+    };
+    frame.addEventListener('click', activate);
+    frame.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      if (!event.repeat) activate();
+    });
   }
   const checkbox = document.createElement('input');
   checkbox.type = 'checkbox';
@@ -643,7 +739,6 @@ function svgElement(tag, attributes) {
   return node;
 }
 
-const badges = [];
 
 function drawRegion({ category, id, bbox, corners }) {
   if (regionPaths.has(id)) return;
@@ -652,55 +747,20 @@ function drawRegion({ category, id, bbox, corners }) {
     'aria-label': id, 'aria-pressed': 'false',
   });
   let outline;
-  let x;
-  let y;
   const path = new Path2D();
   if (category === 'qr' && validCorners(corners)) {
     outline = svgElement('polygon', { points: corners.map(point => point.join(',')).join(' ') });
     path.moveTo(...corners[0]);
     for (const point of corners.slice(1)) path.lineTo(...point);
     path.closePath();
-    x = Math.min(...corners.map(point => point[0]));
-    y = Math.min(...corners.map(point => point[1])) - 60;
   } else {
     if (!validBox(bbox)) return;
     const [left, top, right, bottom] = bbox;
     outline = svgElement('rect', { x: left, y: top, width: right - left, height: bottom - top });
     path.rect(left, top, right - left, bottom - top);
-    x = category === 'text' ? right + 8 : left;
-    y = category === 'text' ? (top + bottom) / 2 - 28 : top - 60;
   }
   outline.classList.add('region-outline');
-  const scale = Math.min(canvasSize.width / 260, canvasSize.height / 160,
-    Math.max(canvasSize.width / 1280, canvasSize.height / 960));
-  const clamp = (value, max) => Math.max(0, Math.min(value, max));
-  x = clamp(x / scale, canvasSize.width / scale - 124);
-  y = clamp((y + (category === 'text' ? 28 : 60)) / scale -
-    (category === 'text' ? 28 : 56), canvasSize.height / scale - 48);
-  // Offset labels only. Never shift the outline or the mask.
-  for (const offset of [0, 130, -130, 260, -260, 390, -390]) {
-    const left = clamp(x + offset, canvasSize.width / scale - 124);
-    if (badges.every(b => Math.abs(b.x - left) >= 128 || Math.abs(b.y - y) >= 52)) {
-      x = left;
-      break;
-    }
-  }
-  badges.push({ x, y });
-  const badge = svgElement('rect', { x, y, width: 124, height: 48, rx: 10, fill: 'currentColor' });
-  const label = svgElement('text', { x: x + 62, y: y + 36, class: 'region-label', 'text-anchor': 'middle' });
-  label.textContent = id;
-  const check = svgElement('path', {
-    class: 'region-check', d: `M${x + 8} ${y + 24} l9 9 15 -18`,
-  });
-  const tag = svgElement('g', { transform: 'scale(' + scale + ')' });
-  tag.append(badge, label, check);
-  group.append(outline, tag);
-  group.addEventListener('click', () => toggleRegion(id));
-  group.addEventListener('keydown', event => {
-    if (event.key !== 'Enter' && event.key !== ' ') return;
-    event.preventDefault();
-    if (!event.repeat) toggleRegion(id);
-  });
+  group.append(outline);
   regionLayer.append(group);
   regionPaths.set(id, path);
   return group;
@@ -829,7 +889,7 @@ function displayDetections({ image, detections }) {
   candidates = detections;
   drawButton.disabled = false;
   const combined = [...detections, ...manualBoxes.values()];
-  badges.length = 0;
+  clearInspection();
   regionLayer.replaceChildren();
   regionPaths.clear();
   const matchesDemo = image?.width === canvasSize.width && image?.height === canvasSize.height;
@@ -898,7 +958,9 @@ function setDrawing(active) {
 }
 drawButton.onclick = () => setDrawing(!pane.classList.contains('drawing'));
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && pane.classList.contains('drawing')) setDrawing(false);
+  if (e.key !== 'Escape') return;
+  clearInspection();
+  if (pane.classList.contains('drawing')) setDrawing(false);
 });
 
 function originalPoint(e) {
@@ -952,6 +1014,8 @@ pane.addEventListener('pointerup', e => {
   manualBoxes.set(id,{id,category:'manual',bbox});
   selectedIds.add(id);
   refreshBoxes();
+  const added = resultsScroll.querySelector('input[data-region-id="' + id + '"]');
+  if (added) revealRow(added.closest('li'));
   drawTip.textContent = id + ' 已选中，可继续框选或点击结束框选。';
 });
 for (const type of ['pointercancel','lostpointercapture']) {
@@ -961,4 +1025,9 @@ pane.addEventListener('wheel', e => {
   if (draft) { e.preventDefault(); e.stopImmediatePropagation(); }
 }, {capture:true,passive:false});
 window.addEventListener('blur',cancelDraft);
-loadDetections();
+if (new URLSearchParams(location.search).get('sample') === 'dense') {
+  exampleSelect.value = 'dense';
+  document.querySelector('#replay').click();
+} else {
+  loadDetections();
+}
