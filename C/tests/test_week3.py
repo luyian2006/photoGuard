@@ -50,7 +50,7 @@ class WeekThree(unittest.TestCase):
         other = vision.example_path("qr").read_bytes()
         token, _, regions = vision.detect(data, "mixed")
         for body, key, ids in [(other, token, ["F001"]), (data, "expired", ["F001"]),
-                               (data, token, ["X001"]), (data, token, ["Q001"])]:
+                               (data, token, ["X001"])]:
             with self.assertRaises(HTTPException):
                 vision.render(body, key, ids, "solid", 60)
         with self.assertRaises(HTTPException):
@@ -65,6 +65,42 @@ class WeekThree(unittest.TestCase):
         self.assertNotIn("sources", display_regions(regions)[1])
         self.assertNotIn("corners", display_regions(regions)[1])
         self.assertEqual(len(mock_detections()["detections"]), 5)
+
+    def test_single_overlapping_qr(self):
+        body = vision.example_path("mixed").read_bytes()
+        token, _, regions = vision.detect(body, "mixed")
+        self.addCleanup(vision.discard, token)
+        selected = next(r for r in regions if r["id"] == "Q001")
+        original = vision.decode(body)
+        core = vision.region_mask(original.shape, selected) != 0
+        others = np.zeros(core.shape, bool)
+        for region in regions:
+            if region["id"] != "Q001":
+                others |= vision.region_mask(original.shape, region) != 0
+        self.assertTrue((core & others).any())
+        for method in ("solid", "mosaic", "blur"):
+            result = vision.decode(vision.render(body, token, ["Q001"], method, 60))
+            np.testing.assert_array_equal(result[others & ~core], original[others & ~core])
+            if method == "solid":
+                self.assertFalse(result[core].any())
+
+    def test_partial_selection_across_categories(self):
+        body = BytesIO()
+        Image.new("RGB", (70, 50), "white").save(body, "PNG")
+        regions = [dict(id="F001", category="face", bbox=[10, 10, 30, 30]),
+                   dict(id="T001", category="text", bbox=[20, 10, 40, 30]),
+                   dict(id="T002", category="text", bbox=[30, 10, 50, 30])]
+        with patch.object(vision, "infer", return_value=regions):
+            token, _, _ = vision.detect(body.getvalue())
+        self.addCleanup(vision.discard, token)
+        manual = json.dumps([["M001", 20, 10, 40, 30]])
+        for key, left in [("F001", 10), ("T001", 20), ("T002", 30), ("M001", 20)]:
+            with self.subTest(key=key):
+                png = vision.render(body.getvalue(), token, [key], "solid", 60, manual)
+                image = vision.decode(png)
+                self.assertFalse(image[10:30, left:left+20].any())
+                self.assertTrue((image[10:30, left+20:50] == 255).all())
+                self.assertTrue((image[10:30, 10:left] == 255).all())
 
     def test_synthetic_processing(self):
         # Four placements, three sizes and two orientations. Known boxes only.

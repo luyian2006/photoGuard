@@ -396,7 +396,7 @@ function invalidateResult() {
   resultInfo.hidden = true;
   downloadResult.removeAttribute('href');
   downloadFeedback.textContent = '';
-  generateResult.disabled = selectedIds.size === 0 || hasConflict();
+  generateResult.disabled = selectedIds.size === 0;
   if (selectedIds.size === 0) {
     delete processingStatus.dataset.stale;
     processingStatus.textContent = '';
@@ -450,25 +450,19 @@ function buildOverlapPanel(detections) {
       syncSelection();
     });
     section.append(label, button);
-    overlapGroups.push({ ids, section, button });
+    overlapGroups.push({ ids, button });
     overlapPanel.append(section);
   }
   if (overlapGroups.length) {
-    overlapPanel.prepend('重叠候选框需整组选中或取消');
+    overlapPanel.prepend('重叠框可单独选择，交叠部分随选中框一起处理。');
     overlapPanel.hidden = false;
   }
 }
 
-function hasConflict() {
-  return overlapGroups.some(({ ids }) =>
-    ids.some(id => selectedIds.has(id)) && ids.some(id => !selectedIds.has(id)));
-}
-
 function syncSelection() {
-  for (const { ids, button, section } of overlapGroups) {
+  for (const { ids, button } of overlapGroups) {
     const count = ids.filter(id => selectedIds.has(id)).length;
     const partial = count > 0 && count < ids.length;
-    section.classList.toggle('partial', partial);
     button.textContent = partial ? '补选其余 ' + (ids.length - count) + ' 个' :
       count ? '取消本组' : '选中本组';
     button.setAttribute('aria-label', button.textContent + ' ' + ids.join(' '));
@@ -484,10 +478,7 @@ function syncSelection() {
   selectionCount.textContent = `已选择 ${selectedIds.size} 个区域`;
   selectAll.disabled = regionPaths.size === selectedIds.size;
   clearSelection.disabled = selectedIds.size === 0;
-  const conflict = hasConflict();
-  document.querySelector('#controls').classList.toggle('conflict', conflict);
-  selectionHint.hidden = selectedIds.size > 0 && !conflict;
-  if (conflict) selectionHint.textContent = '部分重叠框未选，请补选本组或取消已选框。';
+  selectionHint.hidden = selectedIds.size > 0;
   if (selectedIds.size === 0) {
     selectionHint.textContent = detectionToken ? (regionPaths.size ? '请在图片或列表中选择区域。' : '未检测到候选区域，可手动框选。') : selectedFile
       ? '可手动框选，或先进行本机检测。'

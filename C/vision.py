@@ -267,6 +267,29 @@ def manual_regions(raw, shape):
         raise HTTPException(422, "手动区域无效，请重新框选。") from exc
 
 
+def selection_mask(shape, regions, auto, boxes, selected):
+    """Selected pixels win. Only the extra face/QR margin yields to unchecked areas."""
+    if auto:
+        chosen = [r for r in regions if r["id"] in auto]
+        mask = build_mask(shape, chosen, auto, expand=4)
+        if len(chosen) < len(regions) or boxes.keys() - set(selected):
+            for region in regions:
+                if region["id"] not in auto:
+                    mask[region_mask(shape, region) != 0] = 0
+            for key, area in boxes.items():
+                if key not in selected:
+                    mask[area] = 0
+            # Restore selected cores after clipping the margin, including intersections.
+            for region in chosen:
+                cv2.bitwise_or(mask, region_mask(shape, region), dst=mask)
+    else:
+        mask = np.zeros(shape[:2], dtype=np.uint8)
+    for key, area in boxes.items():
+        if key in selected:
+            mask[area] = 255
+    return mask
+
+
 def render(body, token, selected, method, strength, manual=None):
     with _lock:
         _expire_records()
@@ -288,26 +311,7 @@ def render(body, token, selected, method, strength, manual=None):
     auto = set(selected) - boxes.keys()
     if not selected or auto - {r["id"] for r in regions}:
         raise HTTPException(422, "请选择当前图片的有效区域。")
-    try:
-        mask = build_mask(original.shape, regions, auto, expand=4)
-        if boxes:
-            # Manual rectangles cover exactly the marked pixels. Preserve unchecked regions.
-            base = build_mask(original.shape, regions, auto, expand=0)
-            for key, area in boxes.items():
-                if key in selected:
-                    base[area] = mask[area] = 255
-            for key, area in boxes.items():
-                if key not in selected:
-                    if base[area].any():
-                        raise ValueError
-                    mask[area] = 0
-            for region in regions:
-                if region["id"] not in auto and cv2.bitwise_and(base, region_mask(original.shape, region)).any():
-                    raise ValueError
-    except ValueError as exc:
-        raise HTTPException(409, "选区与未选区域重叠，请同时选择或取消重叠的区域。") from exc
-    if boxes:
-        del base
+    mask = selection_mask(original.shape, regions, auto, boxes, selected)
     result = redact(original, mask, method, strength)
     del original, mask
     ok, png = cv2.imencode(".png", result)

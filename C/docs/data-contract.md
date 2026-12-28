@@ -50,7 +50,7 @@ B 已提供 `TextDetector.detect()` 和 `to_c_display()`。C 保持 B 的原始�
 - GET `/api/examples/{name}` 仅允许六张随仓样例。POST `/api/detect` 接收 JPG 或 PNG 原文件字节，默认实时检测。仅显式指定 example 查询参数且文件字节与指定样例完全相同时读取对应 run.json。返回原有 image、detections，并附加 source（live 或 replay）和 token。
 - A 当前二维码 corners 为空列表时，C 展示省略 corners 并采用 bbox。原始 geometry、source、sources、detector_sources 均保留在后端记录中。人脸分数来自候选的首个检测来源，不作为校准概率。
 - POST `/api/redact` 再传同一原文件，X-Detection 请求头携带 token，查询参数 selected 可重复，method 使用 solid、mosaic、blur，strength 范围 1～100。前端 gaussian-blur 映射到 blur。solid 恒为黑色。人脸和二维码由 A 扩张 4 像素，文字由 C 按展示矩形覆盖，保留原始角点，返回 PNG。
-- 单进程本机部署。限制每次 20 MiB、2400 万像素。原图不写盘。内存保留最近 64 条摘要和区域记录，凭据有效期 15 分钟。图片不匹配、过期或区域重叠返回 409，非法参数返回 422，缺模型返回 503。模拟接口不变。
+- 单进程本机部署。限制每次 20 MiB、2400 万像素。原图不写盘。内存保留最近 64 条摘要和区域记录，凭据有效期 15 分钟。图片不匹配或过期返回 409。重叠区域可单选，交集随选中区域处理，非法参数返回 422，缺模型返回 503。模拟接口不变。
 
 ## 待确认事项
 

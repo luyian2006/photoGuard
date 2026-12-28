@@ -241,7 +241,6 @@ h2 { font-size: 18px; }
 #overlaps span { flex: 1; overflow-wrap: anywhere; }
 #overlaps button { flex: none; padding: 7px; color: var(--signal); background: white; }
 #overlaps button:hover { background: #d6eee8; }
-#overlaps .partial, #controls.conflict #selection-hint { color: #963810; }
 #mock-regions:has(.inspect) > g:not(.inspect)[aria-pressed=false] { opacity: .28; }
 #mock-regions .inspect .region-outline { stroke-width: 3; fill-opacity: .18; }
 .detection-item.inspect { outline: 2px solid var(--category); outline-offset: -2px; background: color-mix(in srgb,var(--category) 9%,white); }
