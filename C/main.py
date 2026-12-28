@@ -1,5 +1,7 @@
 import json
 import asyncio
+from html import escape
+import os
 import hashlib
 from contextlib import asynccontextmanager, suppress
 from math import isfinite
@@ -43,17 +45,27 @@ app = FastAPI(title="PhotoGuard C", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=web_dir), name="static")
 
 
+def text_profile() -> str:
+    mode = os.getenv("PHOTOGUARD_B_CONTEXT", "7")
+    if mode == "v2" or os.getenv("PHOTOGUARD_B_LINEAR_MODEL") == "":
+        return "v2"
+    if mode != "7":
+        return f"context-{mode}" if mode in ("","0","1","2","3","4","5","6") else "unknown"
+    profile = os.getenv("PHOTOGUARD_B_PROFILE", "049D")
+    return {"017":"017","035D":"D035","044D":"D044","045D":"D045","049D":"D049"}.get(profile,"unknown")
+
+
 @app.get("/", response_class=HTMLResponse)
 def home() -> HTMLResponse:
     template = (web_dir / "index.html").read_text("utf8")
     revision = hashlib.sha256((web_dir / "app.js").read_bytes()).hexdigest()[:16]
-    return HTMLResponse(template.replace("{{APP_JS_VERSION}}", revision),
-                        headers={"Cache-Control": "no-cache"})
+    content = template.replace("{{TEXT_PROFILE}}", escape(text_profile())).replace("{{APP_JS_VERSION}}", revision)
+    return HTMLResponse(content, headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/health")
 def health() -> dict[str, str]:
-    return {"status": "ok"}
+    return {"status": "ok", "text_profile": text_profile()}
 
 
 def valid_qr_corners(corners: Any) -> bool:
@@ -198,11 +210,12 @@ def discard_detection(x_detection: str = Header()):
 @app.post("/api/detect")
 async def detect(request: Request, example: str | None = None):
     async with image_job(request) as body:
-        token, image, regions, status = await compute(vision.detect, body, example, with_status=True)
+        token, image, regions, status, text_strength = await compute(
+            vision.detect, body, example, with_status=True, with_strength=True)
     return {"image": image, "detections": display_regions(regions),
             "source": "replay" if example else "live", "token": token,
             "downscaled": example is None and max(image.values()) > vision.MAX_DETECT_EDGE,
-            "text_detection": status}
+            "text_detection": status, **({"text_strength": text_strength} if text_strength else {})}
 
 
 @app.post("/api/redact")
@@ -210,7 +223,8 @@ async def redact(request: Request, x_detection: str | None = Header(None),
                  x_manual: str | None = Header(None),
                  selected: list[str] = Query(min_length=1),
                  method: Literal["solid", "mosaic", "blur"] = "solid",
-                 strength: int = Query(60, ge=1, le=100)):
+                 strength: int = Query(60, ge=1, le=100),
+                 text_level: str | None = Query(None, max_length=32)):
     async with image_job(request) as body:
-        png = await compute(vision.render, body, x_detection, selected, method, strength, x_manual)
+        png = await compute(vision.render, body, x_detection, selected, method, strength, x_manual, text_level)
     return Response(png, media_type="image/png", headers={"Cache-Control": "no-store"})

@@ -69,6 +69,7 @@ function showPhoto(file, image, sample = null) {
   manualBoxes.clear();
   nextBox = 1;
   candidates = [];
+  setTextStrength(null, [], sample ? 'B 模拟样例使用固定结果。选择照片并本机检测后可切换。' : undefined);
   drawButton.disabled = !file;
   clearInspection();
   resultsScroll.scrollTo({ top: 0, behavior: 'instant' });
@@ -298,8 +299,13 @@ async function detectPhoto() {
       document.querySelector('.detection-status').textContent = '人脸、二维码与文字';
       configNote.textContent = '纯色固定为黑色。分享前请人工复核。';
     }
-    displayDetections(data);
-    syncSelection();
+    setTextStrength(data.text_strength, data.detections, checkedText
+      ? '当前检测未返回文字强度档位。' : '文字检测未完成，重新检测后可切换。');
+    if (textStrength) changeTextStrength();
+    else {
+      displayDetections(data);
+      syncSelection();
+    }
   } catch (error) {
     if (version !== photoVersion) return;
     photoFeedback.textContent = '';
@@ -320,6 +326,13 @@ const selectionCount = document.querySelector('#selection-count');
 const selectAll = document.querySelector('#select-all');
 const clearSelection = document.querySelector('#clear-selection');
 const selectedIds = new Set();
+const textStrengthInput = document.querySelector('#text-strength');
+const textStrengthHint = document.querySelector('#text-strength-hint');
+const textStrengthSteps = document.querySelector('#text-strength-steps');
+const defaultTextStrengthCount = Number(textStrengthInput.max);
+const pendingTextStrengthHint = textStrengthHint.textContent;
+const hiddenTextSelections = new Set();
+let textStrength = null;
 const methodInput = document.querySelector('#redaction-method');
 const strengthInput = document.querySelector('#redaction-strength');
 const strengthValue = document.querySelector('#strength-value');
@@ -499,7 +512,7 @@ function syncSelection() {
   }
   selectionCount.textContent = `已选择 ${selectedIds.size} 个区域`;
   selectAll.disabled = regionPaths.size === selectedIds.size;
-  clearSelection.disabled = selectedIds.size === 0;
+  clearSelection.disabled = selectedIds.size === 0 && hiddenTextSelections.size === 0;
   selectionHint.hidden = selectedIds.size > 0;
   if (selectedIds.size === 0) {
     selectionHint.textContent = detectionToken ? (regionPaths.size ? '请在图片或列表中选择区域。' : '未检测到候选区域，可手动框选。') : selectedFile
@@ -511,8 +524,66 @@ function syncSelection() {
 
 function resetSelection() {
   selectedIds.clear();
+  hiddenTextSelections.clear();
   syncSelection();
 }
+
+function setTextStrength(catalog, detections, pendingHint = pendingTextStrengthHint) {
+  textStrength = catalog ? {catalog, detections} : null;
+  hiddenTextSelections.clear();
+  const count = catalog?.levels.length ?? defaultTextStrengthCount;
+  textStrengthInput.max = count;
+  textStrengthInput.value = textStrengthInput.defaultValue;
+  textStrengthInput.disabled = !catalog;
+  textStrengthHint.hidden = Boolean(catalog);
+  textStrengthHint.textContent = pendingHint;
+  textStrengthSteps.style.setProperty('--step-count', count);
+  const buttons = [];
+  for (let step = 1; step <= count; step++) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = `${step} 档`;
+    button.disabled = !catalog;
+    button.addEventListener('click', () => {
+      textStrengthInput.valueAsNumber = step;
+      changeTextStrength();
+    });
+    buttons.push(button);
+  }
+  textStrengthSteps.replaceChildren(...buttons);
+  updateTextStrengthControl();
+}
+
+function updateTextStrengthControl() {
+  const step = textStrengthInput.valueAsNumber;
+  const count = Number(textStrengthInput.max);
+  textStrengthInput.setAttribute('aria-valuetext', `${step} 档`);
+  textStrengthInput.style.setProperty('--progress', `${100 * (step - 1) / Math.max(1, count - 1)}%`);
+  for (const [index, button] of [...textStrengthSteps.children].entries()) {
+    button.setAttribute('aria-pressed', String(index + 1 === step));
+  }
+}
+
+function changeTextStrength() {
+  updateTextStrengthControl();
+  const visible = new Set();
+  for (const level of textStrength.catalog.levels.slice(0, textStrengthInput.valueAsNumber)) {
+    for (const id of level.addedIds) visible.add(id);
+  }
+  const detections = textStrength.detections.filter(({id, category}) => {
+    if (category !== 'text') return true;
+    if (visible.has(id)) {
+      if (hiddenTextSelections.delete(id)) selectedIds.add(id);
+      return true;
+    }
+    if (selectedIds.delete(id)) hiddenTextSelections.add(id);
+    return false;
+  });
+  displayDetections({ image: canvasSize, detections });
+  syncSelection();
+}
+
+textStrengthInput.addEventListener('input', changeTextStrength);
 
 function toggleRegion(id) {
   if (!regionPaths.has(id)) return;
@@ -828,6 +899,7 @@ async function requestResult() {
     method: redactionSettings.methodId === 'gaussian-blur' ? 'blur' : redactionSettings.methodId,
     strength: redactionSettings.strength,
   });
+  if (textStrength) params.set('text_level', textStrength.catalog.levels[textStrengthInput.valueAsNumber - 1].id);
   for (const id of selectedIds) params.append('selected', id);
   const headers = {};
   if (detectionToken) headers['X-Detection'] = detectionToken;

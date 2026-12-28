@@ -3,7 +3,7 @@
 import cv2
 
 from ..review035 import columns, ner, variant
-from . import context, filters
+from . import context, filters, geometry
 from .proposals import additions
 
 
@@ -68,14 +68,25 @@ def display(page, boxes, picks, extra, otp_boxes):
     return dict(page["display"], detections=detections)
 
 
-def enhance(page, image, *, ranked=True):
+def enhance(page, image, *, ranked=True, scoped=False, bounded=False):
+    reviewed, _ = review_with_picks(page, image, ranked=ranked, scoped=scoped, bounded=bounded)
+    return reviewed
+
+
+def review_with_picks(page, image, *, ranked=True, scoped=False, bounded=False, evidence=None):
+    """Expose the same proposal pass to the optional strength adapter."""
     rows = page["regions"]
     people = {
         row["id"]
         for row, hit in zip(rows, ner.infer([row["text"] for row in rows]))
         if hit
     }
-    picks = variant(page, columns.propose(page), people, "D")["detections"]
+    structured = columns.propose(page)
+    if evidence is not None:
+        evidence.update(people=people, structured=structured["detections"])
+    picks = variant(page, structured, people, "D")["detections"]
+    if bounded:
+        picks = geometry.before_dedup(page, picks)
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
     extra = list(additions(gray, rows))
     boxes = context.guarded(page, picks, people, extra)
@@ -88,4 +99,11 @@ def enhance(page, image, *, ranked=True):
     boxes = filters.trim_places(page, boxes, picks, extra, people)
     final = filters.supplement(boxes, filters.otp_values(rows), image.shape)
     otp_boxes = {tuple(box) for box in final[len(boxes) :]}
-    return display(page, final, picks, extra, otp_boxes)
+    reviewed = display(page, final, picks, extra, otp_boxes)
+    if scoped:
+        from .scoped import filter_display
+        scoped_review = filter_display(page, reviewed, people)
+        if bounded:
+            scoped_review = geometry.after_review(page, scoped_review)
+        return scoped_review, reviewed["detections"]
+    return reviewed, picks

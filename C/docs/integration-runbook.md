@@ -57,9 +57,9 @@ uv pip install --python C/outputs/b-env/Scripts/python.exe -r B/requirements-b-l
 uv pip check --python C/outputs/b-env/Scripts/python.exe
 ```
 
-### 安装 D045 及校验模型
+### 安装 D049 及校验模型
 
-从主分支 `fa9262c` 起，`B/pretrained/` 已包含 PP-OCRv5 检测、识别权重和 009 分类器。D045 还需要多语言 NER。升级旧环境时也要重跑上面的 B 依赖安装。首次准备会下载约 181 MB 的公开文件，已有文件通过摘要检查会直接复用。离线安装可将下方 `--download` 改为 `--ner-dir 本地模型目录`，详见 [B 模型说明](../../B/pretrained/README.md)。
+`B/pretrained/` 已包含 PP-OCRv5 检测、识别权重和 009 分类器。D049 使用与 D045 相同的多语言 NER 模型和依赖。首次准备会下载约 181 MB 的公开文件，已有文件通过摘要检查会直接复用。离线安装可将下方 `--download` 改为 `--ner-dir 本地模型目录`。 [B 模型说明](../../B/pretrained/README.md)
 
 ```powershell
 C/outputs/b-env/Scripts/python.exe B/tools/prepare_models.py --download
@@ -68,7 +68,7 @@ if ($LASTEXITCODE -ne 0) { throw "B 模型校验失败" }
 
 预期输出 `All model hashes verified.`。若失败，核对仓库版本、完整检出范围与文件校验值。旧路径 `B/models/paddlex/official_models/` 和旧清单的 .gitattributes 问题不再适用于这版。请勿跳过验证或自行替换权重。
 
-默认模式 7（D045）会根据上下文判断敏感内容，局部复识通过时可缩窄遮挡框。导出按页面显示的框处理。若沿用旧配置，检查 `PHOTOGUARD_B_CONTEXT` 和 `PHOTOGUARD_B_LINEAR_MODEL` 是否覆盖了默认值。模式 `v2` 会退回旧规则。变更后重启服务，详见 [B 接入说明](../../B/INTEGRATION.md)。
+默认模式 7（D049）提供四档文字候选，工作台默认 3 档，局部复识通过时可缩窄遮挡框。导出按页面显示的框处理。若沿用旧配置，检查 `PHOTOGUARD_B_PROFILE`、`PHOTOGUARD_B_CONTEXT` 和 `PHOTOGUARD_B_LINEAR_MODEL` 是否覆盖了默认值。模式 `v2` 会退回旧规则。变更配置后重启服务。 [B 接入说明](../../B/INTEGRATION.md)
 
 ## 4. 启动、停止和更新
 

@@ -50,11 +50,12 @@ B 已提供 `TextDetector.detect()` 和 `to_c_display()`。C 保持 B 的原始�
 
 - GET `/api/examples/{name}` 仅允许六张随仓样例。POST `/api/detect` 接收 JPG 或 PNG 原文件字节，默认实时检测。仅显式指定 example 查询参数且文件字节与指定样例完全相同时读取对应 run.json。返回原有 image、detections，并附加 source（live 或 replay）和 token。
 - A 当前二维码 corners 为空列表时，C 展示省略 corners 并采用 bbox。原始 geometry、source、sources、detector_sources 均保留在后端记录中。人脸分数来自候选的首个检测来源，不作为校准概率。
-- POST `/api/redact` 再传同一原文件，X-Detection 请求头携带 token，查询参数 selected 可重复，method 使用 solid、mosaic、blur，strength 范围 1～100。前端 gaussian-blur 映射到 blur。solid 恒为黑色。人脸和二维码由 A 扩张 4 像素，文字由 C 按展示多边形或半开矩形覆盖，返回 PNG。
+- D049 的 POST `/api/detect` 可返回 `text_strength`。其中 `levels` 按档位递增，每档包含 `id`、`label`、`addedIds` 和累计 `count`。累计 `addedIds` 得到该档和以下档位的可见文字 ID。工作台默认第 3 档，并使用同一候选的 ID 和几何切换显示。
+- POST `/api/redact` 再传同一原文件，X-Detection 请求头携带 token，查询参数 selected 可重复，method 使用 solid、mosaic、blur，strength 范围 1～100。可选的 `text_level` 使用当前检测的档位 ID，传入该档不可见的文字 ID 返回 422。省略档位时可使用全量候选。人脸和二维码由 A 扩张 4 像素，文字由 C 按展示多边形或半开矩形覆盖，返回 PNG。
 - 单进程本机部署。限制每次 20 MiB、2400 万像素。原图不写盘。内存保留最近 64 条摘要和区域记录，凭据有效期 15 分钟。图片不匹配或过期返回 409。重叠区域可单选，交集随选中区域处理，非法参数返回 422，缺模型返回 503。模拟接口不变。
 
 ## 待确认事项
 
 - **A 模块 `sources`**。条目的字段名称、类型，以及原图 `window` 的表示和边界格式。当前按原值保留，C2 暂不追问。
-- **B 模块权重**。当前工作区未提供 PaddleOCR 权重，真实文字推理仍待部署验证。
+- **B 模块权重**。PaddleOCR 和分类器随仓库提供，多语言 NER 由 [模型准备脚本](integration-runbook.md#3-安装独立-ocr-环境) 按摘要安装。
 - **B 模块规则策略**。普通文字是否进入产品默认展示、学号等规则的项目配置仍需团队确认。

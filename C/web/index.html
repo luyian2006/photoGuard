@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>PhotoGuard · D045 增强版</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%2300776c%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27/%3E%3C/svg%3E">
-    <link rel="stylesheet" href="/static/styles.css?v=inspect-3">
+    <link rel="stylesheet" href="/static/styles.css?v=text-strength-3">
     <script src="/static/view.js" defer></script>
     <script src="/static/app.js?v={{APP_JS_VERSION}}" defer></script>
   </head>
-  <body>
+  <body data-text-profile="{{TEXT_PROFILE}}">
     <a class="skip-link" href="#main">跳到主要内容</a>
     <header class="top-bar">
       <div class="shell top-bar-inner">
@@ -119,6 +119,18 @@
             <p class="section-status" id="detection-status" role="status">正在加载模拟数据…</p>
             <p id="local-status" class="section-status" role="status" hidden></p>
             <button type="button" id="detect" hidden>本机检测</button>
+          </div>
+          <div id="text-strength-control">
+            <label for="text-strength">文字隐私强度</label>
+            <input id="text-strength" type="range" min="1" max="4" step="1" value="3"
+                   aria-valuetext="3 档" aria-describedby="text-strength-hint" disabled>
+            <div id="text-strength-steps">
+              <button type="button" aria-pressed="false" disabled>1 档</button>
+              <button type="button" aria-pressed="false" disabled>2 档</button>
+              <button type="button" aria-pressed="true" disabled>3 档</button>
+              <button type="button" aria-pressed="false" disabled>4 档</button>
+            </div>
+            <p id="text-strength-hint" class="section-status">选择照片并点击「本机检测」后可切换。</p>
           </div>
           <div class="selection-bar">
             <span id="selection-count" role="status">已选择 0 个区域</span>

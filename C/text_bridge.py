@@ -64,7 +64,7 @@ def serve():
     os.dup2(2, 1)
     sys.path.insert(0, sys.argv[1])
     from photoguard_b.runtime import configured_service
-    service = configured_service()
+    service = configured_service(with_strength=True)
     stream = sys.stdin.buffer
     while header := stream.read(8):
         h, w = struct.unpack(">II", header)

@@ -2,7 +2,7 @@
 
 B 提供 OCR、敏感文字候选和展示映射。整个应用通过 [C 工作台](../C/README.md) 启动。C 使用独立 B 环境处理 OCR。安装和运行见 [C 部署手册](../C/docs/integration-runbook.md)。
 
-- [文字集成说明](INTEGRATION.md)记录 D045 和文字状态。
+- [文字集成说明](INTEGRATION.md)记录 D049、四档文字强度和文字状态。
 - [原始 Python 接口](B_API.md)及 [展示接口](API.md)记录区域与候选契约。
 - [本机模型准备](pretrained/README.md)记录文件校验、NER 下载和离线复用。
 

@@ -4,9 +4,9 @@
 
 - [文字检测](PP-OCRv5_mobile_det/README.md) 和 [文字识别](PP-OCRv5_mobile_rec/README.md) 来自 PaddlePaddle，保留上游模型卡、配置和推理文件。两套模型均标注 [Apache 2.0](LICENSE-PaddleOCR)。上游 Git LFS 配置不参与推理，未随模型复制。
 - linear-009.json.gz 为 PhotoGuard 的线性分类器，包含姓名与地址系数、偏置和地址 IDF。训练使用 XFUND 中文训练表单、Resume NER 训练集的字符特征及 CheezOne 合成中文地址。分发版将特征名替换为 UTF-8 字符串的 SHA-256 摘要，保留系数精度。摘要用于特征查找，短字符串仍可枚举，不能据此保证匿名性。
-- D045 默认采用 017 基础识别及多语言人名、标签和版面补选。可通过 [配置入口](../INTEGRATION.md) 使用自定义权重或回退。请人工检查漏检与遮挡边界。
+- D049 默认采用 017 基础识别及多语言人名、标签和版面补选。可通过 [配置入口](../INTEGRATION.md) 使用自定义权重或回退。请人工检查漏检与遮挡边界。
 
-## D045 增量安装
+## D049 多语言 NER 安装
 
 在仓库根目录使用 B 环境的 Python 3.11 或 3.12。升级时也需安装新增依赖。
 

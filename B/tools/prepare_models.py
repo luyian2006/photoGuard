@@ -67,7 +67,7 @@ def prepare_ner(source, download):
             with urllib.request.urlopen(url, timeout=120) as response, part.open("wb") as out:
                 shutil.copyfileobj(response, out)
         else:
-            raise SystemExit("D045 NER missing or invalid. Use --download or --ner-dir DIR.")
+            raise SystemExit("Multilingual NER files missing or invalid. Use --download or --ner-dir DIR.")
         if not valid(part, digest):
             raise SystemExit(f"Unexpected NER file digest for {name}")
         part.replace(dest)

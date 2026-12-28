@@ -6,6 +6,7 @@ import secrets
 import struct
 import sys
 import time
+from functools import partial
 from io import BytesIO
 from pathlib import Path
 from threading import Lock
@@ -85,7 +86,7 @@ def _join_text(raw, display, size=None):
         text = {**(row or {}), **item}
         text.pop("corners", None)
         if (size and row and row["text"] == item["text"]
-                and os.getenv("PHOTOGUARD_B_PROFILE", "045D") in {"045D", "049D"}):
+                and os.getenv("PHOTOGUARD_B_PROFILE", "049D") in {"045D", "049D"}):
             corners = oriented_text_corners(row, item, size)
             if corners:
                 text["corners"] = corners
@@ -104,26 +105,27 @@ def close_text():
 def _detect_text(original):
     global _text_detector
     if configured_service is None:
-        return [], "unavailable"
+        return [], "unavailable", None
     try:
         with _inference:
             if _text_detector is None:
-                _text_detector = create_service(B_ROOT, configured_service)
+                _text_detector = create_service(B_ROOT, partial(configured_service, with_strength=True))
             result = _text_detector.detect_bgr(original)
         raw = result["regions"]
         h, w = original.shape[:2]
         if result["display"]["image"] != {"width": w, "height": h}:
-            return [], "failed"
+            return [], "failed", None
         texts = _join_text(raw, result["display"]["detections"], (w, h))
         raw_boxes = {row["id"]: row.get("_core") for row in raw}
         for text in texts:
             text["_ocr_box"] = raw_boxes.get(text["id"])
-        return texts, ("ready" if texts else "ordinary" if result.get("has_text", raw) else "no_text")
+        status = "ready" if texts else "ordinary" if result.get("has_text", raw) else "no_text"
+        return texts, status, result.get("text_strength")
     except (ImportError, FileNotFoundError):
-        return [], "unavailable"
+        return [], "unavailable", None
     except Exception:
         # Isolate optional OCR failures without logging recognized text.
-        return [], "failed"
+        return [], "failed", None
 
 
 def example_path(name):
@@ -224,8 +226,9 @@ def separate_padding(texts, regions, preview_shape, width, height):
         text["bbox"] = [left, top, right, bottom]
 
 
-def detect(body, example=None, *, with_status=False):
+def detect(body, example=None, *, with_status=False, with_strength=False):
     status = "skipped"
+    text_strength = None
     original = decode(body)
     height, width = original.shape[:2]
     if example is None:
@@ -234,7 +237,7 @@ def detect(body, example=None, *, with_status=False):
         # project B's final display boxes, including verified inline spans.
         preview = bounded_image(original, MAX_DETECT_EDGE)
         del original
-        texts, status = _detect_text(preview)
+        texts, status, text_strength = _detect_text(preview)
         texts = restore_regions(texts, preview.shape, width, height)
         separate_padding(texts, regions, preview.shape, width, height)
         regions = regions + texts
@@ -251,9 +254,11 @@ def detect(body, example=None, *, with_status=False):
         _expire_records()
         if len(_records) >= 64:
             _records.pop(next(iter(_records)))
-        _records[token] = (time.monotonic() + 900, digest, regions)
+        _records[token] = (time.monotonic() + 900, digest, regions, text_strength)
     result = token, {"width": width, "height": height}, regions
-    return (*result, status) if with_status else result
+    if with_status:
+        result = (*result, status)
+    return (*result, text_strength) if with_strength else result
 
 
 def manual_regions(raw, shape):
@@ -312,7 +317,7 @@ def selection_mask(shape, regions, auto, boxes, selected, polygons=None):
     return mask
 
 
-def render(body, token, selected, method, strength, manual=None):
+def render(body, token, selected, method, strength, manual=None, text_level=None):
     with _lock:
         _expire_records()
         record = _records.get(token)
@@ -322,6 +327,16 @@ def render(body, token, selected, method, strength, manual=None):
                               or hashlib.sha256(body).digest() != record[1]):
         raise HTTPException(409, "图片已变更或检测已过期，请重新检测或重新打开样例。")
     regions = record[2] if record else []
+    if text_level is not None:
+        catalog = record[3] if record else None
+        visible = set()
+        for level in catalog["levels"] if catalog else ():
+            visible.update(level["addedIds"])
+            if level["id"] == text_level:
+                break
+        else:
+            raise HTTPException(422, "请选择当前图片的文字隐私强度。")
+        regions = [region for region in regions if region["category"] != "text" or region["id"] in visible]
     original = decode(body)
     boxes = manual_regions(manual, original.shape)
     polygons = {}
