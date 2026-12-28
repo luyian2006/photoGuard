@@ -419,19 +419,41 @@ strengthInput.addEventListener('input', changeSettings);
 const overlapPanel = document.querySelector('#overlaps');
 let overlapGroups = [];
 
-// A 的矩形半开区间。相交关系可以传递，但不推断物体数量。
+function textRegionOverlap(a, b) {
+  const [l,t,r,v] = a.bbox;
+  const [x,y,u,w] = b.bbox;
+  if (!(l < u && x < r && t < w && y < v)) return false;
+  const angled = (region) => region.category === 'text' && validCorners(region.corners, true);
+  if (!angled(a) && !angled(b)) return true;
+  const points = (region) => {
+    if (angled(region)) return region.corners;
+    const [left, top, right, bottom] = region.bbox;
+    return [[left,top], [right,top], [right,bottom], [left,bottom]];
+  };
+  const p = points(a), q = points(b);
+  // Convex regions intersect when no edge normal separates them.
+  return [p,q].every(poly => poly.every(([px,py], i) => {
+    const [nx,ny] = poly[(i+1) % poly.length];
+    const dx = nx-px, dy = ny-py;
+    const project = (shape) => shape.map(([sx,sy]) => sx*dy - sy*dx);
+    const m = project(p), n = project(q);
+    return Math.min(...m) < Math.max(...n) && Math.min(...n) < Math.max(...m);
+  }));
+}
+
+// 相交关系可以传递，但不推断物体数量。
 function buildOverlapPanel(detections) {
   overlapPanel.replaceChildren();
   overlapGroups = [];
   overlapPanel.hidden = true;
   if (!selectedFile) return;
-  const pending = detections.filter(r => regionPaths.has(r.id) && !validCorners(r.corners));
+  const pending = detections.filter(r => regionPaths.has(r.id) &&
+    (r.category !== 'qr' || !validCorners(r.corners)));
   while (pending.length) {
     const group = [pending.shift()];
-    for (const { bbox: [l,t,r,b] } of group) {
+    for (const current of group) {
       for (let i = pending.length - 1; i >= 0; i--) {
-        const [x,y,u,v] = pending[i].bbox;
-        if (l < u && x < r && t < v && y < b) group.push(...pending.splice(i, 1));
+        if (textRegionOverlap(current, pending[i])) group.push(...pending.splice(i, 1));
       }
     }
     if (group.length < 2) continue;
@@ -708,8 +730,8 @@ function validBox(box) {
     && top >= 0 && top < bottom && bottom <= canvasSize.height;
 }
 
-function validCorners(points) {
-  if (!Array.isArray(points) || points.length !== 4) return false;
+function validCorners(points, polygon = false) {
+  if (!Array.isArray(points) || (polygon ? points.length < 3 || points.length > 8 : points.length !== 4)) return false;
   for (const point of points) {
     if (!Array.isArray(point) || point.length !== 2 || !point.every(Number.isFinite)) return false;
     const [x, y] = point;
@@ -717,8 +739,8 @@ function validCorners(points) {
   }
   // 二维码沿轮廓依次转向，顺时针和逆时针都可直接绘制。
   const turns = points.map(([x, y], index) => {
-    const [x2, y2] = points[(index + 1) % 4];
-    const [x3, y3] = points[(index + 2) % 4];
+    const [x2, y2] = points[(index + 1) % points.length];
+    const [x3, y3] = points[(index + 2) % points.length];
     return (x2 - x) * (y3 - y) - (y2 - y) * (x3 - x);
   });
   return turns.every(value => value > 0) || turns.every(value => value < 0);
@@ -739,7 +761,7 @@ function drawRegion({ category, id, bbox, corners }) {
   });
   let outline;
   const path = new Path2D();
-  if (category === 'qr' && validCorners(corners)) {
+  if ((category === 'qr' || category === 'text') && validCorners(corners, category === 'text')) {
     outline = svgElement('polygon', { points: corners.map(point => point.join(',')).join(' ') });
     path.moveTo(...corners[0]);
     for (const point of corners.slice(1)) path.lineTo(...point);

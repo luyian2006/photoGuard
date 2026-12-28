@@ -1,0 +1,14 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "PhotoGuard: 在终端启动 C",
+            "type": "process",
+            "command": "${workspaceFolder}/C/.venv/Scripts/python.exe",
+            "args": ["-m", "uvicorn", "main:app", "--host", "127.0.0.1", "--port", "8000"],
+            "options": { "cwd": "${workspaceFolder}/C" },
+            "presentation": { "reveal": "always", "focus": true, "panel": "dedicated" },
+            "problemMatcher": []
+        }
+    ]
+}

@@ -1,6 +1,7 @@
 """C adapter for A. Keep only the digest and full regions, never image pixels."""
 import hashlib
 import json
+import os
 import secrets
 import struct
 import sys
@@ -37,8 +38,10 @@ except ImportError:
 
 if __package__:
     from .text_bridge import create_service
+    from .text_geometry import oriented_text_corners, text_polygon_mask
 else:
     from text_bridge import create_service
+    from text_geometry import oriented_text_corners, text_polygon_mask
 
 EXAMPLES = ROOT / "A" / "examples"
 NAMES = {"mixed", "face", "qr", "multi_small_edge_occluded", "blank", "exif"}
@@ -73,10 +76,21 @@ def text_candidates(raw, width, height):
     return _join_text(raw, display)
 
 
-def _join_text(raw, display):
+def _join_text(raw, display, size=None):
     by_id = {r["id"]: r for r in raw}
     # A merged digit grid can cover multiple OCR rows or have no OCR ID.
-    return [{**by_id.get(d["id"], {}), **d} for d in display]
+    texts = []
+    for item in display:
+        row = by_id.get(item["id"])
+        text = {**(row or {}), **item}
+        text.pop("corners", None)
+        if (size and row and row["text"] == item["text"]
+                and os.getenv("PHOTOGUARD_B_PROFILE", "045D") in {"045D", "049D"}):
+            corners = oriented_text_corners(row, item, size)
+            if corners:
+                text["corners"] = corners
+        texts.append(text)
+    return texts
 
 
 def close_text():
@@ -100,7 +114,7 @@ def _detect_text(original):
         h, w = original.shape[:2]
         if result["display"]["image"] != {"width": w, "height": h}:
             return [], "failed"
-        texts = _join_text(raw, result["display"]["detections"])
+        texts = _join_text(raw, result["display"]["detections"], (w, h))
         raw_boxes = {row["id"]: row.get("_core") for row in raw}
         for text in texts:
             text["_ocr_box"] = raw_boxes.get(text["id"])
@@ -186,7 +200,7 @@ def separate_padding(texts, regions, preview_shape, width, height):
     ph, pw = preview_shape[:2]
     for text in texts:
         raw = text.pop("_ocr_box", None)
-        if not raw:
+        if not raw or text.get("corners"):
             continue
         x, y, r, b = raw
         core = (x * width // pw, y * height // ph,
@@ -267,18 +281,23 @@ def manual_regions(raw, shape):
         raise HTTPException(422, "手动区域无效，请重新框选。") from exc
 
 
-def selection_mask(shape, regions, auto, boxes, selected):
+def selection_mask(shape, regions, auto, boxes, selected, polygons=None):
     """Selected pixels win. Only the extra face/QR margin yields to unchecked areas."""
+    polygons = polygons or {}
+    selected = set(selected)
     if auto:
         chosen = [r for r in regions if r["id"] in auto]
         mask = build_mask(shape, chosen, auto, expand=4)
-        if len(chosen) < len(regions) or boxes.keys() - set(selected):
+        if len(chosen) < len(regions) or boxes.keys() - selected or polygons.keys() - selected:
             for region in regions:
                 if region["id"] not in auto:
                     mask[region_mask(shape, region) != 0] = 0
             for key, area in boxes.items():
                 if key not in selected:
                     mask[area] = 0
+            for key, points in polygons.items():
+                if key not in selected:
+                    mask[text_polygon_mask(shape, points) != 0] = 0
             # Restore selected cores after clipping the margin, including intersections.
             for region in chosen:
                 cv2.bitwise_or(mask, region_mask(shape, region), dst=mask)
@@ -287,6 +306,9 @@ def selection_mask(shape, regions, auto, boxes, selected):
     for key, area in boxes.items():
         if key in selected:
             mask[area] = 255
+    for key, points in polygons.items():
+        if key in selected:
+            cv2.bitwise_or(mask, text_polygon_mask(shape, points), dst=mask)
     return mask
 
 
@@ -302,16 +324,20 @@ def render(body, token, selected, method, strength, manual=None):
     regions = record[2] if record else []
     original = decode(body)
     boxes = manual_regions(manual, original.shape)
-    # Match the displayed half-open text boxes. Only face/QR go to A.
+    polygons = {}
+    # Match displayed text geometry without A's face/QR expansion.
     for region in regions:
         if region["category"] == "text":
+            if region.get("corners"):
+                polygons[region["id"]] = region["corners"]
+                continue
             x, y, right, bottom = region["bbox"]
             boxes[region["id"]] = (slice(y, bottom), slice(x, right))
     regions = [r for r in regions if r["category"] != "text"]
-    auto = set(selected) - boxes.keys()
+    auto = set(selected) - boxes.keys() - polygons.keys()
     if not selected or auto - {r["id"] for r in regions}:
         raise HTTPException(422, "请选择当前图片的有效区域。")
-    mask = selection_mask(original.shape, regions, auto, boxes, selected)
+    mask = selection_mask(original.shape, regions, auto, boxes, selected, polygons)
     result = redact(original, mask, method, strength)
     del original, mask
     ok, png = cv2.imencode(".png", result)

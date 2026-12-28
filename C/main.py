@@ -1,12 +1,13 @@
 import json
 import asyncio
+import hashlib
 from contextlib import asynccontextmanager, suppress
 from math import isfinite
 from pathlib import Path
 from typing import Any, Literal
 
 from fastapi import FastAPI, Header, HTTPException, Query, Request
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, Response
 from fastapi.concurrency import run_in_threadpool
 from fastapi.staticfiles import StaticFiles
 from starlette.requests import ClientDisconnect
@@ -42,9 +43,12 @@ app = FastAPI(title="PhotoGuard C", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=web_dir), name="static")
 
 
-@app.get("/", response_class=FileResponse)
-def home() -> FileResponse:
-    return FileResponse(web_dir / "index.html", media_type="text/html")
+@app.get("/", response_class=HTMLResponse)
+def home() -> HTMLResponse:
+    template = (web_dir / "index.html").read_text("utf8")
+    revision = hashlib.sha256((web_dir / "app.js").read_bytes()).hexdigest()[:16]
+    return HTMLResponse(template.replace("{{APP_JS_VERSION}}", revision),
+                        headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/health")
@@ -96,6 +100,8 @@ def display_regions(regions):
         fields = ("id", "category", "bbox")
         if region["category"] == "text":
             fields += ("text", "detectionType", "matchReason")
+            if region.get("corners"):
+                fields += ("corners",)
         else:
             fields += ("confidence",)
             if region.get("merged_candidates", 1) > 1:

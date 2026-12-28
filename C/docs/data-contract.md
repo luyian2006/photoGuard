@@ -34,13 +34,14 @@ C 后端设计使用 A 的 `assign_ids` 为尚未编号的结果添加编号，�
 
 ## B v1 · 文字检测展示映射
 
-B 已提供 `TextDetector.detect()` 和 `to_c_display()`。C 保持 B 的原始区域记录，并将命中候选映射为以下前端展示字段。B 的 `corners`、`hits`、`confidence` 和 `source` 不传入当前列表对象，供后续文字掩码和诊断使用。
+B 已提供 `TextDetector.detect()` 和 `to_c_display()`。C 保持 B 的原始区域记录，并将命中候选映射为以下前端展示字段。C 根据可靠的斜行 OCR 四角生成展示选区，B 的原始角点、命中详情、置信度和来源保留在后端。
 
 | 展示字段 | JSON 类型 | C 侧用途 |
 | --- | --- | --- |
 | `id` | string | B 生成的图内编号，例如 `T0001`。 |
 | `category` | string | 固定为 `text`。 |
 | `bbox` | 四个整数的 array | 校正后原图像素坐标，半开区间 `[x1,y1,x2,y2)`。 |
+| `corners` | 3 至 8 个 `[x,y]` 数值对，可省略 | 校正后原图像素坐标，按边界顺序构成凸多边形。出现时用于斜行预览、点选和遮挡，省略时使用 `bbox`。 |
 | `text` | string 或 null | OCR 识别原文。 |
 | `detectionType` | string 或 null | 命中类别的中文展示字符串，多类以顿号连接。 |
 | `matchReason` | string 或 null | 命中原因的展示字符串，多条以分号连接。 |
@@ -49,7 +50,7 @@ B 已提供 `TextDetector.detect()` 和 `to_c_display()`。C 保持 B 的原始�
 
 - GET `/api/examples/{name}` 仅允许六张随仓样例。POST `/api/detect` 接收 JPG 或 PNG 原文件字节，默认实时检测。仅显式指定 example 查询参数且文件字节与指定样例完全相同时读取对应 run.json。返回原有 image、detections，并附加 source（live 或 replay）和 token。
 - A 当前二维码 corners 为空列表时，C 展示省略 corners 并采用 bbox。原始 geometry、source、sources、detector_sources 均保留在后端记录中。人脸分数来自候选的首个检测来源，不作为校准概率。
-- POST `/api/redact` 再传同一原文件，X-Detection 请求头携带 token，查询参数 selected 可重复，method 使用 solid、mosaic、blur，strength 范围 1～100。前端 gaussian-blur 映射到 blur。solid 恒为黑色。人脸和二维码由 A 扩张 4 像素，文字由 C 按展示矩形覆盖，保留原始角点，返回 PNG。
+- POST `/api/redact` 再传同一原文件，X-Detection 请求头携带 token，查询参数 selected 可重复，method 使用 solid、mosaic、blur，strength 范围 1～100。前端 gaussian-blur 映射到 blur。solid 恒为黑色。人脸和二维码由 A 扩张 4 像素，文字由 C 按展示多边形或半开矩形覆盖，返回 PNG。
 - 单进程本机部署。限制每次 20 MiB、2400 万像素。原图不写盘。内存保留最近 64 条摘要和区域记录，凭据有效期 15 分钟。图片不匹配或过期返回 409。重叠区域可单选，交集随选中区域处理，非法参数返回 422，缺模型返回 503。模拟接口不变。
 
 ## 待确认事项
