@@ -1,12 +1,12 @@
 # B 模块 Python 接口（独立实现 v1）
 
-C 开发先看 [API.md](API.md) 与 [contracts/README.md](contracts/README.md)。本文是原始 OCR Python 接口；团队仓库中以 `B/` 为导入根，实验工作区以 `final/` 为导入根。无模型 mock 与真实推理是两个入口。
+C 开发先看 [API.md](API.md) 与 [contracts/README.md](contracts/README.md)。本文记录原始 OCR Python 接口。项目统一从 [C 工作台](../C/README.md) 启动，C 负责调用模拟预览或真实推理。
 
 本模块不导入 A 的 `algorithms`、C 的网页或实验标注工具。只提供 OCR 和敏感文字候选，不执行最终脱敏。
 
 ## 输入与模型
 
-在 `final/` 作为导入根时：
+以 `B/` 作为导入根时：
 
 ```python
 from photoguard_b.ocr import TextDetector
@@ -15,7 +15,7 @@ detector = TextDetector()  # 初始化一次，复用模型
 regions = detector.detect(original_bgr)
 ```
 
-`original_bgr` 必须是方向已经校正的 `numpy.ndarray`，`uint8`、`H×W×3`、BGR。与 A 的 `read_image()` 返回值一致。独立 CLI 使用 Pillow 校正方向；团队集成时应直接传入 A/C 已归一化的数组，避免重复预处理。
+`original_bgr` 必须是方向已经校正的 `numpy.ndarray`，`uint8`、`H×W×3`、BGR。与 A 的 `read_image()` 返回值一致。C 直接传入已归一化的数组，避免重复预处理。
 
 加载项目本地 PP-OCRv5 mobile det/rec；使用 CPU，关闭本机不兼容的 oneDNN (`enable_mkldnn=False`)。未下载模型抛 `FileNotFoundError`，输入不合法抛 `ValueError`；推理异常由调用方边界捕获。模型加载后不需要联网。
 

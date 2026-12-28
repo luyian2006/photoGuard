@@ -1,38 +1,9 @@
-# B：OCR 与敏感文字候选
+# PhotoGuard B · 敏感文字
 
-主分支网页默认使用 [D045 文字检测](INTEGRATION.md)，[模型说明](pretrained/README.md) 列出了另需准备的 NER 文件。
+B 提供 OCR、敏感文字候选和展示映射。整个应用通过 [C 工作台](../C/README.md) 启动。C 使用独立 B 环境处理 OCR。安装和运行见 [C 部署手册](../C/docs/integration-runbook.md)。
 
-**C 先行开发入口（2026-12-17）：[API.md](API.md) → [接口素材](contracts/README.md)。** 已提供无需 Paddle 的 Python mock、5 组成功场景/3 组错误场景、JSON Schema 与配套 SVG。直接 `python B/examples/mock_for_c.py --case candidate`（仓库根目录），不访问人工标注或加载模型。
+- [文字集成说明](INTEGRATION.md)记录 D045 和文字状态。
+- [原始 Python 接口](B_API.md)及 [展示接口](API.md)记录区域与候选契约。
+- [本机模型准备](pretrained/README.md)记录文件校验、NER 下载和离线复用。
 
-本目录是交付给 C 的运行代码、接口和联调样例。独立实验标注工具及人工标注继续放在 `../../OCR_Privacy_B/final/`。
-
-2026-12-15 文档入口：[实验设计（仅设计，未执行）](docs/EXPERIMENT_DESIGN.md) · [新 agent 交接](../../OCR_Privacy_B/docs/AGENT_HANDOFF.md) · [流程与文件结构](../../OCR_Privacy_B/docs/WORKFLOW_STRUCTURE.md)。后两个链接依赖当前本地目录布局，单独克隆团队仓库时需由实验工作区提供。
-
-## 新机器安装
-
-```powershell
-conda create -n photoguard_b python=3.11 -y
-conda activate photoguard_b
-python -m pip install -r requirements-b-lock.txt
-python tools/prepare_models.py --download
-python examples/integrate.py
-```
-
-在 B 目录执行以上命令。首次准备 D045 会联网下载 NER 文件，后续校验无需联网。OCR 文件损坏时可使用 `python tools/prepare_models.py --download` 从上游恢复，009 分类器请从同一 Git 提交恢复。
-
-模型来自 PaddlePaddle 官方 PP-OCRv5 mobile 检测/识别模型，来源 URL 逐文件记录在清单中；模型卡声明 Apache-2.0，卡片随模型一同保存。Python 包许可分别遵循上游包的许可。样例 `email.png` 为本项目程序生成的虚构邮件场景，不含真实个人资料。
-
-## C 联调入口
-
-```python
-from photoguard_b.ocr import TextDetector
-from photoguard_b.c_adapter import to_c_display
-
-detector = TextDetector()  # 服务/工作进程中初始化一次
-regions = detector.detect(original_bgr)
-display = to_c_display(regions, original_bgr.shape[1], original_bgr.shape[0])
-```
-
-`original_bgr` 是 A/C 已校正 EXIF 方向的原尺寸 uint8 BGR 数组。B 返回全部文字；展示适配默认只保留有 `hits` 的区域，编号和坐标不变。无命中时列表为空，不能解释为已证明图片无隐私。详细原始接口见 [B_API.md](B_API.md)，展示衔接见 [C_HANDOFF.md](docs/C_HANDOFF.md)。
-
-完整 Python 3.13 切换尚未通过验收，当前保留 3.11，依据见 [PYTHON_COMPATIBILITY.md](docs/PYTHON_COMPATIBILITY.md)。
+B 保留原始 OCR 角点与命中依据。C 管理用户选择和最终脱敏导出。无法检测到候选时，仍需要复核图像文字。

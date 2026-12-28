@@ -21,4 +21,4 @@ $env:PHOTOGUARD_QR_MODEL = 'D:/approved-models/qr_v2.pt'
 python -m tools.check_models
 ```
 
-也可按 manifest 的文件名放入 A/models/，由默认相对路径加载。这三份冻结文件已按用户确认的授权纳入提交；其他权重仍不应提交；本次实际结构核验见 `../docs/evidence/model_inventory.json`。只加载受控、SHA验证一致的 `.pt`，避免执行不可信 pickle。
+也可按 manifest 的文件名放入 A/models/，由默认相对路径加载。这三份冻结文件已按用户确认的授权纳入提交；其他权重仍不应提交。只加载受控、SHA验证一致的 `.pt`，避免执行不可信 pickle。

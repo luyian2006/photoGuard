@@ -13,6 +13,4 @@
 
 `fixtures/index.json` 为受控索引；成功案例同时提供 `.display.json`、`.regions.json` 和 SVG 图。SVG 只做 UI 几何演示，浏览器字体可能不同；不要把它交给 OCR 后要求输出与 mock 逐字逐框一致。confidence=0.95 是模拟识别分数，不是性能测量。
 
-规则命中由当前规则生成，因此每次规则改变后 fixture 也可能改变；重建前评估对 C 测试的影响并更新变更记录。生成器只写本 fixtures 目录，不依赖生产数据。当前 fixture 不覆盖未知字段容错、恶意文本或全部输入校验，C 仍应自行做边界测试。
-
-使用方式：C 静态读取 display JSON，预览配套 SVG；后端需要保留 corners/hits 时读取 regions JSON。无需下载模型或读人工标注，Python mock 也不导入 Paddle。当前未接入 C 的真实路由，可由 C 选择接入时机。
+C 通过 `/api/mock/text/{name}` 读取 display JSON、regions JSON 和配套 SVG。无需下载模型或读取人工标注，Python mock 也不导入 Paddle。
