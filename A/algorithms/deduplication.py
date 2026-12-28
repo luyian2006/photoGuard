@@ -8,7 +8,7 @@ crowd. The union box preserves every grouped candidate's redaction coverage.
 """
 from copy import deepcopy
 
-POLICY = "geometry-union-v3"
+POLICY = "geometry-union-v4"
 
 
 def _face_contained(a, b):
@@ -68,7 +68,10 @@ def _qr_support(box, structural_anchors):
     cx,cy=(box[0]+box[2])/2,(box[1]+box[3])/2
     for index,b in enumerate(structural_anchors):
         other=(b[2]-b[0])*(b[3]-b[1])
-        if other<=0 or not .1<=area/other<=3:
+        # A high-version QR can be predicted as many fragments below 10% of
+        # the full area. Unique structural support, not fragment size, binds
+        # them to one code; two independent anchors still stay separate.
+        if other<=0 or not .002<=area/other<=3:
             continue
         intersection=max(0,min(box[2],b[2])-max(box[0],b[0]))*max(0,min(box[3],b[3])-max(box[1],b[1]))
         if (b[0]<=cx<=b[2] and b[1]<=cy<=b[3]

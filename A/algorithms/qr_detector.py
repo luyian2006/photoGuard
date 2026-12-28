@@ -9,7 +9,8 @@ from .cpu_runtime import configure_opencv, configure_torch
 from .inference_limits import bounded_image, local_windows, allocation_failure
 from .rotation import rotate_image, inverse_bbox
 from .qr_evidence import candidate_evidence
-DETECTOR_NAME='YOLOv8n V2 .025 + bounded rescue + qr-text-evidence-v1; geometry-union-v3'
+from .qr_geometry import finder_anchors
+DETECTOR_NAME='YOLOv8n V2 .025 + projective finder rescue + qr-text-evidence-v2; geometry-union-v4'
 NMS=dict(imgsz=640,batch=1,iou=.70,max_det=300,agnostic_nms=False,classes=[0],half=False)
 _INFERENCE_LOCK = threading.RLock()
 
@@ -103,6 +104,13 @@ def _detect_qr_codes(image,diagnostics=None):
     start=time.perf_counter();model=_load(model_path('qr'))
     h,w=image.shape[:2];regions=[]
     anchors=[]; passes=0; retries=0
+    # Independent full-code geometry can create candidates even when YOLO sees
+    # no code, or only sees fragments of a high-version code. No payload decode.
+    for bbox in finder_anchors(image):
+        anchors.append(bbox)
+        regions.append(dict(category='qr',bbox=bbox,confidence=None,corners=[],
+            geometry='bbox_fallback',source='full_image',
+            sources=[dict(source='full_image',window=[0,0,w,h],method='finder_triplet')]))
     # Crop original pixels before resizing. Every model/OpenCV call is bounded;
     # no full-resolution float blob or rotated original is materialized.
     windows = [[0,0,w,h]] + local_windows(w,h,side=max(384,round(min(w,h)*.8)))
@@ -161,11 +169,17 @@ def _detect_qr_codes(image,diagnostics=None):
     # Expand only after grouping, so compensation never links two neighbors.
     for region in regions:
         before=region['bbox']
-        trusted=any(s.get('method')=='opencv_structure' or
+        trusted=any(s.get('method') in ('opencv_structure','finder_triplet') or
                     (s.get('source')=='full_image' and not s.get('contrast_enhanced') and s.get('rotation_degrees',0)==0)
                     for s in region.get('sources',[]))
         margin_ratio=.06 if trusted else .12
-        region['bbox']=_cover_fragment(before,w,h,margin_ratio)
-        region['coverage_compensation']=dict(original_bbox=before,policy='square-edge-hypotheses+margin',margin_ratio=margin_ratio)
+        complete=any(s.get('method')=='finder_triplet' for s in region.get('sources',[]))
+        if complete:
+            margin=max(2,margin_ratio*max(before[2]-before[0],before[3]-before[1]))
+            region['bbox']=clip_bbox(before[0]-margin,before[1]-margin,before[2]+margin,before[3]+margin,w,h)
+        else:
+            region['bbox']=_cover_fragment(before,w,h,margin_ratio)
+        region['coverage_compensation']=dict(original_bbox=before,
+            policy='structural-envelope+margin' if complete else 'square-edge-hypotheses+margin',margin_ratio=margin_ratio)
     if diagnostics is not None:diagnostics.update(detector=DETECTOR_NAME,total_ms=(time.perf_counter()-start)*1000,rectangle_fallback=True,postprocessing=POLICY,candidates_before_merge=raw_count,candidates_after_merge=len(audited),candidates_after_evidence=len(regions),candidates_rejected=len(audited)-len(regions),candidate_audit=audited,structural_anchor_boxes=anchors,windows=len(windows),inference_passes=passes,allocation_retries=retries,max_model_side=1280)
     return regions

@@ -19,6 +19,11 @@ def face(box):
 
 
 class CFeedback(unittest.TestCase):
+    def setUp(self):
+        rescue=patch('algorithms.face_detector._scale_proposals',return_value=[])
+        rescue.start()
+        self.addCleanup(rescue.stop)
+
     def test_reported_occluded_faces_merge_in_either_priority_order(self):
         for a,b in [([181,62,306,205],[202,96,290,163]),
                     ([166,72,294,191],[167,78,293,246]),

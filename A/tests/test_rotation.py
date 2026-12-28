@@ -13,6 +13,11 @@ def qr(box):
 
 
 class Rotation(unittest.TestCase):
+    def setUp(self):
+        rescue=patch('algorithms.face_detector._scale_proposals',return_value=[])
+        rescue.start()
+        self.addCleanup(rescue.stop)
+
     def test_half_open_mapping_matches_pixels_for_nonsquare_image(self):
         for box in ([1,2,6,5],[0,0,9,7],[0,1,1,7],[8,6,9,7]):
             mask=np.zeros((7,9),np.uint8)

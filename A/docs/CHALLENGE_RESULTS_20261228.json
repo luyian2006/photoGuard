@@ -1,0 +1,955 @@
+{
+  "scope": "30 selected feedback images used during development; not a new 1000-image evaluation.",
+  "method": "Greedy IoU >= .50; EXIF-normalized pixels; build_mask expand=4. GT masks use rounded QR polygon vertices or floor/ceil face rectangles.",
+  "baseline_coordinate_mismatches": [],
+  "cases": {
+    "F001": {
+      "before": {
+        "gt": 5,
+        "predictions": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 5
+      },
+      "after": {
+        "gt": 5,
+        "predictions": 4,
+        "tp": 3,
+        "fp": 1,
+        "fn": 2,
+        "coverage95": 3,
+        "coverage100": 3,
+        "zero_coverage": 1
+      }
+    },
+    "F037": {
+      "before": {
+        "gt": 1,
+        "predictions": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 1
+      },
+      "after": {
+        "gt": 1,
+        "predictions": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 1
+      }
+    },
+    "F047": {
+      "before": {
+        "gt": 7,
+        "predictions": 6,
+        "tp": 5,
+        "fp": 1,
+        "fn": 2,
+        "coverage95": 6,
+        "coverage100": 6,
+        "zero_coverage": 1
+      },
+      "after": {
+        "gt": 7,
+        "predictions": 7,
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "coverage95": 7,
+        "coverage100": 7,
+        "zero_coverage": 0
+      }
+    },
+    "F049": {
+      "before": {
+        "gt": 5,
+        "predictions": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 5
+      },
+      "after": {
+        "gt": 5,
+        "predictions": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 4,
+        "coverage95": 1,
+        "coverage100": 1,
+        "zero_coverage": 4
+      }
+    },
+    "F050": {
+      "before": {
+        "gt": 12,
+        "predictions": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 12,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 12
+      },
+      "after": {
+        "gt": 12,
+        "predictions": 3,
+        "tp": 2,
+        "fp": 1,
+        "fn": 10,
+        "coverage95": 2,
+        "coverage100": 2,
+        "zero_coverage": 10
+      }
+    },
+    "F051": {
+      "before": {
+        "gt": 9,
+        "predictions": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 9
+      },
+      "after": {
+        "gt": 9,
+        "predictions": 9,
+        "tp": 7,
+        "fp": 2,
+        "fn": 2,
+        "coverage95": 9,
+        "coverage100": 9,
+        "zero_coverage": 0
+      }
+    },
+    "F270": {
+      "before": {
+        "gt": 5,
+        "predictions": 2,
+        "tp": 0,
+        "fp": 2,
+        "fn": 5,
+        "coverage95": 1,
+        "coverage100": 1,
+        "zero_coverage": 4
+      },
+      "after": {
+        "gt": 5,
+        "predictions": 2,
+        "tp": 0,
+        "fp": 2,
+        "fn": 5,
+        "coverage95": 1,
+        "coverage100": 1,
+        "zero_coverage": 4
+      }
+    },
+    "F284": {
+      "before": {
+        "gt": 3,
+        "predictions": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 3
+      },
+      "after": {
+        "gt": 3,
+        "predictions": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 2,
+        "coverage95": 1,
+        "coverage100": 1,
+        "zero_coverage": 2
+      }
+    },
+    "F358": {
+      "before": {
+        "gt": 0,
+        "predictions": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 0
+      },
+      "after": {
+        "gt": 0,
+        "predictions": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 0
+      }
+    },
+    "F367": {
+      "before": {
+        "gt": 0,
+        "predictions": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 0
+      },
+      "after": {
+        "gt": 0,
+        "predictions": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 0
+      }
+    },
+    "F373": {
+      "before": {
+        "gt": 0,
+        "predictions": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 0
+      },
+      "after": {
+        "gt": 0,
+        "predictions": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 0
+      }
+    },
+    "F382": {
+      "before": {
+        "gt": 0,
+        "predictions": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 0
+      },
+      "after": {
+        "gt": 0,
+        "predictions": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 0
+      }
+    },
+    "F390": {
+      "before": {
+        "gt": 0,
+        "predictions": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 0
+      },
+      "after": {
+        "gt": 0,
+        "predictions": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 0
+      }
+    },
+    "Q029": {
+      "before": {
+        "gt": 1,
+        "predictions": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 1
+      },
+      "after": {
+        "gt": 1,
+        "predictions": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "coverage95": 1,
+        "coverage100": 1,
+        "zero_coverage": 0
+      }
+    },
+    "Q038": {
+      "before": {
+        "gt": 1,
+        "predictions": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 1
+      },
+      "after": {
+        "gt": 1,
+        "predictions": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "coverage95": 1,
+        "coverage100": 1,
+        "zero_coverage": 0
+      }
+    },
+    "Q061": {
+      "before": {
+        "gt": 1,
+        "predictions": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 1
+      },
+      "after": {
+        "gt": 1,
+        "predictions": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "coverage95": 1,
+        "coverage100": 1,
+        "zero_coverage": 0
+      }
+    },
+    "Q085": {
+      "before": {
+        "gt": 1,
+        "predictions": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 1
+      },
+      "after": {
+        "gt": 1,
+        "predictions": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 1
+      }
+    },
+    "Q153": {
+      "before": {
+        "gt": 1,
+        "predictions": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 1
+      },
+      "after": {
+        "gt": 1,
+        "predictions": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "coverage95": 1,
+        "coverage100": 1,
+        "zero_coverage": 0
+      }
+    },
+    "Q156": {
+      "before": {
+        "gt": 1,
+        "predictions": 7,
+        "tp": 0,
+        "fp": 7,
+        "fn": 1,
+        "coverage95": 1,
+        "coverage100": 1,
+        "zero_coverage": 0
+      },
+      "after": {
+        "gt": 1,
+        "predictions": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "coverage95": 1,
+        "coverage100": 1,
+        "zero_coverage": 0
+      }
+    },
+    "Q164": {
+      "before": {
+        "gt": 1,
+        "predictions": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 1
+      },
+      "after": {
+        "gt": 1,
+        "predictions": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "coverage95": 1,
+        "coverage100": 1,
+        "zero_coverage": 0
+      }
+    },
+    "Q214": {
+      "before": {
+        "gt": 1,
+        "predictions": 5,
+        "tp": 0,
+        "fp": 5,
+        "fn": 1,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 0
+      },
+      "after": {
+        "gt": 1,
+        "predictions": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "coverage95": 1,
+        "coverage100": 1,
+        "zero_coverage": 0
+      }
+    },
+    "Q240": {
+      "before": {
+        "gt": 2,
+        "predictions": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 2
+      },
+      "after": {
+        "gt": 2,
+        "predictions": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "coverage95": 2,
+        "coverage100": 2,
+        "zero_coverage": 0
+      }
+    },
+    "Q310": {
+      "before": {
+        "gt": 1,
+        "predictions": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "coverage95": 1,
+        "coverage100": 1,
+        "zero_coverage": 0
+      },
+      "after": {
+        "gt": 1,
+        "predictions": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "coverage95": 1,
+        "coverage100": 1,
+        "zero_coverage": 0
+      }
+    },
+    "Q312": {
+      "before": {
+        "gt": 1,
+        "predictions": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 1
+      },
+      "after": {
+        "gt": 1,
+        "predictions": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "coverage95": 1,
+        "coverage100": 1,
+        "zero_coverage": 0
+      }
+    },
+    "Q342": {
+      "before": {
+        "gt": 1,
+        "predictions": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 1
+      },
+      "after": {
+        "gt": 1,
+        "predictions": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "coverage95": 1,
+        "coverage100": 1,
+        "zero_coverage": 0
+      }
+    },
+    "Q429": {
+      "before": {
+        "gt": 3,
+        "predictions": 4,
+        "tp": 0,
+        "fp": 4,
+        "fn": 3,
+        "coverage95": 3,
+        "coverage100": 3,
+        "zero_coverage": 0
+      },
+      "after": {
+        "gt": 3,
+        "predictions": 4,
+        "tp": 1,
+        "fp": 3,
+        "fn": 2,
+        "coverage95": 3,
+        "coverage100": 3,
+        "zero_coverage": 0
+      }
+    },
+    "S022": {
+      "before": {
+        "gt": 0,
+        "predictions": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 0
+      },
+      "after": {
+        "gt": 0,
+        "predictions": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 0
+      }
+    },
+    "S023": {
+      "before": {
+        "gt": 0,
+        "predictions": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 0
+      },
+      "after": {
+        "gt": 0,
+        "predictions": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 0
+      }
+    },
+    "S024": {
+      "before": {
+        "gt": 0,
+        "predictions": 2,
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 0
+      },
+      "after": {
+        "gt": 0,
+        "predictions": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 0
+      }
+    },
+    "S078": {
+      "before": {
+        "gt": 0,
+        "predictions": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 0
+      },
+      "after": {
+        "gt": 0,
+        "predictions": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 0
+      }
+    }
+  },
+  "groups": {
+    "faces": {
+      "images": 13,
+      "before": {
+        "gt": 47,
+        "predictions": 14,
+        "tp": 5,
+        "fp": 9,
+        "fn": 42,
+        "coverage95": 7,
+        "coverage100": 7,
+        "zero_coverage": 40
+      },
+      "after": {
+        "gt": 47,
+        "predictions": 32,
+        "tp": 21,
+        "fp": 11,
+        "fn": 26,
+        "coverage95": 24,
+        "coverage100": 24,
+        "zero_coverage": 22
+      }
+    },
+    "qr": {
+      "images": 13,
+      "before": {
+        "gt": 16,
+        "predictions": 17,
+        "tp": 1,
+        "fp": 16,
+        "fn": 15,
+        "coverage95": 5,
+        "coverage100": 5,
+        "zero_coverage": 10
+      },
+      "after": {
+        "gt": 16,
+        "predictions": 16,
+        "tp": 13,
+        "fp": 3,
+        "fn": 3,
+        "coverage95": 15,
+        "coverage100": 15,
+        "zero_coverage": 1
+      }
+    },
+    "receipts": {
+      "images": 4,
+      "before": {
+        "gt": 0,
+        "predictions": 5,
+        "tp": 0,
+        "fp": 5,
+        "fn": 0,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 0
+      },
+      "after": {
+        "gt": 0,
+        "predictions": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "coverage95": 0,
+        "coverage100": 0,
+        "zero_coverage": 0
+      }
+    }
+  },
+  "face_sizes": {
+    "under16": {
+      "before": {
+        "gt": 40,
+        "tp": 4,
+        "coverage95": 4
+      },
+      "after": {
+        "gt": 40,
+        "tp": 18,
+        "coverage95": 20
+      }
+    },
+    "16to32": {
+      "before": {
+        "gt": 6,
+        "tp": 1,
+        "coverage95": 3
+      },
+      "after": {
+        "gt": 6,
+        "tp": 3,
+        "coverage95": 4
+      }
+    },
+    "32plus": {
+      "before": {
+        "gt": 1,
+        "tp": 0,
+        "coverage95": 0
+      },
+      "after": {
+        "gt": 1,
+        "tp": 0,
+        "coverage95": 0
+      }
+    }
+  },
+  "legacy_gate_and_geometry": {
+    "scope": "Gate replay on previously accepted cached proposals; excludes new geometry and inference. IoU >= 0.30; development regression only.",
+    "lost_tp_cases": [],
+    "groups": {
+      "c_feedback": {
+        "cases": 57,
+        "before": {
+          "gt": 30,
+          "predictions": 30,
+          "tp": 30,
+          "fn": 0,
+          "fp": 0,
+          "duplicates": 0,
+          "coverage_below_90": 0,
+          "coverage_100": 30
+        },
+        "after": {
+          "gt": 30,
+          "predictions": 30,
+          "tp": 30,
+          "fn": 0,
+          "fp": 0,
+          "duplicates": 0,
+          "coverage_below_90": 0,
+          "coverage_100": 30
+        },
+        "geometry": {
+          "gt": 30,
+          "predictions": 25,
+          "tp": 25,
+          "fn": 5,
+          "fp": 0,
+          "duplicates": 0,
+          "coverage_below_90": 5,
+          "coverage_100": 13
+        }
+      },
+      "text": {
+        "cases": 14,
+        "before": {
+          "gt": 0,
+          "predictions": 0,
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "duplicates": 0,
+          "coverage_below_90": 0,
+          "coverage_100": 0
+        },
+        "after": {
+          "gt": 0,
+          "predictions": 0,
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "duplicates": 0,
+          "coverage_below_90": 0,
+          "coverage_100": 0
+        },
+        "geometry": {
+          "gt": 0,
+          "predictions": 0,
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "duplicates": 0,
+          "coverage_below_90": 0,
+          "coverage_100": 0
+        }
+      },
+      "text_with_qr": {
+        "cases": 4,
+        "before": {
+          "gt": 4,
+          "predictions": 5,
+          "tp": 4,
+          "fn": 0,
+          "fp": 1,
+          "duplicates": 0,
+          "coverage_below_90": 0,
+          "coverage_100": 4
+        },
+        "after": {
+          "gt": 4,
+          "predictions": 5,
+          "tp": 4,
+          "fn": 0,
+          "fp": 1,
+          "duplicates": 0,
+          "coverage_below_90": 0,
+          "coverage_100": 4
+        },
+        "geometry": {
+          "gt": 4,
+          "predictions": 4,
+          "tp": 4,
+          "fn": 0,
+          "fp": 0,
+          "duplicates": 0,
+          "coverage_below_90": 0,
+          "coverage_100": 4
+        }
+      },
+      "zvz_validation": {
+        "cases": 63,
+        "before": {
+          "gt": 49,
+          "predictions": 58,
+          "tp": 45,
+          "fn": 4,
+          "fp": 13,
+          "duplicates": 0,
+          "coverage_below_90": 0,
+          "coverage_100": 45
+        },
+        "after": {
+          "gt": 49,
+          "predictions": 53,
+          "tp": 45,
+          "fn": 4,
+          "fp": 8,
+          "duplicates": 0,
+          "coverage_below_90": 0,
+          "coverage_100": 45
+        },
+        "geometry": {
+          "gt": 49,
+          "predictions": 23,
+          "tp": 23,
+          "fn": 26,
+          "fp": 0,
+          "duplicates": 0,
+          "coverage_below_90": 0,
+          "coverage_100": 13
+        }
+      }
+    },
+    "unlabeled_compatibility": {
+      "cases": 10,
+      "prior_candidates": 12,
+      "retained_candidates": 12
+    },
+    "geometry_scope": "Separate new-anchor-only run on the same images; no new model inference. Unlabeled images have no accuracy interpretation."
+  },
+  "unit_tests": {
+    "passed": 73
+  },
+  "models": {
+    "yunet": {
+      "file": "F4_dynamic.onnx",
+      "sha256": "4e108f67666a3af5bdc4b7e5bf44e18f19b030a5f4b4f988d0ea996413481a4c",
+      "bytes": 337820,
+      "source_path": "experiments/face_detection/outputs/evaluation/models/F4_dynamic.onnx"
+    },
+    "scrfd": {
+      "file": "scrfd_10g.onnx",
+      "sha256": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+      "bytes": 16923827,
+      "source_path": "experiments/face_detection/outputs/f7/model/scrfd_10g.onnx"
+    },
+    "qr": {
+      "file": "qr_v2.pt",
+      "sha256": "0e5d6947ffb759b5a4a82472779cd3f8cf8bfbb450e1cf4956af6d53829803d4",
+      "bytes": 6243825,
+      "source_path": "experiments/qr_detection/runs/zvz_v8n_hardneg_v2/weights/best.pt"
+    }
+  },
+  "environment": {
+    "python": "3.13.2",
+    "packages": {
+      "opencv-python": "4.14.0.94",
+      "onnxruntime": "1.25.1",
+      "numpy": "2.4.0",
+      "torch": "2.11.0",
+      "ultralytics": "8.3.228",
+      "qrcode": "8.2"
+    }
+  },
+  "publication": "Aggregate counts only. Source photos, receipt contents and per-view predictions stay local."
+}

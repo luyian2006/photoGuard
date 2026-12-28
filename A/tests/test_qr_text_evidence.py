@@ -44,9 +44,10 @@ class QRTextEvidence(unittest.TestCase):
         region['sources']*=20
         self.assertFalse(candidate_evidence(image,region)['accepted'])
 
-    def test_strong_model_preserves_degraded_structure(self):
+    def test_high_score_alone_cannot_bypass_structure(self):
         image=np.zeros((120,120,3),np.uint8)
-        self.assertEqual(candidate_evidence(image,proposal([20,20,90,90],.8))['reason'],'strong_model')
+        for score in (.5,.68,.8,.99):
+            self.assertFalse(candidate_evidence(image,proposal([20,20,90,90],score))['accepted'])
 
     def test_subpixel_finders_require_all_directions_and_local_scale(self):
         image=np.zeros((120,120,3),np.uint8)

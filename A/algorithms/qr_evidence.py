@@ -93,16 +93,16 @@ def _matrix_texture(image, bbox):
 def candidate_evidence(image, region):
     """Audit a merged proposal before any privacy coverage expansion.
 
-    Strong YOLO evidence protects degraded/tiny QR where topology is lost.
+    Every model proposal needs image structure, including scores above .5.
     Weak proposals require two separated nested finders. One-finder rescue
     additionally requires dense two-dimensional matrix texture, not repeated
     detections in correlated rotations/crops. No OCR or decoding is used.
     """
     sources = region.get('sources',[])
     score = max((s.get('score',0.) for s in sources),default=0.)
-    evidence = dict(max_model_score=float(score),policy='qr-text-evidence-v1')
-    if score >= .5:
-        return dict(evidence,accepted=True,reason='strong_model')
+    evidence = dict(max_model_score=float(score),policy='qr-text-evidence-v2')
+    if any(s.get('method')=='finder_triplet' for s in sources):
+        return dict(evidence,accepted=True,reason='structural_anchor')
     box = region['bbox']
     bw,bh = box[2]-box[0],box[3]-box[1]
     # At <=24px, finder topology may be subpixel. Keep a narrowly scoped
@@ -117,9 +117,15 @@ def candidate_evidence(image, region):
     evidence.update(finder_evidence(image,box))
     if evidence.get('separated_finder_pair',False):
         return dict(evidence,accepted=True,reason='finder_pair')
-    if min(bw,bh)>=48 and .4<=bw/bh<=2.5:
+    # 16-48px codes lose contour topology during sampling but still contain a
+    # dense two-axis matrix. Audit that texture for strong small proposals too.
+    if (min(bw,bh)>=48 or (min(bw,bh)>=16 and score>=.5)) and .4<=bw/bh<=2.5:
         evidence.update(_matrix_texture(image,box))
         if (evidence['enhanced_finder_count']>=1 and
                 min(evidence['occupied_axes'])>=.8 and min(evidence['median_transitions'])>=10):
             return dict(evidence,accepted=True,reason='finder_and_matrix')
+        strong=(score>=.85 or (score>=.5 and max(bw,bh)<=48 and .7<=bw/bh<=1/.7))
+        if (strong and min(evidence['occupied_axes'])>=.8
+                and min(evidence['median_transitions'])>=10):
+            return dict(evidence,accepted=True,reason='strong_matrix')
     return dict(evidence,accepted=False,reason='insufficient_qr_evidence')
