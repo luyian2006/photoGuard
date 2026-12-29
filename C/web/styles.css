@@ -246,8 +246,8 @@ body:not([data-text-profile="D049"]) #text-strength-control { display: none; }
   .sample-tools select, #replay { padding-inline: 5px; min-height: 44px; }
 }
 #overlaps { background: #eef5f4; padding: 10px; border-radius: 8px; font-size: 13px; }
-#overlaps section { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
-#overlaps span { flex: 1; overflow-wrap: anywhere; }
+#overlaps section { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
+#overlaps button[aria-pressed="true"] { background: var(--signal); color: white; }
 #overlaps button { flex: none; padding: 7px; color: var(--signal); background: white; }
 #overlaps button:hover { background: #d6eee8; }
 #mock-regions:has(.inspect) > g:not(.inspect)[aria-pressed=false] { opacity: .28; }
@@ -286,3 +286,5 @@ body:not([data-text-profile="D049"]) #text-strength-control { display: none; }
 .remove-box:hover { background:#ffedf3; }
 [data-category=manual] .detection-item { min-width:0; flex:1; margin-right:0; }
 @media(max-width:400px){ [data-category=manual] .detection-details { display:none; } [data-category=manual] input { grid-column:4; } }
+
+#warmup { background: #e2f5f1; color: #104c48; padding: 8px 14px; text-align: center; font-size: 14px; }

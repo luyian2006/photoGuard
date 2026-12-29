@@ -32,12 +32,18 @@ async def lifespan(app):
             vision.sweep()
 
     task = asyncio.create_task(cleanup())
+    warmup = None
+    if os.getenv("PHOTOGUARD_FAST_LOCAL") == "1":
+        warmup = asyncio.create_task(compute(vision.warm_local))
+    app.state.warmup = warmup
     try:
         yield
     finally:
         task.cancel()
         with suppress(asyncio.CancelledError):
             await task
+        if warmup is not None:
+            await warmup
         await run_in_threadpool(vision.close_text)
 
 
@@ -55,17 +61,26 @@ def text_profile() -> str:
     return {"017":"017","035D":"D035","044D":"D044","045D":"D045","049D":"D049"}.get(profile,"unknown")
 
 
+def warming():
+    task = getattr(app.state, "warmup", None)
+    return task is not None and not task.done()
+
+
 @app.get("/", response_class=HTMLResponse)
 def home() -> HTMLResponse:
     template = (web_dir / "index.html").read_text("utf8")
     revision = hashlib.sha256((web_dir / "app.js").read_bytes()).hexdigest()[:16]
     content = template.replace("{{TEXT_PROFILE}}", escape(text_profile())).replace("{{APP_JS_VERSION}}", revision)
+    content = content.replace("{{WARMUP}}", "" if warming() else "hidden")
     return HTMLResponse(content, headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/health")
 def health() -> dict[str, str]:
-    return {"status": "ok", "text_profile": text_profile()}
+    result = {"status": "ok", "text_profile": text_profile()}
+    if warming():
+        result["models"] = "loading"
+    return result
 
 
 def valid_qr_corners(corners: Any) -> bool:

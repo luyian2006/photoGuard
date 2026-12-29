@@ -79,6 +79,20 @@ $env:PHOTOGUARD_B_PYTHON = (Resolve-Path C/outputs/b-env/Scripts/python.exe).Pat
 C/.venv/Scripts/python.exe -m uvicorn C.main:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
+**可选的本机加速模式**。完成 A、B 环境配置后，可用下面的命令替换上面的启动命令。服务启动时会预热模型，建议等网页的预热提示消失后再上传。对于不超过 1600 万像素的图片，预热后可并行检测人脸、二维码和文字。更大的图片仍按顺序处理，降低峰值内存占用。
+
+```powershell
+$env:PHOTOGUARD_B_PYTHON = (Resolve-Path C/outputs/b-env/Scripts/python.exe).Path
+$env:PHOTOGUARD_FAST_LOCAL = "1"
+$env:PHOTOGUARD_CPU_THREADS = "2"
+$env:PHOTOGUARD_FACE_THREADS = "4"
+$env:OMP_NUM_THREADS = "2"
+$env:OPENBLAS_NUM_THREADS = "1"
+C/.venv/Scripts/python.exe -m uvicorn C.main:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+并行检测会增加 CPU 和内存占用。如需恢复默认配置，停止服务后打开新的 PowerShell，执行本节第一组命令。
+
 看到 Uvicorn 启动成功后，保持终端打开，访问 [本机网页](http://127.0.0.1:8000/)。只监听本机回环地址。避免将处理私人照片的开发服务直接开放给公网。
 
 - 在启动终端按 `Ctrl+C` 正常停止。重启后旧的检测记录失效。

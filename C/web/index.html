@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>PhotoGuard · D045 增强版</title>
+    <title>PhotoGuard · {{TEXT_PROFILE}} 增强版</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%2300776c%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27/%3E%3C/svg%3E">
     <link rel="stylesheet" href="/static/styles.css?v=text-strength-3">
     <script src="/static/view.js" defer></script>
@@ -19,10 +19,11 @@
           </svg>
           PhotoGuard
         </div>
-        <h1>隐私工作台 · D045 增强版</h1>
+        <h1>隐私工作台 · {{TEXT_PROFILE}} 增强版</h1>
         <span class="mode"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v3"/></svg>本地处理</span>
       </div>
     </header>
+    <div id="warmup" role="status" {{WARMUP}}>正在加载本地模型，可先选图。加载完成后会自动处理已提交的检测。</div>
     <main class="shell" id="main">
       <div class="workspace">
         <section class="preview-panel" id="previews" aria-labelledby="previews-title">

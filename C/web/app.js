@@ -77,7 +77,6 @@ function showPhoto(file, image, sample = null) {
   releaseDetection(detectionToken);
   overlapPanel.replaceChildren();
   overlapPanel.hidden = true;
-  overlapGroups = [];
   mockRequest?.abort();
   placeholder.querySelector('image').removeAttribute('href');
   detectionToken = null;
@@ -430,7 +429,6 @@ methodInput.addEventListener('change', changeSettings);
 strengthInput.addEventListener('input', changeSettings);
 
 const overlapPanel = document.querySelector('#overlaps');
-let overlapGroups = [];
 
 function textRegionOverlap(a, b) {
   const [l,t,r,v] = a.bbox;
@@ -457,7 +455,6 @@ function textRegionOverlap(a, b) {
 // 相交关系可以传递，但不推断物体数量。
 function buildOverlapPanel(detections) {
   overlapPanel.replaceChildren();
-  overlapGroups = [];
   overlapPanel.hidden = true;
   if (!selectedFile) return;
   const pending = detections.filter(r => regionPaths.has(r.id) &&
@@ -472,36 +469,24 @@ function buildOverlapPanel(detections) {
     if (group.length < 2) continue;
     const ids = group.map(item => item.id).sort();
     const section = document.createElement('section');
-    const label = document.createElement('span');
-    label.textContent = ids.join(' · ');
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.addEventListener('click', () => {
-      const clear = ids.every(id => selectedIds.has(id));
-      for (const id of ids) {
-        if (clear) selectedIds.delete(id);
-        else selectedIds.add(id);
-      }
-      syncSelection();
-    });
-    section.append(label, button);
-    overlapGroups.push({ ids, button });
+    for (const id of ids) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.regionId = id;
+      button.textContent = id;
+      button.setAttribute('aria-label', '切换区域 ' + id);
+      button.addEventListener('click', () => toggleRegion(id));
+      section.append(button);
+    }
     overlapPanel.append(section);
   }
-  if (overlapGroups.length) {
-    overlapPanel.prepend('重叠框可单独选择，交叠部分随选中框一起处理。');
+  if (overlapPanel.childElementCount) {
+    overlapPanel.prepend('点击编号单独选择。重叠部分随选中框遮挡。');
     overlapPanel.hidden = false;
   }
 }
 
 function syncSelection() {
-  for (const { ids, button } of overlapGroups) {
-    const count = ids.filter(id => selectedIds.has(id)).length;
-    const partial = count > 0 && count < ids.length;
-    button.textContent = partial ? '补选其余 ' + (ids.length - count) + ' 个' :
-      count ? '取消本组' : '选中本组';
-    button.setAttribute('aria-label', button.textContent + ' ' + ids.join(' '));
-  }
   for (const control of document.querySelectorAll('[data-region-id]')) {
     const checked = selectedIds.has(control.dataset.regionId);
     if (control instanceof HTMLInputElement) {
@@ -1116,3 +1101,19 @@ if (new URLSearchParams(location.search).get('sample') === 'dense') {
 } else {
   loadDetections();
 }
+
+const warmupNotice = document.querySelector('#warmup');
+async function watchWarmup() {
+  if (!warmupNotice || warmupNotice.hidden) return;
+  try {
+    const response = await fetch('/health', { cache: 'no-store' });
+    if (response.ok && (await response.json()).models !== 'loading') {
+      warmupNotice.hidden = true;
+      return;
+    }
+  } catch {
+    warmupNotice.textContent = '正在重新连接本地服务…';
+  }
+  setTimeout(watchWarmup, 1500);
+}
+watchWarmup();

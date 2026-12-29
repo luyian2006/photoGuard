@@ -1,6 +1,18 @@
-# Frozen experiment functions, copied without behavioral edits; see provenance.json.
+# Frozen detector math; session threading can be enabled for the local UI.
+import os
 from pathlib import Path
 import cv2, numpy as np, onnxruntime as ort
+def _session_options():
+    options = ort.SessionOptions()
+    options.inter_op_num_threads = 1
+    options.intra_op_num_threads = int(os.getenv("PHOTOGUARD_FACE_THREADS", "1"))
+    if not 1 <= options.intra_op_num_threads <= 4:
+        raise ValueError("PHOTOGUARD_FACE_THREADS must be 1..4")
+    if options.intra_op_num_threads > 1:
+        options.add_session_config_entry("session.intra_op.allow_spinning", "0")
+    return options
+
+
 CFG = dict(yunet_floor=.01)
 def array(a): return np.asarray(a, np.float32).reshape(-1,5)
 
@@ -82,8 +94,7 @@ def near_duplicates(rows):
 class SCRFDDetector:
     def __init__(self, path, size=1280, floor=.01):
         if size % 32: raise ValueError('size must be multiple of 32')
-        options = ort.SessionOptions()
-        options.intra_op_num_threads = options.inter_op_num_threads = 1
+        options = _session_options()
         self.net = ort.InferenceSession(Path(path).read_bytes(), options,
                                         providers=['CPUExecutionProvider'])
         inputs = self.net.get_inputs()
@@ -110,7 +121,8 @@ class SCRFDDetector:
         return near_duplicates(rows)
 class Detector:
     def __init__(self,path):
-        opt=ort.SessionOptions();opt.intra_op_num_threads=1;opt.inter_op_num_threads=1;self.net=ort.InferenceSession(path.read_bytes(),sess_options=opt,providers=['CPUExecutionProvider'])
+        opt = _session_options()
+        self.net=ort.InferenceSession(path.read_bytes(),sess_options=opt,providers=['CPUExecutionProvider'])
     def raw(self,image):
         names=[f'{head}_{s}' for head in ['cls','obj','bbox','kps'] for s in [8,16,32]]
         return dict(zip(names,self.net.run(names,{self.net.get_inputs()[0].name:cv2.dnn.blobFromImage(image)})))

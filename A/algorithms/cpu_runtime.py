@@ -18,7 +18,11 @@ def configure_environment():
 
 def configure_opencv():
     import cv2
-    cv2.setNumThreads(cpu_threads())
+    # The C workbench configures the process before starting parallel calls.
+    # Never reset OpenCV's global pool while the other detector is using it.
+    threads = cpu_threads()
+    if cv2.getNumThreads() != threads:
+        cv2.setNumThreads(threads)
 
 
 def configure_torch():

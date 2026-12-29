@@ -10,6 +10,7 @@ from functools import partial
 from io import BytesIO
 from pathlib import Path
 from threading import Lock
+from concurrent.futures import ThreadPoolExecutor
 
 from fastapi import HTTPException
 from PIL import Image, ImageOps
@@ -49,6 +50,7 @@ NAMES = {"mixed", "face", "qr", "multi_small_edge_occluded", "blank", "exif"}
 _records = {}
 _lock = Lock()
 _inference = Lock()
+_text_lock = Lock()
 _text_detector = None
 
 
@@ -96,7 +98,7 @@ def _join_text(raw, display, size=None):
 
 def close_text():
     global _text_detector
-    with _inference:
+    with _text_lock:
         if hasattr(_text_detector, "close"):
             _text_detector.close()
         _text_detector = None
@@ -107,7 +109,7 @@ def _detect_text(original):
     if configured_service is None:
         return [], "unavailable", None
     try:
-        with _inference:
+        with _text_lock:
             if _text_detector is None:
                 _text_detector = create_service(B_ROOT, partial(configured_service, with_strength=True))
             result = _text_detector.detect_bgr(original)
@@ -170,7 +172,14 @@ def restore_regions(rows, shape, width, height):
     return restored
 
 
+# Model initialization can change global OpenCV settings. Only parallelize
+# after one complete, serialized visual pass. OCR has its own child process.
+_visual_ready = False
+_PARALLEL_LIMIT = 16_000_000
+
+
 def infer(original):
+    global _visual_ready
     try:
         yunet = model_path("yunet")
         model_path("scrfd")
@@ -183,8 +192,21 @@ def infer(original):
         from A.algorithms.rotation import inverse_bbox  # Require A's rotation-capable API.
         # A reuses cached detector instances.
         with _inference:
-            faces = assign_ids(detect_faces(original, yunet, rotations=(0, 90, 180, 270)), "F")
-            codes = assign_ids(detect_qr_codes(original), "Q")
+            rotations = (0, 90, 180, 270)
+            if (_visual_ready and os.getenv("PHOTOGUARD_FAST_LOCAL") == "1"
+                    and original.shape[0] * original.shape[1] <= _PARALLEL_LIMIT):
+                from A.algorithms.cpu_runtime import configure_opencv
+                configure_opencv()
+                with ThreadPoolExecutor(max_workers=1) as pool:
+                    worker = pool.submit(detect_faces, original, yunet, rotations=rotations)
+                    qr_rows = detect_qr_codes(original)
+                    face_rows = worker.result()
+            else:
+                face_rows = detect_faces(original, yunet, rotations=rotations)
+                qr_rows = detect_qr_codes(original)
+                _visual_ready = True
+            faces = assign_ids(face_rows, "F")
+            codes = assign_ids(qr_rows, "Q")
         return faces + codes
     except ImportError as exc:
         raise HTTPException(503, "请检查 A 模块版本（需支持旋转检测）和推理依赖。") from exc
@@ -226,18 +248,49 @@ def separate_padding(texts, regions, preview_shape, width, height):
         text["bbox"] = [left, top, right, bottom]
 
 
+def _parallel_analysis(original, preview):
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        job = pool.submit(_detect_text, preview)
+        regions = infer(original)
+        texts, status, strength = job.result()
+    return regions, texts, status, strength
+
+
+def warm_local():
+    # Never create a user token or retain any samples during warmup.
+    import logging
+    log = logging.getLogger("uvicorn.error")
+    try:
+        sample = np.full((256, 512, 3), 255, dtype=np.uint8)
+        cv2.putText(sample, "demo@example.com", (18, 130), cv2.FONT_HERSHEY_SIMPLEX,
+                    1.3, (0, 0, 0), 2)
+        if os.getenv("PHOTOGUARD_B_PYTHON"):
+            _, _, status, _ = _parallel_analysis(sample, sample)
+        else:
+            infer(sample)
+            _, status, _ = _detect_text(sample)
+        log.info("PhotoGuard warmup complete (OCR: %s)", status)
+    except Exception:
+        log.warning("PhotoGuard warmup failed; retrying on next upload.")
+
+
 def detect(body, example=None, *, with_status=False, with_strength=False):
     status = "skipped"
     text_strength = None
     original = decode(body)
     height, width = original.shape[:2]
     if example is None:
-        regions = infer(original)
-        # Preserve QR rescue crops and coverage compensation from A. Only
-        # project B's final display boxes, including verified inline spans.
-        preview = bounded_image(original, MAX_DETECT_EDGE)
-        del original
-        texts, status, text_strength = _detect_text(preview)
+        # Keep large inputs sequential to release the original before OCR.
+        if (os.getenv("PHOTOGUARD_FAST_LOCAL") == "1" and os.getenv("PHOTOGUARD_B_PYTHON")
+                and width * height <= _PARALLEL_LIMIT):
+            preview = bounded_image(original, MAX_DETECT_EDGE)
+            regions, texts, status, text_strength = _parallel_analysis(original, preview)
+            del original
+        else:
+            regions = infer(original)
+            preview = bounded_image(original, MAX_DETECT_EDGE)
+            del original
+            texts, status, text_strength = _detect_text(preview)
         texts = restore_regions(texts, preview.shape, width, height)
         separate_padding(texts, regions, preview.shape, width, height)
         regions = regions + texts
