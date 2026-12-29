@@ -233,13 +233,18 @@ body:not([data-text-profile="D049"]) #text-strength-control { display: none; }
   .detection-id { padding-inline: 2px; }
 }
 .sample-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; font-size: 13px; }
-.sample-tools select, #replay, #detect {
+.sample-tools select, #detect-scope, #replay, #detect {
   background: white; color: var(--signal); font: inherit; border: 1px solid #a5c6c0;
   padding: 7px 10px; border-radius: 7px; cursor: pointer;
 }
-#detect, #local-status { margin-top: 10px; }
+#detect-tools:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; }
+#detect-scope { flex: 1; }
+#detect { background: var(--signal); color: white; border-color: var(--signal); }
+#detect:disabled { opacity: .6; cursor: wait; }
+#local-status { margin-top: 10px; }
 #config-note { margin-bottom: 10px; }
-#replay:hover, #detect:enabled:hover { background: #e2f6f1; }
+#detect:enabled:hover { filter: brightness(.9); }
+#replay:hover { background: #e2f6f1; }
 #photo-placeholder svg image { image-orientation: from-image; }
 @media (max-width: 440px) {
   .sample-tools { gap: 5px; font-size: 12px; }

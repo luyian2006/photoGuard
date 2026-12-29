@@ -13,6 +13,8 @@ const photoError = document.querySelector('#photo-error');
 const photoFeedback = document.querySelector('#photo-feedback');
 
 const detectButton = document.querySelector('#detect');
+const detectScope = document.querySelector('#detect-scope');
+const strengthControl = document.querySelector('#text-strength-control');
 const exampleSelect = document.querySelector('#example');
 const configNote = document.querySelector('#config-note');
 let detectionToken = null;
@@ -30,8 +32,9 @@ function beginChange() {
   photoRequest = new AbortController();
   cancelPendingPhoto();
   photoError.textContent = '';
+  detectScope.disabled = false;
+  detectButton.disabled = false;
   if (selectedFile && !detectionToken) {
-    detectButton.disabled = false;
     localStatus.textContent = '可手动框选，生成时图片将发送到本机服务。';
   }
 }
@@ -80,7 +83,9 @@ function showPhoto(file, image, sample = null) {
   mockRequest?.abort();
   placeholder.querySelector('image').removeAttribute('href');
   detectionToken = null;
-  detectButton.hidden = !file;
+  document.querySelector('#detect-tools').hidden = !file;
+  detectScope.value = 'all';
+  strengthControl.hidden = false;
   detectButton.textContent = '本机检测';
   detectButton.disabled = false;
   localStatus.textContent = '仅在浏览器中预览。点击检测后将照片发送至本地服务。';
@@ -248,15 +253,18 @@ async function detectPhoto() {
   const version = photoVersion;
   detectButton.disabled = true;
   photoError.textContent = '';
+  const scope = detectScope.value;
+  detectScope.disabled = true;
+  const target = {all: '人脸、二维码和文字', visual: '人脸和二维码', text: '文字'}[scope];
   const started = performance.now();
-  localStatus.textContent = '正在本机检测人脸、二维码和文字，首次加载模型可能较慢。';
+  localStatus.textContent = '正在本机检测' + target + '，首次加载模型可能较慢。';
   const timer = setInterval(() => {
     if (version !== photoVersion) return;
     const seconds = Math.floor((performance.now() - started) / 1000);
-    localStatus.textContent = `正在本机检测 · 已用 ${seconds} 秒。请稍候，可换图取消。`;
+    localStatus.textContent = `正在检测${target} · 已用 ${seconds} 秒。请稍候，可换图取消。`;
   }, 1000);
   try {
-    const response = await fetch('/api/detect', {
+    const response = await fetch(scope === 'all' ? '/api/detect' : '/api/detect?scope=' + scope, {
       // B 的独立 OCR 最长等待 180 秒，另留时间给 A 和上传。
       method: 'POST', body: selectedFile, signal: signalFor(photoRequest, 240000),
     });
@@ -280,9 +288,10 @@ async function detectPhoto() {
     preview.hidden = true;
     for (const element of demoResults) element.hidden = false;
     const checkedText = ['ready', 'ordinary', 'no_text'].includes(data.text_detection);
-    detectButton.hidden = checkedText;
-    detectButton.textContent = checkedText ? '本机检测' : '重新检测';
+    detectButton.textContent = '重新检测';
+    strengthControl.hidden = scope === 'visual';
     const messages = {
+      skipped: '未检测文字，请人工复核。',
       ready: '发现敏感文字候选，请人工复核。',
       ordinary: '识别到文字，未命中敏感规则，请人工复核。',
       no_text: '未识别到文字，请人工复核。',
@@ -290,12 +299,13 @@ async function detectPhoto() {
       failed: '文字检测失败，请手动复核文字。',
     };
     localStatus.textContent = (messages[data.text_detection] || '未执行文字检测，请人工复核。')
-      + (data.downscaled ? ' 文字检测使用缩略图，导出保留原尺寸。请放大检查小脸、小码和细小文字。' : '');
+      + (data.downscaled ? ' 文字检测使用缩略图，导出保留原尺寸。请放大检查细小文字。' : '');
     photoFeedback.textContent = '';
     setMode(true);
-    if (checkedText) {
-      document.querySelector('.mock-label').textContent = 'A + B 本地检测';
-      document.querySelector('.detection-status').textContent = '人脸、二维码与文字';
+    document.querySelector('.detection-status').textContent = target;
+    if (scope === 'text') {
+      configNote.textContent = '未检测人脸和二维码，分享前请人工复核。';
+    } else if (checkedText) {
       configNote.textContent = '纯色固定为黑色。分享前请人工复核。';
     }
     setTextStrength(data.text_strength, data.detections, checkedText
@@ -313,7 +323,10 @@ async function detectPhoto() {
       : error.name === 'Error' ? error.message : '检测服务无响应或返回异常，请重试。';
   } finally {
     clearInterval(timer);
-    if (version === photoVersion) detectButton.disabled = false;
+    if (version === photoVersion) {
+      detectButton.disabled = false;
+      detectScope.disabled = false;
+    }
   }
 }
 
@@ -365,11 +378,11 @@ const regionPaths = new Map();
 let resultVersion = 0;
 
 function setMode(usingA) {
-  document.querySelector('.mock-label').textContent = usingA ? 'A 本地检测' : '模拟数据';
-  document.querySelector('.detection-status').textContent = usingA ? '人脸与二维码' : '示例图';
+  document.querySelector('.mock-label').textContent = usingA ? '本地检测' : '模拟数据';
+  document.querySelector('.detection-status').textContent = usingA ? '待检测' : '示例图';
   generateResult.lastChild.textContent = selectedFile ? '生成脱敏结果' : '生成模拟结果';
   document.querySelector('#result-title').lastChild.textContent = usingA ? '脱敏结果' : '模拟脱敏结果';
-  resultPreview.alt = usingA ? 'A 脱敏结果' : '模拟脱敏后的示例图';
+  resultPreview.alt = usingA ? '脱敏结果' : '模拟脱敏后的示例图';
   downloadResult.download = usingA ? 'photoguard-redacted.png' : 'photoguard-demo-redacted.png';
   configNote.hidden = !usingA;
   configNote.textContent = usingA ? '纯色固定为黑色。未检测文字，分享前请人工复核。' : '';

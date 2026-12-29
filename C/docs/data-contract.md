@@ -59,3 +59,7 @@ B 已提供 `TextDetector.detect()` 和 `to_c_display()`。C 保持 B 的原始�
 - **A 模块 `sources`**。条目的字段名称、类型，以及原图 `window` 的表示和边界格式。当前按原值保留，C2 暂不追问。
 - **B 模块权重**。PaddleOCR 和分类器随仓库提供，多语言 NER 由 [模型准备脚本](integration-runbook.md#3-安装独立-ocr-环境) 按摘要安装。
 - **B 模块规则策略**。普通文字是否进入产品默认展示、学号等规则的项目配置仍需团队确认。
+
+### 本机检测范围
+
+上传照片时，`POST /api/detect` 支持查询参数 `scope`。省略或传 `all` 会检测全部类别。传 `visual` 仅检测人脸和二维码，返回 `text_detection="skipped"`，不返回文字分档。传 `text` 仅检测文字。预设结果参数 `example` 仅支持 `all`。非法范围返回 422。

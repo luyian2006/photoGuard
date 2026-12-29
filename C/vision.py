@@ -39,10 +39,10 @@ except ImportError:
     configured_service = None
 
 if __package__:
-    from .text_bridge import create_service
+    from .text_bridge import create_service, recognition_acceleration_enabled
     from .text_geometry import oriented_text_corners, text_polygon_mask
 else:
-    from text_bridge import create_service
+    from text_bridge import create_service, recognition_acceleration_enabled
     from text_geometry import oriented_text_corners, text_polygon_mask
 
 EXAMPLES = ROOT / "A" / "examples"
@@ -94,6 +94,10 @@ def _join_text(raw, display, size=None):
                 text["corners"] = corners
         texts.append(text)
     return texts
+
+
+def ocr_backend():
+    return getattr(_text_detector, "backend", "pending")
 
 
 def close_text():
@@ -274,20 +278,23 @@ def warm_local():
         log.warning("PhotoGuard warmup failed; retrying on next upload.")
 
 
-def detect(body, example=None, *, with_status=False, with_strength=False):
+def detect(body, example=None, *, scope="all", with_status=False, with_strength=False):
     status = "skipped"
     text_strength = None
     original = decode(body)
     height, width = original.shape[:2]
-    if example is None:
+    if example is None and scope == "visual":
+        regions = infer(original)
+    elif example is None:
         # Keep large inputs sequential to release the original before OCR.
-        if (os.getenv("PHOTOGUARD_FAST_LOCAL") == "1" and os.getenv("PHOTOGUARD_B_PYTHON")
+        if (scope == "all" and os.getenv("PHOTOGUARD_FAST_LOCAL") == "1"
+                and os.getenv("PHOTOGUARD_B_PYTHON")
                 and width * height <= _PARALLEL_LIMIT):
             preview = bounded_image(original, MAX_DETECT_EDGE)
             regions, texts, status, text_strength = _parallel_analysis(original, preview)
             del original
         else:
-            regions = infer(original)
+            regions = [] if scope == "text" else infer(original)
             preview = bounded_image(original, MAX_DETECT_EDGE)
             del original
             texts, status, text_strength = _detect_text(preview)

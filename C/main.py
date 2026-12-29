@@ -78,6 +78,8 @@ def home() -> HTMLResponse:
 @app.get("/health")
 def health() -> dict[str, str]:
     result = {"status": "ok", "text_profile": text_profile()}
+    if vision.recognition_acceleration_enabled():
+        result["ocr_backend"] = vision.ocr_backend()
     if warming():
         result["models"] = "loading"
     return result
@@ -223,13 +225,16 @@ def discard_detection(x_detection: str = Header()):
 
 
 @app.post("/api/detect")
-async def detect(request: Request, example: str | None = None):
+async def detect(request: Request, example: str | None = None,
+                 scope: Literal["all", "visual", "text"] = "all"):
+    if example is not None and scope != "all":
+        raise HTTPException(422, "预设结果不支持切换检测范围。")
     async with image_job(request) as body:
         token, image, regions, status, text_strength = await compute(
-            vision.detect, body, example, with_status=True, with_strength=True)
+            vision.detect, body, example, scope=scope, with_status=True, with_strength=True)
     return {"image": image, "detections": display_regions(regions),
             "source": "replay" if example else "live", "token": token,
-            "downscaled": example is None and max(image.values()) > vision.MAX_DETECT_EDGE,
+            "downscaled": example is None and scope != "visual" and max(image.values()) > vision.MAX_DETECT_EDGE,
             "text_detection": status, **({"text_strength": text_strength} if text_strength else {})}
 
 

@@ -1,24 +1,48 @@
 """Run B's configured service on the same corrected pixels as A, without sharing dependencies."""
 import json
+import logging
 import os
-from pathlib import Path
+import platform
 import struct
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
+from pathlib import Path
+from time import monotonic
+
+OCR_TIMEOUT = 180
+ACCELERATED_TIMEOUT = 90
+
+
+def _worker_python():
+    local = Path(__file__).parent / "outputs/b-env/Scripts/python.exe"
+    return os.getenv("PHOTOGUARD_B_PYTHON") or (local if local.is_file() else None)
+
+
+def recognition_acceleration_enabled():
+    setting = os.getenv("PHOTOGUARD_OCR_MKLDNN")
+    if setting is not None:
+        return setting == "1"
+    return (sys.platform == "win32" and platform.machine().lower() in ("amd64", "x86_64")
+            and bool(_worker_python()))
 
 
 def create_service(root, service):
-    local = Path(__file__).parent / "outputs/b-env/Scripts/python.exe"
-    python = os.getenv("PHOTOGUARD_B_PYTHON") or (local if local.is_file() else None)
+    python = _worker_python()
+    if recognition_acceleration_enabled():
+        # Even a shared virtual environment needs native crash isolation.
+        return ChildService(python or sys.executable, root, accelerated=True)
     return ChildService(python, root) if python else service()
 
 
 class ChildService:
-    """Caller serializes requests. A failed worker is replaced on the next image."""
+    """Caller serializes requests. Disable a failing accelerator until restart."""
     process = None
 
-    def __init__(self, python, root):
+    def __init__(self, python, root, *, accelerated=False):
+        self.accelerated = accelerated
+        self.backend = "pending" if accelerated else "paddle"
         self.command = [str(python), "-B", str(Path(__file__).resolve()), str(root)]
 
     def close(self):
@@ -37,13 +61,31 @@ class ChildService:
         return json.loads(child.stdout.readline())
 
     def detect_bgr(self, image):
+        # Bound both attempts together so a retry fits the existing UI timeout.
+        deadline = monotonic() + OCR_TIMEOUT
+        if self.accelerated:
+            try:
+                result = self._attempt(image, ACCELERATED_TIMEOUT)
+            except Exception as exc:
+                self.accelerated = False
+                self.backend = "fallback"
+                logging.getLogger("uvicorn.error").warning(
+                    "OCR MKL-DNN failed (%s). Retrying once with Paddle.", type(exc).__name__)
+            else:
+                self.backend = "mkldnn"
+                return result
+        return self._attempt(image, max(0, deadline - monotonic()))
+
+    def _attempt(self, image, timeout):
         if self.process is None:
-            self.process = subprocess.Popen(self.command, stdin=subprocess.PIPE,
+            command = self.command + (["--recognition-mkldnn"] if self.accelerated else [])
+            self.process = subprocess.Popen(command, stdin=subprocess.PIPE,
                                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
         with ThreadPoolExecutor(1) as pool:
             try:
-                result = pool.submit(self.exchange, self.process, image).result(timeout=180)
+                result = pool.submit(self.exchange, self.process, image).result(timeout=timeout)
             except Exception:
+                # Kill before the executor joins its blocked pipe reader.
                 self.close()
                 raise
         if result.get("error"):
@@ -65,6 +107,8 @@ def serve():
     sys.path.insert(0, sys.argv[1])
     from photoguard_b.runtime import configured_service
     service = configured_service(with_strength=True)
+    if "--recognition-mkldnn" in sys.argv[2:]:
+        service.factory = partial(service.factory, recognition_mkldnn=True)
     stream = sys.stdin.buffer
     while header := stream.read(8):
         h, w = struct.unpack(">II", header)
