@@ -1,6 +1,6 @@
 # PhotoGuard A · 人脸与二维码
 
-A 为 C 工作台提供人脸、二维码区域和遮挡算子。整个应用通过 [C 工作台](../C/README.md) 启动。安装 A/C 依赖、校验三份模型和启停见 [C 部署手册](../C/docs/integration-runbook.md)。
+A 为 C 工作台提供人脸、二维码区域和遮挡算子。安装后，在 [PhotoGuard 目录](../README.md) 执行 python run.py 启动整个工作台。安装 A/C 依赖、校验三份模型和启停见 [C 部署手册](../C/docs/integration-runbook.md)。
 
 - [A Python 接口](API.md)说明区域、坐标和遮挡约定。
 - [模型来源与许可](models/README.md)说明权重和校验方式。

@@ -1,97 +1,41 @@
-# PhotoGuard 本机部署与验收手册
+# PhotoGuard 本机部署与验收
 
-[快速预览](../README.md) · [用户使用说明](user-guide.md)
+[项目安装与启动](../../README.md) · [用户说明](user-guide.md)
 
-适用于 Windows PowerShell 单机部署。全程在包含 `A`、`B`、`C` 的仓库根目录执行。只想看前端时，按快速预览安装 C 即可。以下步骤按需执行，已有可用环境时可直接进入第 4 节。
+## 1. 运行目录
 
-## 1. 确认运行模式和目录
+以下步骤从包含 run.py、requirements.txt、A、B 和 C 的 PhotoGuard 目录执行。Windows x64 的网页和视觉环境使用 Python 3.13，文字工作进程使用 Python 3.12 或 3.11。网页直接提供静态文件，无需 Node.js。
 
-| 需要的能力 | 环境 | 验证方式 |
-| --- | --- | --- |
-| 网页和默认访客证 | 完整源码、C 依赖 | 默认页出现 5 个预设区域 |
-| 人脸、二维码 | 上述环境加 A 依赖和 3 份权重 | 打开「人脸与二维码」样例，复核候选 |
-| 敏感文字 | 上述环境加独立 B 解释器和 OCR 模型 | 运行第 5 节邮件样例测试 |
+## 2. 安装项目
 
-本机验证环境为 Windows、CPU、A/C 使用 Python 3.13.9、B 使用 Python 3.12.3。下方命令按 3.13 和 3.12 两个版本编写。B 单独交付文档也记录了 3.11 环境。无需在 C 环境安装 PaddleOCR。
+执行 `py -3.13 run.py --setup`。安装器在 C/.venv 与 C/outputs/b-env 分别安装同一份 [依赖清单](../../requirements.txt) 中符合解释器版本的依赖，并运行 pip check。可用 --ocr-python 指定创建文字环境所用的基础解释器。已有环境会复用，若版本不符请先备份后移开旧环境。
+
+手工排查时可分别执行以下命令。
 
 ```powershell
-Get-Location
-Get-Item A/models/manifest.json, B/models-manifest.json, C/main.py
-py -0p
-```
-
-如果缺文件，先检查工作目录和克隆范围。只复制 C 目录无法运行。若未安装 Windows Python 启动器，可用对应版本的 python.exe 绝对路径代替 `py -3.13` 或 `py -3.12`。
-
-## 2. 安装 C 和 A
-
-未创建 C 环境时先执行第一行。已按快速预览准备过环境，可从第二行开始。
-
-```powershell
-py -3.13 -m venv C/.venv
-C/.venv/Scripts/python.exe -m pip install -r C/requirements.txt -r A/requirements.txt
 C/.venv/Scripts/python.exe -m pip check
+C/outputs/b-env/Scripts/python.exe -m pip check
 C/.venv/Scripts/python.exe -c "from A.algorithms.model_config import model_path; print([model_path(k).name for k in ('yunet','scrfd','qr')])"
 ```
 
-确认 pip 未报告依赖损坏，模型校验输出 `F4_dynamic.onnx`、`scrfd_10g.onnx` 和 `qr_v2.pt`。当前仓库在 `A/models/` 提供这三个文件。校验失败时检查是否下载了完整权重，按 [A 模型说明](../../A/models/README.md) 恢复对应版本。
+## 3. 模型准备
 
-搭建联合环境使用 `A/requirements.txt` 和 `C/requirements.txt`。仅运行 A 检测时可跳到第 4 节，文字模型缺失时需人工复核文字。
-
-## 3. 安装独立 OCR 环境
-
-以下两种安装方式任选一种。不要把队友电脑上的虚拟环境整个复制过来。
-
-### 使用 Python 启动器和 pip
-
-```powershell
-py -3.12 -m venv C/outputs/b-env
-C/outputs/b-env/Scripts/python.exe -m pip install -r B/requirements-b-lock.txt
-C/outputs/b-env/Scripts/python.exe -m pip check
-```
-
-### 已安装 uv 时
-
-```powershell
-uv venv --python 3.12 C/outputs/b-env
-uv pip install --python C/outputs/b-env/Scripts/python.exe -r B/requirements-b-lock.txt
-uv pip check --python C/outputs/b-env/Scripts/python.exe
-```
-
-### 安装 D049 及校验模型
-
-`B/pretrained/` 已包含 PP-OCRv5 检测、识别权重和 009 分类器。D049 使用与 D045 相同的多语言 NER 模型和依赖。首次准备会下载约 181 MB 的公开文件，已有文件通过摘要检查会直接复用。离线安装可将下方 `--download` 改为 `--ner-dir 本地模型目录`。 [B 模型说明](../../B/pretrained/README.md)
-
-```powershell
-C/outputs/b-env/Scripts/python.exe B/tools/prepare_models.py --download
-if ($LASTEXITCODE -ne 0) { throw "B 模型校验失败" }
-```
-
-预期输出 `All model hashes verified.`。若失败，核对仓库版本、完整检出范围与文件校验值。旧路径 `B/models/paddlex/official_models/` 和旧清单的 .gitattributes 问题不再适用于这版。请勿跳过验证或自行替换权重。
-
-默认模式 7（D049）提供四档文字候选，工作台默认 3 档，局部复识通过时可缩窄遮挡框。导出按页面显示的框处理。若沿用旧配置，检查 `PHOTOGUARD_B_PROFILE`、`PHOTOGUARD_B_CONTEXT` 和 `PHOTOGUARD_B_LINEAR_MODEL` 是否覆盖了默认值。模式 `v2` 会退回旧规则。变更配置后重启服务。 [B 接入说明](../../B/INTEGRATION.md)
+[视觉模型](../../A/models/README.md) 包括 F4_dynamic.onnx、scrfd_10g.onnx 和 qr_v2.pt。文字分支使用仓库内的 PP-OCRv5 和 009 分类器。首次安装还需获取 [D049 多语言 NER](../../B/pretrained/README.md)。若联网不便，在安装命令后加 --ner-dir 和本地模型目录。单独复查模型可运行 `C/outputs/b-env/Scripts/python.exe B/tools/prepare_models.py`。
 
 ## 4. 启动、停止和更新
 
-在终端一运行以下命令。默认使用第 3 节的 B 环境。已有其他兼容环境时，将第一行改为指向其 python.exe 的绝对路径。只运行 A 和 C 可省略第一行。
+运行 `python run.py` 或双击 Start_PhotoGuard.cmd。启动脚本使用 C/.venv，并自动选择 C/outputs/b-env 的文字解释器。自定义文字环境可在启动前设置 PHOTOGUARD_B_PYTHON。服务只监听 127.0.0.1，默认端口 8000，按 Ctrl+C 停止。更新依赖后重新执行安装命令。
+
+可选并行模式会预热模型，适合内存充足的机器。预热完成后，不超过 1600 万像素的图片可并行处理，较大图片保持串行。
 
 ```powershell
-$env:PHOTOGUARD_B_PYTHON = (Resolve-Path C/outputs/b-env/Scripts/python.exe).Path
-C/.venv/Scripts/python.exe -m uvicorn C.main:app --host 127.0.0.1 --port 8000 --no-access-log
-```
-
-**可选的本机加速模式**。完成 A、B 环境配置后，可用下面的命令替换上面的启动命令。服务启动时会预热模型，建议等网页的预热提示消失后再上传。对于不超过 1600 万像素的图片，预热后可并行检测人脸、二维码和文字。更大的图片仍按顺序处理，降低峰值内存占用。
-
-```powershell
-$env:PHOTOGUARD_B_PYTHON = (Resolve-Path C/outputs/b-env/Scripts/python.exe).Path
 $env:PHOTOGUARD_FAST_LOCAL = "1"
 $env:PHOTOGUARD_CPU_THREADS = "2"
 $env:PHOTOGUARD_FACE_THREADS = "4"
 $env:OMP_NUM_THREADS = "2"
 $env:OPENBLAS_NUM_THREADS = "1"
-C/.venv/Scripts/python.exe -m uvicorn C.main:app --host 127.0.0.1 --port 8000 --no-access-log
+python run.py
 ```
-
-并行检测会增加 CPU 和内存占用。如需恢复默认配置，停止服务后打开新的 PowerShell，执行本节第一组命令。
 
 **MKL-DNN 文字识别加速**在 Windows x64 上配置 B 独立环境后默认开启（设置了 PHOTOGUARD_B_PYTHON 或存在 C/outputs/b-env/Scripts/python.exe）。其他环境默认关闭。启动前可将 PHOTOGUARD_OCR_MKLDNN 设为 1 强制开启，设为 0 关闭，删除该变量恢复自动选择。此开关与并行检测相互独立。
 
@@ -99,16 +43,9 @@ C/.venv/Scripts/python.exe -m uvicorn C.main:app --host 127.0.0.1 --port 8000 --
 
 加速子进程报错、退出或等待超过 90 秒后，服务会关闭它，用普通配置对同一张图重试一次。两次共用 180 秒等待预算。若重试失败，请查看网页的文字检测提示，手动复核。回退后，重启服务才会再尝试加速。要主动关闭加速，在重启前设置 `$env:PHOTOGUARD_OCR_MKLDNN = "0"`。
 
-看到 Uvicorn 启动成功后，保持终端打开，访问 [本机网页](http://127.0.0.1:8000/)。只监听本机回环地址。避免将处理私人照片的开发服务直接开放给公网。
-
-- 在启动终端按 `Ctrl+C` 正常停止。重启后旧的检测记录失效。
-- 每次打开新 PowerShell 都需重新设置自定义解释器路径。未设置时，C 优先查找 Windows 默认 B 环境，再尝试当前解释器。
-- 更新前停止服务，在仓库根目录检查 `git status -sb`。确认本地修改已妥善保存后，使用 `git pull --ff-only` 更新当前跟踪分支。依赖变动时重新安装，模型清单变动时重新校验，随后重启并复测。
-- 若使用 macOS 或 Linux，将虚拟环境内的 `Scripts/python.exe` 换为 `bin/python`，使用 `export PHOTOGUARD_B_PYTHON="$PWD/C/outputs/b-env/bin/python"` 指定 OCR 环境。完整模型依赖在这些平台尚未验证。
-
 ## 5. 分层验收
 
-另开终端二，回到同一仓库根目录。若服务改用 8010，修改第一行即可。
+另开终端二，回到同一 PhotoGuard 目录。若服务改用 8010，修改第一行即可。
 
 ```powershell
 $env:PHOTOGUARD_C_URL = 'http://127.0.0.1:8000'

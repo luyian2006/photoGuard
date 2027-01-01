@@ -1,8 +1,8 @@
 # B 文字检测接口 v1
 
-## 主分支默认配置 D049
+## 默认配置 D049
 
-主分支自带 [009 分类器与 PP-OCRv5 模型](pretrained/README.md)。按 [C 联调手册](../C/docs/integration-runbook.md) 安装依赖、校验模型并从 C 启动整个项目。
+项目自带 [009 分类器与 PP-OCRv5 模型](pretrained/README.md)。按 [C 联调手册](../C/docs/integration-runbook.md) 安装依赖、校验模型，然后从 PhotoGuard 目录运行 python run.py。
 
 C 通过 OCR 子进程或同进程调用 `photoguard_b.runtime.configured_service(with_strength=True)`。更改配置后重启 C 工作台。
 
@@ -12,7 +12,7 @@ C 通过 OCR 子进程或同进程调用 `photoguard_b.runtime.configured_servic
 
 ## 检测与导出
 
-主分支网页上传图片后点击「本机检测」。C 以已校正方向的图像执行 A 和 B 检测。文字结果按 ID 关联原始证据。选择候选后通过 `POST /api/redact` 导出 PNG。
+在网页上传图片后点击「本机检测」。C 以已校正方向的图像执行 A 和 B 检测。文字结果按 ID 关联原始证据。选择候选后通过 `POST /api/redact` 导出 PNG。
 
 在 B 目录中也可直接调用以下接口。
 
