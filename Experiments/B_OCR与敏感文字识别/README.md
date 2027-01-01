@@ -1,6 +1,6 @@
 # PhotoGuard 文字隐私实验
 
-从项目根目录执行 python -B -X utf8 Experiments/B/check_all.py，一次运行六项复核。脚本使用 Python 标准库，建议 Python 3.11 或 3.12，保留断言。功能回归另见 [B 测试](tests/README.md)。
+从项目根目录执行 python -B -X utf8 Experiments/B_OCR与敏感文字识别/check_all.py，一次运行六项复核。脚本使用 Python 标准库，建议 Python 3.11 或 3.12，保留断言。功能回归另见 [B 测试](tests/README.md)。
 
 |问题|证据与复核入口|
 |---|---|

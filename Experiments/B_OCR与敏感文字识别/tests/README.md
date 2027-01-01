@@ -1,6 +1,6 @@
 # 文字模块功能测试
 
-从分支根目录进入 PhotoGuard/B，使用 B 的 Python 环境运行 python -B -X utf8 -m unittest discover -s ../../Experiments/B/tests -v。测试使用 Python unittest、NumPy、Pillow 及项目依赖，采用合成输入或模拟推理结果。无需启动 C 工作台。
+从分支根目录进入 PhotoGuard/B，使用 B 的 Python 环境运行 python -B -X utf8 -m unittest discover -s ../../Experiments/B_OCR与敏感文字识别/tests -v。测试使用 Python unittest、NumPy、Pillow 及项目依赖，采用合成输入或模拟推理结果。无需启动 C 工作台。
 
 - 输入与接口。test_service、test_c_adapter、test_runtime 检查图片解码、输出字段和服务配置。
 - 敏感字段。test_context、test_extended_rules、test_fields、test_forms、test_form_context、test_prose 和 test_enhanced 覆盖表单布局、编号与正文语境。
