@@ -1,0 +1,140 @@
+{
+  "source": {
+    "commit": "47d4af8d816f6212787ddfc49173cac3b994b58d",
+    "source": "https://raw.githubusercontent.com/wainshine/Chinese-Names-Corpus/47d4af8d816f6212787ddfc49173cac3b994b58d/Chinese_Names_Corpus/Chinese_Names_Corpus%EF%BC%88120W%EF%BC%89.txt",
+    "sha256": "a3893f8c1d3e9bfaa81ed81ec708f4550523e7697338a610745d90bece1f2de5"
+  },
+  "raw_lines": 1144230,
+  "corpus_2_to_4_han": 1144226,
+  "train_positive": 812,
+  "train_negative": 329,
+  "per_arm_added_by_length": {
+    "3": 3500,
+    "2": 162
+  },
+  "dev_positive": 101,
+  "test_positive": 101,
+  "test_negative": 83,
+  "distinct_test_names_2_to_4": 101,
+  "test_conflicting_strings": 0,
+  "dictionary": {
+    "test_names_listed": 66,
+    "test_negatives_listed": 2
+  },
+  "historical_membership": {
+    "person_name_boxes": 24,
+    "person_name_listed": 10,
+    "ordinary_boxes": 110,
+    "ordinary_listed": 2
+  },
+  "scores": {
+    "existing_033_ranker": {
+      "auc": 0.9517,
+      "threshold": 1.5684543410905232,
+      "true_positive": 96,
+      "false_positive": 15,
+      "dev_positive": 96,
+      "diagnostic_fp_at_test_95_recall": 15
+    },
+    "resume_only": {
+      "auc": 0.989,
+      "threshold": 1.2881579363484525,
+      "true_positive": 90,
+      "false_positive": 3,
+      "dev_positive": 96,
+      "diagnostic_fp_at_test_95_recall": 4
+    }
+  },
+  "equal_size_runs": {
+    "52": {
+      "legacy": {
+        "auc": 0.9868,
+        "threshold": 1.2088066879057018,
+        "true_positive": 90,
+        "false_positive": 3,
+        "dev_positive": 96,
+        "diagnostic_fp_at_test_95_recall": 3
+      },
+      "corpus": {
+        "auc": 0.9881,
+        "threshold": 1.698206882302031,
+        "true_positive": 86,
+        "false_positive": 3,
+        "dev_positive": 96,
+        "diagnostic_fp_at_test_95_recall": 3
+      }
+    },
+    "53": {
+      "legacy": {
+        "auc": 0.987,
+        "threshold": 1.1989706240170326,
+        "true_positive": 91,
+        "false_positive": 3,
+        "dev_positive": 96,
+        "diagnostic_fp_at_test_95_recall": 3
+      },
+      "corpus": {
+        "auc": 0.9881,
+        "threshold": 1.6744474019911486,
+        "true_positive": 86,
+        "false_positive": 3,
+        "dev_positive": 96,
+        "diagnostic_fp_at_test_95_recall": 3
+      }
+    },
+    "54": {
+      "legacy": {
+        "auc": 0.9871,
+        "threshold": 1.2070337072406634,
+        "true_positive": 91,
+        "false_positive": 3,
+        "dev_positive": 96,
+        "diagnostic_fp_at_test_95_recall": 3
+      },
+      "corpus": {
+        "auc": 0.9875,
+        "threshold": 1.6003633146358311,
+        "true_positive": 88,
+        "false_positive": 3,
+        "dev_positive": 96,
+        "diagnostic_fp_at_test_95_recall": 3
+      }
+    },
+    "55": {
+      "legacy": {
+        "auc": 0.987,
+        "threshold": 1.1873826432515477,
+        "true_positive": 91,
+        "false_positive": 3,
+        "dev_positive": 96,
+        "diagnostic_fp_at_test_95_recall": 3
+      },
+      "corpus": {
+        "auc": 0.9881,
+        "threshold": 1.5461503701466524,
+        "true_positive": 89,
+        "false_positive": 3,
+        "dev_positive": 96,
+        "diagnostic_fp_at_test_95_recall": 3
+      }
+    },
+    "56": {
+      "legacy": {
+        "auc": 0.9868,
+        "threshold": 1.1749443869590745,
+        "true_positive": 93,
+        "false_positive": 3,
+        "dev_positive": 96,
+        "diagnostic_fp_at_test_95_recall": 3
+      },
+      "corpus": {
+        "auc": 0.9883,
+        "threshold": 1.5389902206240056,
+        "true_positive": 88,
+        "false_positive": 3,
+        "dev_positive": 96,
+        "diagnostic_fp_at_test_95_recall": 3
+      }
+    }
+  }
+}

@@ -1,0 +1,730 @@
+{
+  "audit": {
+    "pages": 28,
+    "ner_passes": 28,
+    "candidates_filtered": 1,
+    "polygons": 0
+  },
+  "totals": {
+    "explicit": {
+      "candidates": 36,
+      "pages": 28,
+      "ordinary": 386,
+      "touched": 0,
+      "ordinary_pixels": 294140,
+      "masked_pixels": 0,
+      "sensitive": 174,
+      "zero": 145,
+      "full": 29
+    },
+    "field": {
+      "candidates": 139,
+      "pages": 28,
+      "ordinary": 386,
+      "touched": 39,
+      "ordinary_pixels": 294140,
+      "masked_pixels": 19396,
+      "sensitive": 174,
+      "zero": 59,
+      "full": 113,
+      "partial": 2
+    },
+    "ner": {
+      "candidates": 139,
+      "pages": 28,
+      "ordinary": 386,
+      "touched": 39,
+      "ordinary_pixels": 294140,
+      "masked_pixels": 19396,
+      "sensitive": 174,
+      "zero": 59,
+      "full": 113,
+      "partial": 2
+    },
+    "recall": {
+      "candidates": 240,
+      "pages": 28,
+      "ordinary": 386,
+      "touched": 80,
+      "ordinary_pixels": 294140,
+      "masked_pixels": 46726,
+      "sensitive": 174,
+      "full": 174
+    },
+    "field_base": {
+      "candidates": 139,
+      "pages": 28,
+      "ordinary": 386,
+      "touched": 39,
+      "ordinary_pixels": 294140,
+      "masked_pixels": 19396,
+      "sensitive": 174,
+      "zero": 59,
+      "full": 113,
+      "partial": 2
+    },
+    "ner_shape": {
+      "candidates": 139,
+      "pages": 28,
+      "ordinary": 386,
+      "touched": 39,
+      "ordinary_pixels": 294140,
+      "masked_pixels": 19396,
+      "sensitive": 174,
+      "zero": 59,
+      "full": 113,
+      "partial": 2
+    },
+    "focused": {
+      "candidates": 230,
+      "pages": 28,
+      "ordinary": 386,
+      "touched": 70,
+      "ordinary_pixels": 294140,
+      "masked_pixels": 39750,
+      "sensitive": 174,
+      "full": 174
+    },
+    "base017": {
+      "candidates": 67,
+      "pages": 28,
+      "ordinary": 386,
+      "touched": 35,
+      "ordinary_pixels": 294140,
+      "masked_pixels": 18108,
+      "sensitive": 174,
+      "zero": 106,
+      "full": 60,
+      "partial": 8
+    },
+    "field_no030": {
+      "candidates": 124,
+      "pages": 28,
+      "ordinary": 386,
+      "touched": 36,
+      "ordinary_pixels": 294140,
+      "masked_pixels": 18110,
+      "sensitive": 174,
+      "zero": 64,
+      "full": 108,
+      "partial": 2
+    },
+    "field_no045": {
+      "candidates": 118,
+      "pages": 28,
+      "ordinary": 386,
+      "touched": 38,
+      "ordinary_pixels": 294140,
+      "masked_pixels": 19394,
+      "sensitive": 174,
+      "zero": 78,
+      "full": 92,
+      "partial": 4
+    },
+    "focused_ner": {
+      "candidates": 230,
+      "pages": 28,
+      "ordinary": 386,
+      "touched": 70,
+      "ordinary_pixels": 294140,
+      "masked_pixels": 39750,
+      "sensitive": 174,
+      "full": 174
+    },
+    "scope_off": {
+      "candidates": 241,
+      "pages": 28,
+      "ordinary": 386,
+      "touched": 81,
+      "ordinary_pixels": 294140,
+      "masked_pixels": 47727,
+      "sensitive": 174,
+      "full": 174
+    }
+  },
+  "categories": {
+    "explicit": {
+      "grid": {
+        "n": 36,
+        "zero": 16,
+        "full": 20
+      },
+      "account": {
+        "n": 20,
+        "zero": 20
+      },
+      "otp": {
+        "n": 10,
+        "full": 9,
+        "zero": 1
+      },
+      "birth": {
+        "n": 30,
+        "zero": 30
+      },
+      "personal": {
+        "n": 18,
+        "zero": 18
+      },
+      "name": {
+        "n": 36,
+        "zero": 36
+      },
+      "bank": {
+        "n": 18,
+        "zero": 18
+      },
+      "conflict": {
+        "n": 6,
+        "zero": 6
+      }
+    },
+    "field": {
+      "grid": {
+        "n": 36,
+        "zero": 7,
+        "full": 29
+      },
+      "account": {
+        "n": 20,
+        "zero": 17,
+        "full": 3
+      },
+      "otp": {
+        "n": 10,
+        "full": 10
+      },
+      "birth": {
+        "n": 30,
+        "full": 27,
+        "partial": 2,
+        "zero": 1
+      },
+      "personal": {
+        "n": 18,
+        "zero": 12,
+        "full": 6
+      },
+      "name": {
+        "n": 36,
+        "full": 36
+      },
+      "bank": {
+        "n": 18,
+        "zero": 16,
+        "full": 2
+      },
+      "conflict": {
+        "n": 6,
+        "zero": 6
+      }
+    },
+    "ner": {
+      "grid": {
+        "n": 36,
+        "zero": 7,
+        "full": 29
+      },
+      "account": {
+        "n": 20,
+        "zero": 17,
+        "full": 3
+      },
+      "otp": {
+        "n": 10,
+        "full": 10
+      },
+      "birth": {
+        "n": 30,
+        "full": 27,
+        "partial": 2,
+        "zero": 1
+      },
+      "personal": {
+        "n": 18,
+        "zero": 12,
+        "full": 6
+      },
+      "name": {
+        "n": 36,
+        "full": 36
+      },
+      "bank": {
+        "n": 18,
+        "zero": 16,
+        "full": 2
+      },
+      "conflict": {
+        "n": 6,
+        "zero": 6
+      }
+    },
+    "recall": {
+      "grid": {
+        "n": 36,
+        "full": 36
+      },
+      "account": {
+        "n": 20,
+        "full": 20
+      },
+      "otp": {
+        "n": 10,
+        "full": 10
+      },
+      "birth": {
+        "n": 30,
+        "full": 30
+      },
+      "personal": {
+        "n": 18,
+        "full": 18
+      },
+      "name": {
+        "n": 36,
+        "full": 36
+      },
+      "bank": {
+        "n": 18,
+        "full": 18
+      },
+      "conflict": {
+        "n": 6,
+        "full": 6
+      }
+    },
+    "field_base": {
+      "grid": {
+        "n": 36,
+        "zero": 7,
+        "full": 29
+      },
+      "account": {
+        "n": 20,
+        "zero": 17,
+        "full": 3
+      },
+      "otp": {
+        "n": 10,
+        "full": 10
+      },
+      "birth": {
+        "n": 30,
+        "full": 27,
+        "partial": 2,
+        "zero": 1
+      },
+      "personal": {
+        "n": 18,
+        "zero": 12,
+        "full": 6
+      },
+      "name": {
+        "n": 36,
+        "full": 36
+      },
+      "bank": {
+        "n": 18,
+        "zero": 16,
+        "full": 2
+      },
+      "conflict": {
+        "n": 6,
+        "zero": 6
+      }
+    },
+    "ner_shape": {
+      "grid": {
+        "n": 36,
+        "zero": 7,
+        "full": 29
+      },
+      "account": {
+        "n": 20,
+        "zero": 17,
+        "full": 3
+      },
+      "otp": {
+        "n": 10,
+        "full": 10
+      },
+      "birth": {
+        "n": 30,
+        "full": 27,
+        "partial": 2,
+        "zero": 1
+      },
+      "personal": {
+        "n": 18,
+        "zero": 12,
+        "full": 6
+      },
+      "name": {
+        "n": 36,
+        "full": 36
+      },
+      "bank": {
+        "n": 18,
+        "zero": 16,
+        "full": 2
+      },
+      "conflict": {
+        "n": 6,
+        "zero": 6
+      }
+    },
+    "focused": {
+      "grid": {
+        "n": 36,
+        "full": 36
+      },
+      "account": {
+        "n": 20,
+        "full": 20
+      },
+      "otp": {
+        "n": 10,
+        "full": 10
+      },
+      "birth": {
+        "n": 30,
+        "full": 30
+      },
+      "personal": {
+        "n": 18,
+        "full": 18
+      },
+      "name": {
+        "n": 36,
+        "full": 36
+      },
+      "bank": {
+        "n": 18,
+        "full": 18
+      },
+      "conflict": {
+        "n": 6,
+        "full": 6
+      }
+    },
+    "base017": {
+      "grid": {
+        "n": 36,
+        "zero": 22,
+        "full": 10,
+        "partial": 4
+      },
+      "account": {
+        "n": 20,
+        "zero": 20
+      },
+      "otp": {
+        "n": 10,
+        "zero": 10
+      },
+      "birth": {
+        "n": 30,
+        "full": 12,
+        "partial": 4,
+        "zero": 14
+      },
+      "personal": {
+        "n": 18,
+        "zero": 18
+      },
+      "name": {
+        "n": 36,
+        "full": 36
+      },
+      "bank": {
+        "n": 18,
+        "zero": 16,
+        "full": 2
+      },
+      "conflict": {
+        "n": 6,
+        "zero": 6
+      }
+    },
+    "field_no030": {
+      "grid": {
+        "n": 36,
+        "zero": 8,
+        "full": 28
+      },
+      "account": {
+        "n": 20,
+        "zero": 20
+      },
+      "otp": {
+        "n": 10,
+        "full": 9,
+        "zero": 1
+      },
+      "birth": {
+        "n": 30,
+        "full": 27,
+        "partial": 2,
+        "zero": 1
+      },
+      "personal": {
+        "n": 18,
+        "zero": 12,
+        "full": 6
+      },
+      "name": {
+        "n": 36,
+        "full": 36
+      },
+      "bank": {
+        "n": 18,
+        "zero": 16,
+        "full": 2
+      },
+      "conflict": {
+        "n": 6,
+        "zero": 6
+      }
+    },
+    "field_no045": {
+      "grid": {
+        "n": 36,
+        "zero": 7,
+        "full": 29
+      },
+      "account": {
+        "n": 20,
+        "zero": 17,
+        "full": 3
+      },
+      "otp": {
+        "n": 10,
+        "full": 10
+      },
+      "birth": {
+        "n": 30,
+        "full": 12,
+        "partial": 4,
+        "zero": 14
+      },
+      "personal": {
+        "n": 18,
+        "zero": 18
+      },
+      "name": {
+        "n": 36,
+        "full": 36
+      },
+      "bank": {
+        "n": 18,
+        "zero": 16,
+        "full": 2
+      },
+      "conflict": {
+        "n": 6,
+        "zero": 6
+      }
+    },
+    "focused_ner": {
+      "grid": {
+        "n": 36,
+        "full": 36
+      },
+      "account": {
+        "n": 20,
+        "full": 20
+      },
+      "otp": {
+        "n": 10,
+        "full": 10
+      },
+      "birth": {
+        "n": 30,
+        "full": 30
+      },
+      "personal": {
+        "n": 18,
+        "full": 18
+      },
+      "name": {
+        "n": 36,
+        "full": 36
+      },
+      "bank": {
+        "n": 18,
+        "full": 18
+      },
+      "conflict": {
+        "n": 6,
+        "full": 6
+      }
+    },
+    "scope_off": {
+      "grid": {
+        "n": 36,
+        "full": 36
+      },
+      "account": {
+        "n": 20,
+        "full": 20
+      },
+      "otp": {
+        "n": 10,
+        "full": 10
+      },
+      "birth": {
+        "n": 30,
+        "full": 30
+      },
+      "personal": {
+        "n": 18,
+        "full": 18
+      },
+      "name": {
+        "n": 36,
+        "full": 36
+      },
+      "bank": {
+        "n": 18,
+        "full": 18
+      },
+      "conflict": {
+        "n": 6,
+        "full": 6
+      }
+    }
+  },
+  "upgrades": {
+    "ner_to_recall": {
+      "zero_to_full": 59,
+      "ordinary_added": 41,
+      "ordinary_heavier": 2,
+      "added_pixels": 27330,
+      "partial_to_full": 2
+    },
+    "base017_to_recall": {
+      "zero_to_full": 106,
+      "ordinary_added": 45,
+      "ordinary_heavier": 2,
+      "added_pixels": 28618,
+      "partial_to_full": 8
+    },
+    "explicit_to_field": {
+      "zero_to_full": 84,
+      "ordinary_added": 39,
+      "ordinary_heavier": 0,
+      "added_pixels": 19396,
+      "zero_to_partial": 2
+    },
+    "field_no030_to_field_base": {
+      "zero_to_full": 5,
+      "ordinary_added": 3,
+      "ordinary_heavier": 0,
+      "added_pixels": 1286
+    },
+    "field_no045_to_field_base": {
+      "partial_to_full": 2,
+      "zero_to_full": 19,
+      "ordinary_added": 1,
+      "ordinary_heavier": 0,
+      "added_pixels": 2
+    },
+    "recall_to_scope_off": {
+      "ordinary_added": true,
+      "ordinary_heavier": false,
+      "added_pixels": 1001
+    }
+  },
+  "gains": {
+    "ner_to_recall": {
+      "grid": {
+        "zero_to_full": 7
+      },
+      "account": {
+        "zero_to_full": 17
+      },
+      "birth": {
+        "partial_to_full": 2,
+        "zero_to_full": 1
+      },
+      "personal": {
+        "zero_to_full": 12
+      },
+      "bank": {
+        "zero_to_full": 16
+      },
+      "conflict": {
+        "zero_to_full": 6
+      }
+    },
+    "base017_to_recall": {
+      "grid": {
+        "zero_to_full": 22,
+        "partial_to_full": 4
+      },
+      "account": {
+        "zero_to_full": 20
+      },
+      "otp": {
+        "zero_to_full": 10
+      },
+      "birth": {
+        "partial_to_full": 4,
+        "zero_to_full": 14
+      },
+      "personal": {
+        "zero_to_full": 18
+      },
+      "bank": {
+        "zero_to_full": 16
+      },
+      "conflict": {
+        "zero_to_full": 6
+      }
+    },
+    "explicit_to_field": {
+      "grid": {
+        "zero_to_full": 9
+      },
+      "account": {
+        "zero_to_full": 3
+      },
+      "otp": {
+        "zero_to_full": 1
+      },
+      "birth": {
+        "zero_to_full": 27,
+        "zero_to_partial": 2
+      },
+      "name": {
+        "zero_to_full": 36
+      },
+      "personal": {
+        "zero_to_full": 6
+      },
+      "bank": {
+        "zero_to_full": 2
+      }
+    },
+    "field_no030_to_field_base": {
+      "grid": {
+        "zero_to_full": 1
+      },
+      "account": {
+        "zero_to_full": 3
+      },
+      "otp": {
+        "zero_to_full": 1
+      }
+    },
+    "field_no045_to_field_base": {
+      "birth": {
+        "partial_to_full": 2,
+        "zero_to_full": 13
+      },
+      "personal": {
+        "zero_to_full": 6
+      }
+    }
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "audit": {
+    "pages": 14,
+    "ner_passes": 14,
+    "candidates_filtered": 3,
+    "polygons": 0
+  },
+  "totals": {
+    "explicit": {
+      "candidates": 0,
+      "pages": 14,
+      "ordinary": 19,
+      "touched": 0,
+      "ordinary_pixels": 17807,
+      "masked_pixels": 0,
+      "sensitive": 17,
+      "zero": 17
+    },
+    "field": {
+      "candidates": 15,
+      "pages": 14,
+      "ordinary": 19,
+      "touched": 10,
+      "ordinary_pixels": 17807,
+      "masked_pixels": 9553,
+      "sensitive": 17,
+      "full": 15,
+      "zero": 2
+    },
+    "ner": {
+      "candidates": 17,
+      "pages": 14,
+      "ordinary": 19,
+      "touched": 10,
+      "ordinary_pixels": 17807,
+      "masked_pixels": 9553,
+      "sensitive": 17,
+      "full": 17
+    },
+    "recall": {
+      "candidates": 19,
+      "pages": 14,
+      "ordinary": 19,
+      "touched": 12,
+      "ordinary_pixels": 17807,
+      "masked_pixels": 12625,
+      "sensitive": 17,
+      "full": 17
+    },
+    "field_base": {
+      "candidates": 12,
+      "pages": 14,
+      "ordinary": 19,
+      "touched": 10,
+      "ordinary_pixels": 17807,
+      "masked_pixels": 9553,
+      "sensitive": 17,
+      "full": 12,
+      "zero": 5
+    },
+    "ner_shape": {
+      "candidates": 17,
+      "pages": 14,
+      "ordinary": 19,
+      "touched": 10,
+      "ordinary_pixels": 17807,
+      "masked_pixels": 9553,
+      "sensitive": 17,
+      "full": 17
+    },
+    "focused": {
+      "candidates": 18,
+      "pages": 14,
+      "ordinary": 19,
+      "touched": 12,
+      "ordinary_pixels": 17807,
+      "masked_pixels": 12625,
+      "sensitive": 17,
+      "full": 16,
+      "zero": 1
+    },
+    "base017": {
+      "candidates": 15,
+      "pages": 14,
+      "ordinary": 19,
+      "touched": 10,
+      "ordinary_pixels": 17807,
+      "masked_pixels": 9553,
+      "sensitive": 17,
+      "full": 15,
+      "zero": 2
+    },
+    "field_no030": {
+      "candidates": 12,
+      "pages": 14,
+      "ordinary": 19,
+      "touched": 10,
+      "ordinary_pixels": 17807,
+      "masked_pixels": 9553,
+      "sensitive": 17,
+      "full": 12,
+      "zero": 5
+    },
+    "field_no045": {
+      "candidates": 12,
+      "pages": 14,
+      "ordinary": 19,
+      "touched": 10,
+      "ordinary_pixels": 17807,
+      "masked_pixels": 9553,
+      "sensitive": 17,
+      "full": 12,
+      "zero": 5
+    },
+    "focused_ner": {
+      "candidates": 19,
+      "pages": 14,
+      "ordinary": 19,
+      "touched": 12,
+      "ordinary_pixels": 17807,
+      "masked_pixels": 12625,
+      "sensitive": 17,
+      "full": 17
+    },
+    "scope_off": {
+      "candidates": 22,
+      "pages": 14,
+      "ordinary": 19,
+      "touched": 15,
+      "ordinary_pixels": 17807,
+      "masked_pixels": 14509,
+      "sensitive": 17,
+      "full": 17
+    }
+  },
+  "categories": {
+    "explicit": {
+      "person_name": {
+        "n": 16,
+        "zero": 16
+      },
+      "address": {
+        "n": 1,
+        "zero": 1
+      }
+    },
+    "field": {
+      "person_name": {
+        "n": 16,
+        "full": 14,
+        "zero": 2
+      },
+      "address": {
+        "n": 1,
+        "full": 1
+      }
+    },
+    "ner": {
+      "person_name": {
+        "n": 16,
+        "full": 16
+      },
+      "address": {
+        "n": 1,
+        "full": 1
+      }
+    },
+    "recall": {
+      "person_name": {
+        "n": 16,
+        "full": 16
+      },
+      "address": {
+        "n": 1,
+        "full": 1
+      }
+    },
+    "field_base": {
+      "person_name": {
+        "n": 16,
+        "full": 11,
+        "zero": 5
+      },
+      "address": {
+        "n": 1,
+        "full": 1
+      }
+    },
+    "ner_shape": {
+      "person_name": {
+        "n": 16,
+        "full": 16
+      },
+      "address": {
+        "n": 1,
+        "full": 1
+      }
+    },
+    "focused": {
+      "person_name": {
+        "n": 16,
+        "full": 15,
+        "zero": 1
+      },
+      "address": {
+        "n": 1,
+        "full": 1
+      }
+    },
+    "base017": {
+      "person_name": {
+        "n": 16,
+        "full": 14,
+        "zero": 2
+      },
+      "address": {
+        "n": 1,
+        "full": 1
+      }
+    },
+    "field_no030": {
+      "person_name": {
+        "n": 16,
+        "full": 11,
+        "zero": 5
+      },
+      "address": {
+        "n": 1,
+        "full": 1
+      }
+    },
+    "field_no045": {
+      "person_name": {
+        "n": 16,
+        "full": 11,
+        "zero": 5
+      },
+      "address": {
+        "n": 1,
+        "full": 1
+      }
+    },
+    "focused_ner": {
+      "person_name": {
+        "n": 16,
+        "full": 16
+      },
+      "address": {
+        "n": 1,
+        "full": 1
+      }
+    },
+    "scope_off": {
+      "person_name": {
+        "n": 16,
+        "full": 16
+      },
+      "address": {
+        "n": 1,
+        "full": 1
+      }
+    }
+  },
+  "upgrades": {
+    "explicit_to_field": {
+      "ordinary_added": 10,
+      "ordinary_heavier": 0,
+      "added_pixels": 9553,
+      "zero_to_full": 15
+    },
+    "recall_to_scope_off": {
+      "ordinary_added": 3,
+      "ordinary_heavier": 0,
+      "added_pixels": 1884
+    },
+    "ner_to_recall": {
+      "ordinary_added": 2,
+      "ordinary_heavier": 0,
+      "added_pixels": 3072
+    },
+    "base017_to_recall": {
+      "ordinary_added": 2,
+      "ordinary_heavier": 0,
+      "added_pixels": 3072,
+      "zero_to_full": 2
+    },
+    "field_base_to_field": {
+      "zero_to_full": 3
+    },
+    "field_to_ner": {
+      "zero_to_full": 2
+    },
+    "field_to_ner_shape": {
+      "zero_to_full": 2
+    },
+    "focused_to_focused_ner": {
+      "zero_to_full": 1
+    }
+  },
+  "gains": {
+    "explicit_to_field": {
+      "person_name": {
+        "zero_to_full": 14
+      },
+      "address": {
+        "zero_to_full": 1
+      }
+    },
+    "field_base_to_field": {
+      "person_name": {
+        "zero_to_full": 3
+      }
+    },
+    "field_to_ner": {
+      "person_name": {
+        "zero_to_full": 2
+      }
+    },
+    "field_to_ner_shape": {
+      "person_name": {
+        "zero_to_full": 2
+      }
+    },
+    "base017_to_recall": {
+      "person_name": {
+        "zero_to_full": 2
+      }
+    },
+    "focused_to_focused_ner": {
+      "person_name": {
+        "zero_to_full": 1
+      }
+    }
+  }
+}

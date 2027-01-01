@@ -1,0 +1,823 @@
+{
+  "audit": {
+    "pages": 63,
+    "ner_passes": 63,
+    "candidates_filtered": 68,
+    "polygons": 0,
+    "054_matching_pages": 63
+  },
+  "totals": {
+    "explicit": {
+      "candidates": 43,
+      "pages": 63,
+      "ordinary": 866,
+      "touched": 9,
+      "ordinary_pixels": 14368429,
+      "masked_pixels": 67275,
+      "sensitive": 112,
+      "zero": 67,
+      "full": 38,
+      "partial": 7
+    },
+    "field": {
+      "candidates": 139,
+      "pages": 63,
+      "ordinary": 866,
+      "touched": 98,
+      "ordinary_pixels": 14368429,
+      "masked_pixels": 1402310,
+      "sensitive": 112,
+      "full": 74,
+      "zero": 31,
+      "partial": 7
+    },
+    "ner": {
+      "candidates": 161,
+      "pages": 63,
+      "ordinary": 866,
+      "touched": 111,
+      "ordinary_pixels": 14368429,
+      "masked_pixels": 1501146,
+      "sensitive": 112,
+      "full": 89,
+      "zero": 16,
+      "partial": 7
+    },
+    "recall": {
+      "candidates": 261,
+      "pages": 63,
+      "ordinary": 866,
+      "touched": 209,
+      "ordinary_pixels": 14368429,
+      "masked_pixels": 2967154,
+      "sensitive": 112,
+      "full": 107,
+      "partial": 5
+    },
+    "field_base": {
+      "candidates": 138,
+      "pages": 63,
+      "ordinary": 866,
+      "touched": 98,
+      "ordinary_pixels": 14368429,
+      "masked_pixels": 1402310,
+      "sensitive": 112,
+      "full": 73,
+      "zero": 32,
+      "partial": 7
+    },
+    "ner_shape": {
+      "candidates": 155,
+      "pages": 63,
+      "ordinary": 866,
+      "touched": 100,
+      "ordinary_pixels": 14368429,
+      "masked_pixels": 1415482,
+      "sensitive": 112,
+      "full": 89,
+      "zero": 16,
+      "partial": 7
+    },
+    "focused": {
+      "candidates": 220,
+      "pages": 63,
+      "ordinary": 866,
+      "touched": 173,
+      "ordinary_pixels": 14368429,
+      "masked_pixels": 2658453,
+      "sensitive": 112,
+      "full": 103,
+      "partial": 6,
+      "zero": 3
+    },
+    "base017": {
+      "candidates": 85,
+      "pages": 63,
+      "ordinary": 866,
+      "touched": 40,
+      "ordinary_pixels": 14368429,
+      "masked_pixels": 291929,
+      "sensitive": 112,
+      "full": 72,
+      "zero": 32,
+      "partial": 8
+    },
+    "field_no030": {
+      "candidates": 123,
+      "pages": 63,
+      "ordinary": 866,
+      "touched": 91,
+      "ordinary_pixels": 14368429,
+      "masked_pixels": 1286833,
+      "sensitive": 112,
+      "full": 62,
+      "zero": 43,
+      "partial": 7
+    },
+    "field_no045": {
+      "candidates": 87,
+      "pages": 63,
+      "ordinary": 866,
+      "touched": 46,
+      "ordinary_pixels": 14368429,
+      "masked_pixels": 401046,
+      "sensitive": 112,
+      "full": 70,
+      "zero": 35,
+      "partial": 7
+    },
+    "focused_ner": {
+      "candidates": 231,
+      "pages": 63,
+      "ordinary": 866,
+      "touched": 181,
+      "ordinary_pixels": 14368429,
+      "masked_pixels": 2742527,
+      "sensitive": 112,
+      "full": 107,
+      "partial": 5
+    },
+    "scope_off": {
+      "candidates": 329,
+      "pages": 63,
+      "ordinary": 866,
+      "touched": 280,
+      "ordinary_pixels": 14368429,
+      "masked_pixels": 3400749,
+      "sensitive": 112,
+      "full": 107,
+      "partial": 5
+    }
+  },
+  "categories": {
+    "explicit": {
+      "person_name": {
+        "n": 26,
+        "zero": 26
+      },
+      "address": {
+        "n": 11,
+        "zero": 10,
+        "partial": 1
+      },
+      "phone": {
+        "n": 24,
+        "full": 20,
+        "zero": 3,
+        "partial": 1
+      },
+      "other_sensitive": {
+        "n": 17,
+        "zero": 15,
+        "partial": 1,
+        "full": 1
+      },
+      "email": {
+        "n": 15,
+        "full": 11,
+        "partial": 4
+      },
+      "id_number": {
+        "n": 11,
+        "zero": 7,
+        "full": 4
+      },
+      "student_id": {
+        "n": 6,
+        "zero": 6
+      },
+      "bank_account": {
+        "n": 2,
+        "full": 2
+      }
+    },
+    "field": {
+      "person_name": {
+        "n": 26,
+        "full": 10,
+        "zero": 16
+      },
+      "address": {
+        "n": 11,
+        "full": 10,
+        "zero": 1
+      },
+      "phone": {
+        "n": 24,
+        "full": 20,
+        "zero": 3,
+        "partial": 1
+      },
+      "other_sensitive": {
+        "n": 17,
+        "zero": 9,
+        "full": 7,
+        "partial": 1
+      },
+      "email": {
+        "n": 15,
+        "full": 11,
+        "partial": 4
+      },
+      "id_number": {
+        "n": 11,
+        "full": 8,
+        "zero": 2,
+        "partial": 1
+      },
+      "student_id": {
+        "n": 6,
+        "full": 6
+      },
+      "bank_account": {
+        "n": 2,
+        "full": 2
+      }
+    },
+    "ner": {
+      "person_name": {
+        "n": 26,
+        "full": 25,
+        "zero": 1
+      },
+      "address": {
+        "n": 11,
+        "full": 10,
+        "zero": 1
+      },
+      "phone": {
+        "n": 24,
+        "full": 20,
+        "zero": 3,
+        "partial": 1
+      },
+      "other_sensitive": {
+        "n": 17,
+        "zero": 9,
+        "full": 7,
+        "partial": 1
+      },
+      "email": {
+        "n": 15,
+        "full": 11,
+        "partial": 4
+      },
+      "id_number": {
+        "n": 11,
+        "full": 8,
+        "zero": 2,
+        "partial": 1
+      },
+      "student_id": {
+        "n": 6,
+        "full": 6
+      },
+      "bank_account": {
+        "n": 2,
+        "full": 2
+      }
+    },
+    "recall": {
+      "person_name": {
+        "n": 26,
+        "full": 26
+      },
+      "address": {
+        "n": 11,
+        "full": 11
+      },
+      "phone": {
+        "n": 24,
+        "full": 23,
+        "partial": 1
+      },
+      "other_sensitive": {
+        "n": 17,
+        "full": 17
+      },
+      "email": {
+        "n": 15,
+        "full": 11,
+        "partial": 4
+      },
+      "id_number": {
+        "n": 11,
+        "full": 11
+      },
+      "student_id": {
+        "n": 6,
+        "full": 6
+      },
+      "bank_account": {
+        "n": 2,
+        "full": 2
+      }
+    },
+    "field_base": {
+      "person_name": {
+        "n": 26,
+        "full": 9,
+        "zero": 17
+      },
+      "address": {
+        "n": 11,
+        "full": 10,
+        "zero": 1
+      },
+      "phone": {
+        "n": 24,
+        "full": 20,
+        "zero": 3,
+        "partial": 1
+      },
+      "other_sensitive": {
+        "n": 17,
+        "zero": 9,
+        "full": 7,
+        "partial": 1
+      },
+      "email": {
+        "n": 15,
+        "full": 11,
+        "partial": 4
+      },
+      "id_number": {
+        "n": 11,
+        "full": 8,
+        "zero": 2,
+        "partial": 1
+      },
+      "student_id": {
+        "n": 6,
+        "full": 6
+      },
+      "bank_account": {
+        "n": 2,
+        "full": 2
+      }
+    },
+    "ner_shape": {
+      "person_name": {
+        "n": 26,
+        "full": 25,
+        "zero": 1
+      },
+      "address": {
+        "n": 11,
+        "full": 10,
+        "zero": 1
+      },
+      "phone": {
+        "n": 24,
+        "full": 20,
+        "zero": 3,
+        "partial": 1
+      },
+      "other_sensitive": {
+        "n": 17,
+        "zero": 9,
+        "full": 7,
+        "partial": 1
+      },
+      "email": {
+        "n": 15,
+        "full": 11,
+        "partial": 4
+      },
+      "id_number": {
+        "n": 11,
+        "full": 8,
+        "zero": 2,
+        "partial": 1
+      },
+      "student_id": {
+        "n": 6,
+        "full": 6
+      },
+      "bank_account": {
+        "n": 2,
+        "full": 2
+      }
+    },
+    "focused": {
+      "person_name": {
+        "n": 26,
+        "full": 22,
+        "partial": 1,
+        "zero": 3
+      },
+      "address": {
+        "n": 11,
+        "full": 11
+      },
+      "phone": {
+        "n": 24,
+        "full": 23,
+        "partial": 1
+      },
+      "other_sensitive": {
+        "n": 17,
+        "full": 17
+      },
+      "email": {
+        "n": 15,
+        "full": 11,
+        "partial": 4
+      },
+      "id_number": {
+        "n": 11,
+        "full": 11
+      },
+      "student_id": {
+        "n": 6,
+        "full": 6
+      },
+      "bank_account": {
+        "n": 2,
+        "full": 2
+      }
+    },
+    "base017": {
+      "person_name": {
+        "n": 26,
+        "full": 22,
+        "partial": 1,
+        "zero": 3
+      },
+      "address": {
+        "n": 11,
+        "full": 9,
+        "zero": 2
+      },
+      "phone": {
+        "n": 24,
+        "full": 20,
+        "zero": 3,
+        "partial": 1
+      },
+      "other_sensitive": {
+        "n": 17,
+        "zero": 13,
+        "partial": 2,
+        "full": 2
+      },
+      "email": {
+        "n": 15,
+        "full": 11,
+        "partial": 4
+      },
+      "id_number": {
+        "n": 11,
+        "full": 6,
+        "zero": 5
+      },
+      "student_id": {
+        "n": 6,
+        "zero": 6
+      },
+      "bank_account": {
+        "n": 2,
+        "full": 2
+      }
+    },
+    "field_no030": {
+      "person_name": {
+        "n": 26,
+        "full": 9,
+        "zero": 17
+      },
+      "address": {
+        "n": 11,
+        "full": 10,
+        "zero": 1
+      },
+      "phone": {
+        "n": 24,
+        "full": 20,
+        "zero": 3,
+        "partial": 1
+      },
+      "other_sensitive": {
+        "n": 17,
+        "zero": 12,
+        "full": 3,
+        "partial": 2
+      },
+      "email": {
+        "n": 15,
+        "full": 11,
+        "partial": 4
+      },
+      "id_number": {
+        "n": 11,
+        "full": 7,
+        "zero": 4
+      },
+      "student_id": {
+        "n": 6,
+        "zero": 6
+      },
+      "bank_account": {
+        "n": 2,
+        "full": 2
+      }
+    },
+    "field_no045": {
+      "person_name": {
+        "n": 26,
+        "full": 9,
+        "zero": 17
+      },
+      "address": {
+        "n": 11,
+        "full": 9,
+        "zero": 2
+      },
+      "phone": {
+        "n": 24,
+        "full": 20,
+        "zero": 3,
+        "partial": 1
+      },
+      "other_sensitive": {
+        "n": 17,
+        "zero": 10,
+        "partial": 1,
+        "full": 6
+      },
+      "email": {
+        "n": 15,
+        "full": 11,
+        "partial": 4
+      },
+      "id_number": {
+        "n": 11,
+        "full": 7,
+        "zero": 3,
+        "partial": 1
+      },
+      "student_id": {
+        "n": 6,
+        "full": 6
+      },
+      "bank_account": {
+        "n": 2,
+        "full": 2
+      }
+    },
+    "focused_ner": {
+      "person_name": {
+        "n": 26,
+        "full": 26
+      },
+      "address": {
+        "n": 11,
+        "full": 11
+      },
+      "phone": {
+        "n": 24,
+        "full": 23,
+        "partial": 1
+      },
+      "other_sensitive": {
+        "n": 17,
+        "full": 17
+      },
+      "email": {
+        "n": 15,
+        "full": 11,
+        "partial": 4
+      },
+      "id_number": {
+        "n": 11,
+        "full": 11
+      },
+      "student_id": {
+        "n": 6,
+        "full": 6
+      },
+      "bank_account": {
+        "n": 2,
+        "full": 2
+      }
+    },
+    "scope_off": {
+      "person_name": {
+        "n": 26,
+        "full": 26
+      },
+      "address": {
+        "n": 11,
+        "full": 11
+      },
+      "phone": {
+        "n": 24,
+        "full": 23,
+        "partial": 1
+      },
+      "other_sensitive": {
+        "n": 17,
+        "full": 17
+      },
+      "email": {
+        "n": 15,
+        "full": 11,
+        "partial": 4
+      },
+      "id_number": {
+        "n": 11,
+        "full": 11
+      },
+      "student_id": {
+        "n": 6,
+        "full": 6
+      },
+      "bank_account": {
+        "n": 2,
+        "full": 2
+      }
+    }
+  },
+  "upgrades": {
+    "field_to_ner": {
+      "ordinary_added": 13,
+      "ordinary_heavier": 0,
+      "added_pixels": 98836,
+      "zero_to_full": 15
+    },
+    "ner_shape_to_ner": {
+      "ordinary_added": 11,
+      "ordinary_heavier": 0,
+      "added_pixels": 85664
+    },
+    "focused_to_focused_ner": {
+      "ordinary_added": 8,
+      "ordinary_heavier": 2,
+      "added_pixels": 84074,
+      "partial_to_full": 1,
+      "zero_to_full": 3
+    },
+    "base017_to_recall": {
+      "ordinary_added": 169,
+      "ordinary_heavier": 8,
+      "added_pixels": 2675225,
+      "zero_to_full": 32,
+      "partial_to_full": 3
+    },
+    "explicit_to_field": {
+      "zero_to_full": 34,
+      "ordinary_added": 89,
+      "ordinary_heavier": 0,
+      "added_pixels": 1335035,
+      "zero_to_partial": 2,
+      "partial_to_full": 2
+    },
+    "ner_to_recall": {
+      "ordinary_added": 98,
+      "ordinary_heavier": 9,
+      "added_pixels": 1466008,
+      "zero_to_full": 16,
+      "partial_to_full": 2
+    },
+    "field_no045_to_field_base": {
+      "ordinary_added": 52,
+      "ordinary_heavier": 3,
+      "added_pixels": 1001264,
+      "zero_to_full": 2,
+      "partial_to_full": 1,
+      "zero_to_partial": 1
+    },
+    "recall_to_scope_off": {
+      "ordinary_added": 71,
+      "ordinary_heavier": 7,
+      "added_pixels": 433595
+    },
+    "field_to_ner_shape": {
+      "zero_to_full": 15,
+      "ordinary_added": 2,
+      "ordinary_heavier": 0,
+      "added_pixels": 13172
+    },
+    "field_no030_to_field_base": {
+      "ordinary_added": 7,
+      "ordinary_heavier": 0,
+      "added_pixels": 115477,
+      "zero_to_partial": 1,
+      "zero_to_full": 10,
+      "partial_to_full": 1
+    },
+    "field_base_to_field": {
+      "zero_to_full": 1
+    }
+  },
+  "gains": {
+    "explicit_to_field": {
+      "person_name": {
+        "zero_to_full": 10
+      },
+      "address": {
+        "zero_to_full": 9,
+        "partial_to_full": 1
+      },
+      "other_sensitive": {
+        "zero_to_full": 5,
+        "zero_to_partial": 1,
+        "partial_to_full": 1
+      },
+      "id_number": {
+        "zero_to_full": 4,
+        "zero_to_partial": 1
+      },
+      "student_id": {
+        "zero_to_full": 6
+      }
+    },
+    "base017_to_recall": {
+      "address": {
+        "zero_to_full": 2
+      },
+      "other_sensitive": {
+        "zero_to_full": 13,
+        "partial_to_full": 2
+      },
+      "phone": {
+        "zero_to_full": 3
+      },
+      "id_number": {
+        "zero_to_full": 5
+      },
+      "person_name": {
+        "partial_to_full": 1,
+        "zero_to_full": 3
+      },
+      "student_id": {
+        "zero_to_full": 6
+      }
+    },
+    "field_no045_to_field_base": {
+      "address": {
+        "zero_to_full": 1
+      },
+      "other_sensitive": {
+        "partial_to_full": 1,
+        "zero_to_partial": 1
+      },
+      "id_number": {
+        "zero_to_full": 1
+      }
+    },
+    "ner_to_recall": {
+      "other_sensitive": {
+        "zero_to_full": 9,
+        "partial_to_full": 1
+      },
+      "phone": {
+        "zero_to_full": 3
+      },
+      "person_name": {
+        "zero_to_full": 1
+      },
+      "address": {
+        "zero_to_full": 1
+      },
+      "id_number": {
+        "zero_to_full": 2,
+        "partial_to_full": 1
+      }
+    },
+    "field_to_ner": {
+      "person_name": {
+        "zero_to_full": 15
+      }
+    },
+    "field_to_ner_shape": {
+      "person_name": {
+        "zero_to_full": 15
+      }
+    },
+    "field_base_to_field": {
+      "person_name": {
+        "zero_to_full": 1
+      }
+    },
+    "focused_to_focused_ner": {
+      "person_name": {
+        "partial_to_full": 1,
+        "zero_to_full": 3
+      }
+    },
+    "field_no030_to_field_base": {
+      "id_number": {
+        "zero_to_partial": 1,
+        "zero_to_full": 1
+      },
+      "student_id": {
+        "zero_to_full": 6
+      },
+      "other_sensitive": {
+        "zero_to_full": 3,
+        "partial_to_full": 1
+      }
+    }
+  }
+}

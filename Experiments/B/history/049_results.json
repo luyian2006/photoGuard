@@ -1,0 +1,54 @@
+{
+  "forms": {
+    "D045": {
+      "pages": 28,
+      "picks": 241,
+      "ordinary": 386,
+      "hit": 83,
+      "label": 66,
+      "n": 174,
+      "full": 174
+    },
+    "D049": {
+      "pages": 28,
+      "picks": 240,
+      "ordinary": 386,
+      "hit": 82,
+      "label": 65,
+      "n": 174,
+      "full": 174
+    }
+  },
+  "history": {
+    "scores": {
+      "D045": {
+        "picks": 329,
+        "ordinary": 866,
+        "touched": 294,
+        "n": 112,
+        "full": 107,
+        "zero": 0,
+        "names": 26,
+        "names_full": 26,
+        "corrected_touched": 8
+      },
+      "D049": {
+        "picks": 261,
+        "ordinary": 866,
+        "touched": 221,
+        "n": 112,
+        "full": 107,
+        "zero": 0,
+        "names": 26,
+        "names_full": 26,
+        "corrected_touched": 6
+      }
+    },
+    "paired": {
+      "restored": 73,
+      "added": 0,
+      "lost_full": 0,
+      "new_zero": 0
+    }
+  }
+}

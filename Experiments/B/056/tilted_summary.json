@@ -1,0 +1,158 @@
+{
+  "audit": {
+    "pages": 1,
+    "ner_passes": 1,
+    "candidates_filtered": 0,
+    "polygons": 1
+  },
+  "totals": {
+    "explicit": {
+      "candidates": 1,
+      "pages": 1,
+      "sensitive": 1,
+      "full": 1
+    },
+    "field": {
+      "candidates": 1,
+      "pages": 1,
+      "sensitive": 1,
+      "full": 1
+    },
+    "ner": {
+      "candidates": 1,
+      "pages": 1,
+      "sensitive": 1,
+      "full": 1
+    },
+    "recall": {
+      "candidates": 1,
+      "pages": 1,
+      "sensitive": 1,
+      "full": 1
+    },
+    "field_base": {
+      "candidates": 1,
+      "pages": 1,
+      "sensitive": 1,
+      "full": 1
+    },
+    "ner_shape": {
+      "candidates": 1,
+      "pages": 1,
+      "sensitive": 1,
+      "full": 1
+    },
+    "focused": {
+      "candidates": 1,
+      "pages": 1,
+      "sensitive": 1,
+      "full": 1
+    },
+    "base017": {
+      "candidates": 1,
+      "pages": 1,
+      "sensitive": 1,
+      "full": 1
+    },
+    "field_no030": {
+      "candidates": 1,
+      "pages": 1,
+      "sensitive": 1,
+      "full": 1
+    },
+    "field_no045": {
+      "candidates": 1,
+      "pages": 1,
+      "sensitive": 1,
+      "full": 1
+    },
+    "focused_ner": {
+      "candidates": 1,
+      "pages": 1,
+      "sensitive": 1,
+      "full": 1
+    },
+    "scope_off": {
+      "candidates": 1,
+      "pages": 1,
+      "sensitive": 1,
+      "full": 1
+    }
+  },
+  "categories": {
+    "explicit": {
+      "email": {
+        "n": 1,
+        "full": 1
+      }
+    },
+    "field": {
+      "email": {
+        "n": 1,
+        "full": 1
+      }
+    },
+    "ner": {
+      "email": {
+        "n": 1,
+        "full": 1
+      }
+    },
+    "recall": {
+      "email": {
+        "n": 1,
+        "full": 1
+      }
+    },
+    "field_base": {
+      "email": {
+        "n": 1,
+        "full": 1
+      }
+    },
+    "ner_shape": {
+      "email": {
+        "n": 1,
+        "full": 1
+      }
+    },
+    "focused": {
+      "email": {
+        "n": 1,
+        "full": 1
+      }
+    },
+    "base017": {
+      "email": {
+        "n": 1,
+        "full": 1
+      }
+    },
+    "field_no030": {
+      "email": {
+        "n": 1,
+        "full": 1
+      }
+    },
+    "field_no045": {
+      "email": {
+        "n": 1,
+        "full": 1
+      }
+    },
+    "focused_ner": {
+      "email": {
+        "n": 1,
+        "full": 1
+      }
+    },
+    "scope_off": {
+      "email": {
+        "n": 1,
+        "full": 1
+      }
+    }
+  },
+  "upgrades": {},
+  "gains": {}
+}

@@ -1,0 +1,763 @@
+{
+  "same": 180,
+  "stats": {
+    "A": {
+      "pages": 177,
+      "picks": 711,
+      "blank_hit": 0,
+      "n": 257,
+      "full": 188,
+      "half": 191,
+      "zero": 64,
+      "partial": 5,
+      "area": 1682144,
+      "covered": 1411465,
+      "keep": 420,
+      "hit": 184,
+      "keep_full": 137,
+      "keep_half": 156,
+      "keep_area": 2036700,
+      "masked": 628081,
+      "positive": 123,
+      "complete": 62,
+      "has_zero": 56,
+      "any_precision": 0.5119363395225465,
+      "any_recall": 0.7509727626459144,
+      "any_F2": 0.6868327402135231,
+      "any_J": 0.3128775245506763,
+      "half_precision": 0.5504322766570605,
+      "half_recall": 0.7431906614785992,
+      "half_F2": 0.6945454545454546,
+      "half_J": 0.3717620900500278,
+      "full_precision": 0.5784615384615385,
+      "full_recall": 0.7315175097276264,
+      "full_F2": 0.6947524020694752,
+      "full_J": 0.4053270335371502
+    },
+    "B": {
+      "pages": 177,
+      "picks": 843,
+      "blank_hit": 1,
+      "n": 257,
+      "full": 240,
+      "half": 244,
+      "zero": 12,
+      "partial": 5,
+      "area": 1682144,
+      "covered": 1581761,
+      "keep": 420,
+      "hit": 232,
+      "keep_full": 182,
+      "keep_half": 205,
+      "keep_area": 2036700,
+      "masked": 832841,
+      "positive": 123,
+      "complete": 106,
+      "has_zero": 12,
+      "any_precision": 0.5136268343815513,
+      "any_recall": 0.953307392996109,
+      "any_F2": 0.813953488372093,
+      "any_J": 0.4009264406151566,
+      "half_precision": 0.5434298440979956,
+      "half_recall": 0.9494163424124513,
+      "half_F2": 0.8259986459038592,
+      "half_J": 0.46132110431721324,
+      "full_precision": 0.5687203791469194,
+      "full_recall": 0.933852140077821,
+      "full_F2": 0.8275862068965517,
+      "full_J": 0.5005188067444877
+    },
+    "C": {
+      "pages": 177,
+      "picks": 847,
+      "blank_hit": 1,
+      "n": 257,
+      "full": 240,
+      "half": 244,
+      "zero": 12,
+      "partial": 5,
+      "area": 1682144,
+      "covered": 1581761,
+      "keep": 420,
+      "hit": 232,
+      "keep_full": 182,
+      "keep_half": 205,
+      "keep_area": 2036700,
+      "masked": 832841,
+      "positive": 123,
+      "complete": 106,
+      "has_zero": 12,
+      "any_precision": 0.5136268343815513,
+      "any_recall": 0.953307392996109,
+      "any_F2": 0.813953488372093,
+      "any_J": 0.4009264406151566,
+      "half_precision": 0.5434298440979956,
+      "half_recall": 0.9494163424124513,
+      "half_F2": 0.8259986459038592,
+      "half_J": 0.46132110431721324,
+      "full_precision": 0.5687203791469194,
+      "full_recall": 0.933852140077821,
+      "full_F2": 0.8275862068965517,
+      "full_J": 0.5005188067444877
+    },
+    "D": {
+      "pages": 177,
+      "picks": 870,
+      "blank_hit": 1,
+      "n": 257,
+      "full": 241,
+      "half": 245,
+      "zero": 11,
+      "partial": 5,
+      "area": 1682144,
+      "covered": 1588493,
+      "keep": 420,
+      "hit": 234,
+      "keep_full": 186,
+      "keep_half": 208,
+      "keep_area": 2036700,
+      "masked": 854398,
+      "positive": 123,
+      "complete": 107,
+      "has_zero": 11,
+      "any_precision": 0.5125,
+      "any_recall": 0.9571984435797666,
+      "any_F2": 0.8156498673740054,
+      "any_J": 0.4000555864369094,
+      "half_precision": 0.5408388520971302,
+      "half_recall": 0.953307392996109,
+      "half_F2": 0.8271438217420661,
+      "half_J": 0.45806929775801375,
+      "full_precision": 0.5644028103044496,
+      "full_recall": 0.9377431906614786,
+      "full_F2": 0.8281786941580757,
+      "full_J": 0.49488604780433576
+    },
+    "E": {
+      "pages": 177,
+      "picks": 1443,
+      "blank_hit": 6,
+      "n": 257,
+      "full": 246,
+      "half": 249,
+      "zero": 5,
+      "partial": 6,
+      "area": 1682144,
+      "covered": 1615463,
+      "keep": 420,
+      "hit": 361,
+      "keep_full": 317,
+      "keep_half": 343,
+      "keep_area": 2036700,
+      "masked": 1449396,
+      "positive": 123,
+      "complete": 112,
+      "has_zero": 5,
+      "any_precision": 0.4110929853181077,
+      "any_recall": 0.980544747081712,
+      "any_F2": 0.7678244972577697,
+      "any_J": 0.12102093755790244,
+      "half_precision": 0.4206081081081081,
+      "half_recall": 0.9688715953307393,
+      "half_F2": 0.7685185185185185,
+      "half_J": 0.15220492866407265,
+      "full_precision": 0.4369449378330373,
+      "full_recall": 0.9571984435797666,
+      "full_F2": 0.7730986800754243,
+      "full_J": 0.20243653881786183
+    },
+    "A/person_name": {
+      "n": 124,
+      "full": 67,
+      "half": 67,
+      "zero": 56,
+      "partial": 1,
+      "area": 472994,
+      "covered": 286898
+    },
+    "A/en/person_name": {
+      "n": 76,
+      "full": 44,
+      "half": 44,
+      "zero": 31,
+      "partial": 1,
+      "area": 321232,
+      "covered": 201151
+    },
+    "A/address": {
+      "n": 53,
+      "full": 51,
+      "half": 52,
+      "zero": 1,
+      "partial": 1,
+      "area": 551442,
+      "covered": 521611
+    },
+    "A/en/address": {
+      "n": 36,
+      "full": 34,
+      "half": 35,
+      "zero": 1,
+      "partial": 1,
+      "area": 373989,
+      "covered": 344158
+    },
+    "A/id_number": {
+      "n": 80,
+      "full": 70,
+      "half": 72,
+      "zero": 7,
+      "partial": 3,
+      "area": 657708,
+      "covered": 602956
+    },
+    "A/en/id_number": {
+      "n": 41,
+      "full": 38,
+      "half": 39,
+      "zero": 2,
+      "partial": 1,
+      "area": 284082,
+      "covered": 259605
+    },
+    "B/person_name": {
+      "n": 124,
+      "full": 117,
+      "half": 118,
+      "zero": 6,
+      "partial": 1,
+      "area": 472994,
+      "covered": 448419
+    },
+    "B/en/person_name": {
+      "n": 76,
+      "full": 73,
+      "half": 74,
+      "zero": 2,
+      "partial": 1,
+      "area": 321232,
+      "covered": 309583
+    },
+    "B/address": {
+      "n": 53,
+      "full": 52,
+      "half": 53,
+      "zero": 0,
+      "partial": 1,
+      "area": 551442,
+      "covered": 526384
+    },
+    "B/en/address": {
+      "n": 36,
+      "full": 35,
+      "half": 36,
+      "zero": 0,
+      "partial": 1,
+      "area": 373989,
+      "covered": 348931
+    },
+    "B/id_number": {
+      "n": 80,
+      "full": 71,
+      "half": 73,
+      "zero": 6,
+      "partial": 3,
+      "area": 657708,
+      "covered": 606958
+    },
+    "B/en/id_number": {
+      "n": 41,
+      "full": 38,
+      "half": 39,
+      "zero": 2,
+      "partial": 1,
+      "area": 284082,
+      "covered": 259605
+    },
+    "C/person_name": {
+      "n": 124,
+      "full": 117,
+      "half": 118,
+      "zero": 6,
+      "partial": 1,
+      "area": 472994,
+      "covered": 448419
+    },
+    "C/en/person_name": {
+      "n": 76,
+      "full": 73,
+      "half": 74,
+      "zero": 2,
+      "partial": 1,
+      "area": 321232,
+      "covered": 309583
+    },
+    "C/address": {
+      "n": 53,
+      "full": 52,
+      "half": 53,
+      "zero": 0,
+      "partial": 1,
+      "area": 551442,
+      "covered": 526384
+    },
+    "C/en/address": {
+      "n": 36,
+      "full": 35,
+      "half": 36,
+      "zero": 0,
+      "partial": 1,
+      "area": 373989,
+      "covered": 348931
+    },
+    "C/id_number": {
+      "n": 80,
+      "full": 71,
+      "half": 73,
+      "zero": 6,
+      "partial": 3,
+      "area": 657708,
+      "covered": 606958
+    },
+    "C/en/id_number": {
+      "n": 41,
+      "full": 38,
+      "half": 39,
+      "zero": 2,
+      "partial": 1,
+      "area": 284082,
+      "covered": 259605
+    },
+    "D/person_name": {
+      "n": 124,
+      "full": 118,
+      "half": 119,
+      "zero": 5,
+      "partial": 1,
+      "area": 472994,
+      "covered": 455151
+    },
+    "D/en/person_name": {
+      "n": 76,
+      "full": 74,
+      "half": 75,
+      "zero": 1,
+      "partial": 1,
+      "area": 321232,
+      "covered": 316315
+    },
+    "D/address": {
+      "n": 53,
+      "full": 52,
+      "half": 53,
+      "zero": 0,
+      "partial": 1,
+      "area": 551442,
+      "covered": 526384
+    },
+    "D/en/address": {
+      "n": 36,
+      "full": 35,
+      "half": 36,
+      "zero": 0,
+      "partial": 1,
+      "area": 373989,
+      "covered": 348931
+    },
+    "D/id_number": {
+      "n": 80,
+      "full": 71,
+      "half": 73,
+      "zero": 6,
+      "partial": 3,
+      "area": 657708,
+      "covered": 606958
+    },
+    "D/en/id_number": {
+      "n": 41,
+      "full": 38,
+      "half": 39,
+      "zero": 2,
+      "partial": 1,
+      "area": 284082,
+      "covered": 259605
+    },
+    "E/person_name": {
+      "n": 124,
+      "full": 123,
+      "half": 123,
+      "zero": 1,
+      "partial": 0,
+      "area": 472994,
+      "covered": 470545
+    },
+    "E/en/person_name": {
+      "n": 76,
+      "full": 76,
+      "half": 76,
+      "zero": 0,
+      "partial": 0,
+      "area": 321232,
+      "covered": 321232
+    },
+    "E/address": {
+      "n": 53,
+      "full": 52,
+      "half": 53,
+      "zero": 0,
+      "partial": 1,
+      "area": 551442,
+      "covered": 526384
+    },
+    "E/en/address": {
+      "n": 36,
+      "full": 35,
+      "half": 36,
+      "zero": 0,
+      "partial": 1,
+      "area": 373989,
+      "covered": 348931
+    },
+    "E/id_number": {
+      "n": 80,
+      "full": 71,
+      "half": 73,
+      "zero": 4,
+      "partial": 5,
+      "area": 657708,
+      "covered": 618534
+    },
+    "E/en/id_number": {
+      "n": 41,
+      "full": 38,
+      "half": 39,
+      "zero": 0,
+      "partial": 3,
+      "area": 284082,
+      "covered": 270385
+    },
+    "A/mixed/id_number": {
+      "n": 15,
+      "full": 13,
+      "half": 13,
+      "zero": 2,
+      "partial": 0,
+      "area": 100914,
+      "covered": 92772
+    },
+    "A/mixed/person_name": {
+      "n": 19,
+      "full": 5,
+      "half": 5,
+      "zero": 14,
+      "partial": 0,
+      "area": 50307,
+      "covered": 13878
+    },
+    "A/mixed/address": {
+      "n": 7,
+      "full": 7,
+      "half": 7,
+      "zero": 0,
+      "partial": 0,
+      "area": 71110,
+      "covered": 71110
+    },
+    "B/mixed/id_number": {
+      "n": 15,
+      "full": 14,
+      "half": 14,
+      "zero": 1,
+      "partial": 0,
+      "area": 100914,
+      "covered": 96774
+    },
+    "B/mixed/person_name": {
+      "n": 19,
+      "full": 18,
+      "half": 18,
+      "zero": 1,
+      "partial": 0,
+      "area": 50307,
+      "covered": 48515
+    },
+    "B/mixed/address": {
+      "n": 7,
+      "full": 7,
+      "half": 7,
+      "zero": 0,
+      "partial": 0,
+      "area": 71110,
+      "covered": 71110
+    },
+    "C/mixed/id_number": {
+      "n": 15,
+      "full": 14,
+      "half": 14,
+      "zero": 1,
+      "partial": 0,
+      "area": 100914,
+      "covered": 96774
+    },
+    "C/mixed/person_name": {
+      "n": 19,
+      "full": 18,
+      "half": 18,
+      "zero": 1,
+      "partial": 0,
+      "area": 50307,
+      "covered": 48515
+    },
+    "C/mixed/address": {
+      "n": 7,
+      "full": 7,
+      "half": 7,
+      "zero": 0,
+      "partial": 0,
+      "area": 71110,
+      "covered": 71110
+    },
+    "D/mixed/id_number": {
+      "n": 15,
+      "full": 14,
+      "half": 14,
+      "zero": 1,
+      "partial": 0,
+      "area": 100914,
+      "covered": 96774
+    },
+    "D/mixed/person_name": {
+      "n": 19,
+      "full": 18,
+      "half": 18,
+      "zero": 1,
+      "partial": 0,
+      "area": 50307,
+      "covered": 48515
+    },
+    "D/mixed/address": {
+      "n": 7,
+      "full": 7,
+      "half": 7,
+      "zero": 0,
+      "partial": 0,
+      "area": 71110,
+      "covered": 71110
+    },
+    "E/mixed/id_number": {
+      "n": 15,
+      "full": 14,
+      "half": 14,
+      "zero": 1,
+      "partial": 0,
+      "area": 100914,
+      "covered": 96774
+    },
+    "E/mixed/person_name": {
+      "n": 19,
+      "full": 19,
+      "half": 19,
+      "zero": 0,
+      "partial": 0,
+      "area": 50307,
+      "covered": 50307
+    },
+    "E/mixed/address": {
+      "n": 7,
+      "full": 7,
+      "half": 7,
+      "zero": 0,
+      "partial": 0,
+      "area": 71110,
+      "covered": 71110
+    },
+    "A/zh/person_name": {
+      "n": 29,
+      "full": 18,
+      "half": 18,
+      "zero": 11,
+      "partial": 0,
+      "area": 101455,
+      "covered": 71869
+    },
+    "A/zh/id_number": {
+      "n": 24,
+      "full": 19,
+      "half": 20,
+      "zero": 3,
+      "partial": 2,
+      "area": 272712,
+      "covered": 250579
+    },
+    "B/zh/person_name": {
+      "n": 29,
+      "full": 26,
+      "half": 26,
+      "zero": 3,
+      "partial": 0,
+      "area": 101455,
+      "covered": 90321
+    },
+    "B/zh/id_number": {
+      "n": 24,
+      "full": 19,
+      "half": 20,
+      "zero": 3,
+      "partial": 2,
+      "area": 272712,
+      "covered": 250579
+    },
+    "C/zh/person_name": {
+      "n": 29,
+      "full": 26,
+      "half": 26,
+      "zero": 3,
+      "partial": 0,
+      "area": 101455,
+      "covered": 90321
+    },
+    "C/zh/id_number": {
+      "n": 24,
+      "full": 19,
+      "half": 20,
+      "zero": 3,
+      "partial": 2,
+      "area": 272712,
+      "covered": 250579
+    },
+    "D/zh/person_name": {
+      "n": 29,
+      "full": 26,
+      "half": 26,
+      "zero": 3,
+      "partial": 0,
+      "area": 101455,
+      "covered": 90321
+    },
+    "D/zh/id_number": {
+      "n": 24,
+      "full": 19,
+      "half": 20,
+      "zero": 3,
+      "partial": 2,
+      "area": 272712,
+      "covered": 250579
+    },
+    "E/zh/person_name": {
+      "n": 29,
+      "full": 28,
+      "half": 28,
+      "zero": 1,
+      "partial": 0,
+      "area": 101455,
+      "covered": 99006
+    },
+    "E/zh/id_number": {
+      "n": 24,
+      "full": 19,
+      "half": 20,
+      "zero": 3,
+      "partial": 2,
+      "area": 272712,
+      "covered": 251375
+    },
+    "A/zh/address": {
+      "n": 10,
+      "full": 10,
+      "half": 10,
+      "zero": 0,
+      "partial": 0,
+      "area": 106343,
+      "covered": 106343
+    },
+    "B/zh/address": {
+      "n": 10,
+      "full": 10,
+      "half": 10,
+      "zero": 0,
+      "partial": 0,
+      "area": 106343,
+      "covered": 106343
+    },
+    "C/zh/address": {
+      "n": 10,
+      "full": 10,
+      "half": 10,
+      "zero": 0,
+      "partial": 0,
+      "area": 106343,
+      "covered": 106343
+    },
+    "D/zh/address": {
+      "n": 10,
+      "full": 10,
+      "half": 10,
+      "zero": 0,
+      "partial": 0,
+      "area": 106343,
+      "covered": 106343
+    },
+    "E/zh/address": {
+      "n": 10,
+      "full": 10,
+      "half": 10,
+      "zero": 0,
+      "partial": 0,
+      "area": 106343,
+      "covered": 106343
+    }
+  },
+  "paired": {
+    "AB": {
+      "22": 188,
+      "02": 51,
+      "12": 1,
+      "11": 4,
+      "00": 12,
+      "01": 1
+    },
+    "BC": {
+      "22": 240,
+      "11": 5,
+      "00": 12
+    },
+    "CD": {
+      "22": 240,
+      "11": 5,
+      "00": 11,
+      "02": 1
+    },
+    "DE": {
+      "22": 241,
+      "11": 4,
+      "02": 4,
+      "01": 2,
+      "00": 5,
+      "12": 1
+    },
+    "AE": {
+      "22": 188,
+      "02": 57,
+      "12": 1,
+      "11": 4,
+      "01": 2,
+      "00": 5
+    },
+    "BE": {
+      "22": 240,
+      "11": 4,
+      "02": 5,
+      "01": 2,
+      "00": 5,
+      "12": 1
+    },
+    "CE": {
+      "22": 240,
+      "11": 4,
+      "02": 5,
+      "01": 2,
+      "00": 5,
+      "12": 1
+    }
+  }
+}
