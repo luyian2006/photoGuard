@@ -1,0 +1,14 @@
+{'status': 'ok', 'text_profile': 'D049', 'ocr_backend': 'pending'}
+I068 12.52 mkldnn ready 2 2
+P098 1.48 mkldnn ready 5 5
+C074 6.21 mkldnn ready 1 1
+N036 0.46 mkldnn ready 2 2
+F142 21.16 mkldnn ready 15 15
+M018 11.95 mkldnn ready 2 2
+E094 21.78 mkldnn ready 9 9
+S016 4.94 mkldnn ready 19 19
+R069 2.74 mkldnn ready 5 5
+W079 1.11 mkldnn ready 2 2
+I068 0.89 mkldnn ready 2 2
+F142 9.88 mkldnn ready 15 15
+ok
