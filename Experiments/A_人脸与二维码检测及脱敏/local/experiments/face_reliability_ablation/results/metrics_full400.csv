@@ -1,0 +1,5 @@
+﻿group,scope,status,images,expected_images,targets,tp,fp,fn,precision,recall,f1,small_targets,small_tp,small_fn,small_recall,medium_targets,medium_tp,medium_fn,medium_recall,large_targets,large_tp,large_fn,large_recall,fp_per_image,negative_images,negative_images_with_fp,negative_false_alarm_rate,mean_gt_coverage,coverage_ge95_targets,coverage_ge95_ratio,fn_reduced_vs_A0,fp_added_vs_A0,newly_matched_gt,lost_previously_matched_gt,available_trace_images
+A0,full400,COMPLETE,400,400,632,235,120,397,0.6619718309859155,0.37183544303797467,0.47619047619047616,283,22,261,0.07773851590106007,276,167,109,0.605072463768116,73,46,27,0.6301369863013698,0.3,222,24,0.10810810810810811,0.49346372748522277,293,0.46360759493670883,0,0,0,0,
+A1,full400,UNAVAILABLE_missing_prefilter_cache,,400,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2
+A2,full400,UNAVAILABLE_missing_prefilter_cache,,400,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2
+A3,full400,UNAVAILABLE_missing_prefilter_cache,,400,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2

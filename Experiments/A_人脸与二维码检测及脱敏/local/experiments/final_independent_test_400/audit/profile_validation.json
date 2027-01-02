@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "definition": "No detected overlap with project training/validation; disclose historical development exposure separately",
+  "face": {
+    "images": 400,
+    "targets": 632,
+    "positive_images": 178,
+    "negative_images": 222,
+    "small_targets": 283,
+    "scenes": {
+      "distractor": 222,
+      "snow": 41,
+      "rain": 37,
+      "haze": 27,
+      "illumination": 36,
+      "focus": 13,
+      "motion": 18,
+      "lens": 6
+    },
+    "scales": {
+      "medium": 276,
+      "small": 283,
+      "large": 73
+    },
+    "single_code_images": 64,
+    "multi_code_images": 114
+  },
+  "qr": {
+    "images": 400,
+    "targets": 913,
+    "positive_images": 400,
+    "negative_images": 0,
+    "small_targets": 0,
+    "scenes": {
+      "nominal": 48,
+      "perspective": 26,
+      "rotations": 33,
+      "glare": 37,
+      "bright_spots": 24,
+      "brightness": 21,
+      "lots": 5,
+      "shadows": 10,
+      "curved": 37,
+      "pathological": 17,
+      "monitor": 13,
+      "damaged": 28,
+      "close": 30,
+      "blurred": 34,
+      "noncompliant": 12,
+      "high_version": 25
+    },
+    "scales": {
+      "medium": 60,
+      "large": 853
+    },
+    "single_code_images": 270,
+    "multi_code_images": 130
+  },
+  "qr_trainval_overlap_candidates": [],
+  "zvz_reference_images": 921,
+  "actual_materialized_trainval_files": 1861,
+  "imported_records_preserved": 97,
+  "known_development_exposure_disclosed": true,
+  "inference_parameters_unchanged": true,
+  "models_unchanged": true,
+  "run_inference": false,
+  "source_proof": {
+    "original_overlap_audit": "fc16ef3344b65097486caf0d58a93cfff910d03e31336776a79d559c635e60a7",
+    "qr_train_manifest": "3ba51a6ab7aa4cc280cda91e2582ef47bff7f60e6cee6c9da7802e66d8db2f81",
+    "qr_val_manifest": "6c25d6011d4eeac9e45696a7f1347c913780feaccb38bb15f088c99cc988e108",
+    "zvz_all_manifest": "ccf66c441bf8434f19ac572013aa1072c0e4278e9e069b5cdb201746952bbdb5",
+    "actual_training_manifest": "530e41d913a8744c0f9ddea8ea01b7df4ab9bbfa93d98f4840123d06a176557a"
+  }
+}

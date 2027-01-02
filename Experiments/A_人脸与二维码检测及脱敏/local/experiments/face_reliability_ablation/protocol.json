@@ -1,0 +1,17 @@
+{
+  "type": "post-test diagnostic; final reliability gate only, identical A0-generated candidate pool",
+  "A0": "Production reliable_face predicate; original cached result is the reference",
+  "A1": "Accept all final pre-filter groups; retain all other A0 candidate generation/merging/rescue behavior",
+  "A2": {
+    "production_small_branch": "max(predicted bbox side)<=48",
+    "small": "A>=.80 OR B>=.70 OR (A>=.65 AND B>=.45) OR (scaled_A>=.65 AND >=2 scales with A>=.60)",
+    "other": "A>=.75 OR B>=.50 OR (A>=.60 AND B>=.40)",
+    "include_A0": true
+  },
+  "A3": "A0 OR (A2 AND predicted bbox area<32^2). No ground truth is used for filtering.",
+  "fixed_candidate_rule": "Do not patch reliable_face globally: it also controls gamma view generation and rescue. All groups reuse the actual A0 pre-final-filter pool.",
+  "size_metrics": "GT bbox area<32^2 small; 32^2<=area<96^2 medium; >=96^2 large",
+  "not_tuned": "One A2/A3 rule fixed before supplemental traces; no threshold search; no production edits",
+  "iou": 0.5,
+  "mask_expand": 4
+}

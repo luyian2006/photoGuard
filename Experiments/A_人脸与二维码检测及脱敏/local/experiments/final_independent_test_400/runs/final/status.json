@@ -1,0 +1,14 @@
+{
+  "pid": null,
+  "task": "qr",
+  "status": "completed",
+  "completed": 400,
+  "total": 400,
+  "smoke": false,
+  "session_started": 1798721661.6405044,
+  "elapsed_seconds": 12833.588404600043,
+  "current_id": null,
+  "updated_at": 1798721801.6168206,
+  "eta_seconds": 0.0,
+  "last_inference_seconds": 2.51825760002248
+}

@@ -1,0 +1,94 @@
+{
+  "commit": "0c6fff8c27e717644f6af31d94caf9843cfc7fbf",
+  "models": {
+    "yunet": {
+      "path": "C:\\Users\\31802\\Desktop\\计算机视觉与多媒体信息处理\\PhotoGuard_A_github_delivery_20261217\\A\\models\\F4_dynamic.onnx",
+      "sha256": "4e108f67666a3af5bdc4b7e5bf44e18f19b030a5f4b4f988d0ea996413481a4c",
+      "file": "F4_dynamic.onnx"
+    },
+    "scrfd": {
+      "path": "C:\\Users\\31802\\Desktop\\计算机视觉与多媒体信息处理\\PhotoGuard_A_github_delivery_20261217\\A\\models\\scrfd_10g.onnx",
+      "sha256": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+      "file": "scrfd_10g.onnx"
+    },
+    "qr": {
+      "path": "C:\\Users\\31802\\Desktop\\计算机视觉与多媒体信息处理\\PhotoGuard_A_github_delivery_20261217\\A\\models\\qr_v2.pt",
+      "sha256": "0e5d6947ffb759b5a4a82472779cd3f8cf8bfbb450e1cf4956af6d53829803d4",
+      "file": "qr_v2.pt"
+    }
+  },
+  "seed": 20261231,
+  "face_count": 400,
+  "backend": "Unmodified official CPU FP32; ONNX CPUExecutionProvider + Ultralytics device=cpu",
+  "face": {
+    "yunet_gate": 0.5,
+    "scrfd_gate": 0.3,
+    "scrfd_size": 1280,
+    "nms": 0.3,
+    "rotations": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "policy": "official reliable_face, bounded views, small-face scales, gamma rescue, duplicate merge; source is authoritative"
+  },
+  "qr": {
+    "candidate_threshold": 0.025,
+    "raw_floor": 0.001,
+    "imgsz": 640,
+    "iou": 0.7,
+    "max_det": 300,
+    "half": false,
+    "classes": [
+      0
+    ],
+    "policy": "official multiview, CLAHE, local windows, finder/structural anchors, evidence filtering, geometry-union-v4, boundary compensation"
+  },
+  "evaluation": {
+    "iou": 0.5,
+    "matching": "historical confidence-ordered greedy; QR None scores retain public spatial order",
+    "face_small": "sqrt(bbox area)<32 native pixels",
+    "qr_small": "shortest polygon edge<32 native pixels",
+    "scales": "sqrt(area)<32, 32<=sqrt(area)<96, >=96; QR polygon area, face bbox area",
+    "mask": "official build_mask expand=4; accept every final candidate",
+    "timing": "perf_counter around public detect call only; preload and synthetic warmup excluded"
+  },
+  "selection": {
+    "distractor": 222,
+    "snow": 41,
+    "rain": 37,
+    "haze": 27,
+    "illumination": 36,
+    "focus": 13,
+    "motion": 18,
+    "lens": 6
+  },
+  "independence": "Face: reduced external holdout. QR: BoofCV external test disjoint from ZVZ and actual project train/val inputs under documented checks. Historical development exposure is disclosed; not a pristine blind test.",
+  "qr_scope": "400 train/val-disjoint BoofCV images; report all 400 plus a separate two-file limited holdout subset",
+  "license_policy": "Noncommercial course local evaluation; unresolved rights recorded without additional gate per user instruction",
+  "profile": "course400",
+  "qr_count": 400,
+  "qr_selection": {
+    "blurred": 34,
+    "bright_spots": 24,
+    "brightness": 21,
+    "close": 30,
+    "curved": 37,
+    "damaged": 28,
+    "glare": 37,
+    "high_version": 25,
+    "lots": 5,
+    "monitor": 13,
+    "nominal": 48,
+    "noncompliant": 12,
+    "pathological": 17,
+    "perspective": 26,
+    "rotations": 33,
+    "shadows": 10
+  },
+  "original_lock_sha256": "5d1a516d48fbc25a7af3a20a333313c0679e5135c683883605602612cff134cb",
+  "selection_rule": "Face: first per-scene quota in original pre-inference shuffled 1000-list. QR: proportional per-scene fixed-seed sampling, requiring the two preidentified holdout files. No outcome-based selection.",
+  "independence_definition": "No detected overlap with project training and validation sets; historical development contact disclosed separately, not an exclusion gate",
+  "user_protocol": "User clarified that clean means disjoint from project training and validation; reuse BoofCV is allowed after overlap verification."
+}

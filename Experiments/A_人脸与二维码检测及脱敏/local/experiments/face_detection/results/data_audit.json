@@ -1,0 +1,25 @@
+{
+  "wider_train": {
+    "images": 12876,
+    "valid_boxes": 156909,
+    "ignore_boxes": 2423,
+    "negative_images": 4,
+    "manifest_sha256": "8af1323937ca1e99bf347a511c6f411c85703c1a76115bbea5a747ddfdf6bd30",
+    "archive_sha256": "e23b76129c825cafae8be944f65310b2e1ba1c76885afe732f179c41e5ed6d59"
+  },
+  "wider_val": {
+    "images": 3226,
+    "valid_boxes": 39112,
+    "ignore_boxes": 596,
+    "negative_images": 0,
+    "manifest_sha256": "91f8ab32e719d12b41e8040149250463825e7d31ac1326833bbc3d7a04f2f938",
+    "archive_sha256": "f9efbd09f28c5d2d884be8c0eaef3967158c866a593fc36ab0413e4b2a58a17a"
+  },
+  "ufdd": {
+    "images": 6424,
+    "gate": "BLOCKED: per-image license unresolved; no inference performed"
+  },
+  "cross_split_hash_and_group_intersections": 0,
+  "near_duplicates": "Existing complete pHash<=7 retrieval and visual decisions retained; unseen scene overlap cannot be excluded.",
+  "status": "PASS_WIDER; BLOCK_UFDD"
+}

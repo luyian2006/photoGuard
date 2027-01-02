@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-09",
+  "formal_training_started": false,
+  "sha256": {
+    "PhotoGuard_A\\experiments\\face_detection\\engineering_checks.py": "c496cede80eb95c5d55f8070eea257c144e82b0919c43ffd13a937a835b07f4c",
+    "PhotoGuard_A\\experiments\\face_detection\\f1.py": "a88e08d66f43b9ae6191121a9e5dd0986e62209c8d670994c79e7e81ca536c04",
+    "PhotoGuard_A\\experiments\\face_detection\\final_checks.py": "48df03b98d0587230fd6ef712d13403fe4e3719f17ee115eda6a2b6ac1a60cb9",
+    "PhotoGuard_A\\experiments\\face_detection\\make_report.py": "80d991d32815e3f02589f3c96542e16a3f4ca13dff1eb45f736227cb52368207",
+    "PhotoGuard_A\\experiments\\face_detection\\official_wider.py": "3a5571c10e990e99f06991023df6a093cab003afcbf0383d9a3f345fb1e409bc",
+    "PhotoGuard_A\\experiments\\face_detection\\preflight.py": "3d3004093fce2baba20f82312548d0395150f1f7a55adfabdac956212d8f7129",
+    "PhotoGuard_A\\experiments\\face_detection\\project_criterion.py": "4057d6b05d84153942d88f5a233ed7c21dceb02266d2c6e828e7a9377656a029",
+    "PhotoGuard_A\\experiments\\face_detection\\run_baseline.py": "8f83205cd38cf480a94a748cc92cce360e7cfbe795d6b5d467c66fe61c8664d1",
+    "PhotoGuard_A\\experiments\\face_detection\\summarize_runs.py": "0ed28943c7f70f313ef6c0f10e4a027b89784a4bf44bf19a53a1125ba04407d1",
+    "PhotoGuard_A\\experiments\\face_detection\\train_experiments.py": "0c6761dcd6cc006a963ffafe7ba3f0e7051095b0c6a5de453c0840b2678e398e",
+    "PhotoGuard_A\\experiments\\face_detection\\verify_f1.py": "435b8794efd18fbdea71a7d5f8cffe5b1c2d9d10e89a177eb3bdacf5bfd2a035",
+    "PhotoGuard_A\\experiments\\face_detection\\verify_results.py": "58329931131728e2998754b67109bc1a3ce324d53dbf8d100614ae62ecc6b1c6",
+    "PhotoGuard_A\\experiments\\face_detection\\write_readiness.py": "ace8b823a682fc6337c73464f237dc731e086dbcd0fb510b89fa481e25ed6834",
+    "PhotoGuard_A\\experiments\\face_detection\\run.ps1": "4c956236288a6c011f547560034e7e887800c828ccaba7cfcba0b0c2979cdaa8",
+    "PhotoGuard_A\\experiments\\face_detection\\configs\\common.json": "c05483d983f06b7a736480ab96f028099b89453d23099e3135a2d22bf1069c89",
+    "PhotoGuard_A\\experiments\\face_detection\\configs\\F2.json": "f875ddf8ced480815cc92fcd870a92ed65b05ea66186092b48abb93f46749da4",
+    "PhotoGuard_A\\experiments\\face_detection\\configs\\F3.json": "ac219fe82dea279cfb1590109a4d33e0d092965b393c2a2c8721a1ce655b162f",
+    "PhotoGuard_A\\docs\\FACE_TRAINING_READINESS.md": "beda3087511a9e37cb27fc63fa626b74408607870e2deb0c80dc24ec21567537",
+    "PhotoGuard_A\\experiments\\face_detection\\outputs\\ready\\engineering.json": "c472247c1b32952f67d9f11328eace1e089224a7246eb77d798efa746d031e6d",
+    "PhotoGuard_A\\experiments\\face_detection\\outputs\\ready\\final_checks.json": "8933b2b67f7a51ecc556ed3b571e6ef44dee748f4e173660194bbbdba310bcd2",
+    "PhotoGuard_A\\experiments\\face_detection\\outputs\\ready\\readiness_gate.json": "00c5ece601c185f339e299acfb6ccc113c9490765bf514ff9e5096c4a5d42dd0",
+    "PhotoGuard_A\\experiments\\face_detection\\outputs\\ready\\requirements.lock.txt": "7380c1cf94c08df0f4af21bdb57a23bf40820acc43d9874298c7e1043938af49",
+    "PhotoGuard_A\\experiments\\face_detection\\outputs\\F1\\metrics.json": "591b15e77933b7ee60a67d34fbff1da7d350dd31e41b38765f97718aa7b3cd92",
+    "PhotoGuard_A\\experiments\\face_detection\\outputs\\F1\\acceptance.json": "f0edd467e7d05038ecf4a8ae1869256a88faaa7712547d841c377e8661be47b2",
+    "PhotoGuard_A\\experiments\\face_detection\\outputs\\F1\\wider_protocol.json": "7ca8349cf0db3f4962f508fd379d0c7106c6f7e77ab9def42335e2c28951335d"
+  }
+}

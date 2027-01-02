@@ -1,0 +1,6 @@
+{
+  "easy": 0.8873786514240821,
+  "medium": 0.8724318851649665,
+  "hard": 0.7688296658266401,
+  "protocol": "Upstream YuNet WIDER evaluator, official Easy/Medium/Hard masks; +1 pixel IoU and 1000 score thresholds, normalized scores; project clipped integer detections; floor .01 NMS .3."
+}

@@ -1,0 +1,196 @@
+{
+  "images": 1187,
+  "scope": "FULL_DEV",
+  "results": {
+    "YuNet_original": {
+      "tp": 7430,
+      "fp": 758,
+      "gt": 10748,
+      "small_tp": 3733,
+      "small_gt": 6666,
+      "heavy_tp": 687,
+      "heavy_gt": 1887,
+      "coverage95": 2371,
+      "coverage_full": 652,
+      "coverage_sum": 6907.7316406358095,
+      "all_gt_detected": 800,
+      "recall": 0.6912914030517305,
+      "precision": 0.9074255007327797,
+      "fn": 3318,
+      "small_recall": 0.56000600060006,
+      "heavy_recall": 0.3640699523052464,
+      "gt_mean_coverage": 0.6426992594562532,
+      "coverage95_ratio": 0.22059918124302197,
+      "coverage_full_ratio": 0.06066244882768887,
+      "image_all_gt_recall": 0.6739679865206403,
+      "fp_per_image": 0.6385846672283066,
+      "candidate_total": 8188,
+      "candidate_p95": 24.0,
+      "mean_ms": 278.1546632334357,
+      "p95_ms": 474.4558699967456,
+      "masked_fraction_mean": 0.04509399761975775,
+      "masked_fraction_p95": 0.15125933866993166,
+      "masked_fraction_max": 0.3691663240131579,
+      "masked_fraction_pixel_weighted": 0.04450168189199232,
+      "latency_samples": 1175,
+      "evaluation_timing": {
+        "fusion_ms": {
+          "mean_ms": 0.0,
+          "p95_ms": 0.0
+        },
+        "match_ms": {
+          "mean_ms": 1.1952656272974527,
+          "p95_ms": 3.1891600010567345
+        },
+        "coverage_ms": {
+          "mean_ms": 13.666926959157127,
+          "p95_ms": 24.933089996920916
+        }
+      }
+    },
+    "SCRFD_review": {
+      "tp": 9124,
+      "fp": 7155,
+      "gt": 10748,
+      "small_tp": 5174,
+      "small_gt": 6666,
+      "heavy_tp": 1228,
+      "heavy_gt": 1887,
+      "coverage95": 3845,
+      "coverage_full": 927,
+      "coverage_sum": 8540.735404772264,
+      "all_gt_detected": 907,
+      "recall": 0.8489021213248976,
+      "precision": 0.5604766877572332,
+      "fn": 1624,
+      "small_recall": 0.7761776177617762,
+      "heavy_recall": 0.6507684154742979,
+      "gt_mean_coverage": 0.7946348534399204,
+      "coverage95_ratio": 0.3577409750651284,
+      "coverage_full_ratio": 0.0862486043915147,
+      "image_all_gt_recall": 0.7641112047177759,
+      "fp_per_image": 6.027801179443976,
+      "candidate_total": 16286,
+      "candidate_p95": 58.700000000000045,
+      "mean_ms": 7678.495804255351,
+      "p95_ms": 8588.562910001201,
+      "masked_fraction_mean": 0.04262107983740294,
+      "masked_fraction_p95": 0.131962911021586,
+      "masked_fraction_max": 0.33700884152946275,
+      "masked_fraction_pixel_weighted": 0.0412366787621704,
+      "latency_samples": 1175,
+      "evaluation_timing": {
+        "fusion_ms": {
+          "mean_ms": 0.0,
+          "p95_ms": 0.0
+        },
+        "match_ms": {
+          "mean_ms": 1.3651086773943837,
+          "p95_ms": 4.101880003872793
+        },
+        "coverage_ms": {
+          "mean_ms": 14.89571145787759,
+          "p95_ms": 31.236820001504398
+        }
+      }
+    },
+    "Fusion_review": {
+      "tp": 9280,
+      "fp": 16840,
+      "gt": 10748,
+      "small_tp": 5279,
+      "small_gt": 6666,
+      "heavy_tp": 1278,
+      "heavy_gt": 1887,
+      "coverage95": 5127,
+      "coverage_full": 1528,
+      "coverage_sum": 8913.81572203879,
+      "all_gt_detected": 955,
+      "recall": 0.8634164495720134,
+      "precision": 0.3552833078101072,
+      "fn": 1468,
+      "small_recall": 0.791929192919292,
+      "heavy_recall": 0.6772655007949125,
+      "gt_mean_coverage": 0.8293464572049488,
+      "coverage95_ratio": 0.4770189802754001,
+      "coverage_full_ratio": 0.14216598436918496,
+      "image_all_gt_recall": 0.8045492839090144,
+      "fp_per_image": 14.187026116259478,
+      "candidate_total": 26128,
+      "candidate_p95": 86.0,
+      "mean_ms": 7957.418830382261,
+      "p95_ms": 8953.243700000166,
+      "masked_fraction_mean": 0.05636962802006418,
+      "masked_fraction_p95": 0.17440726364715192,
+      "masked_fraction_max": 0.7353341885192736,
+      "masked_fraction_pixel_weighted": 0.056554182090128455,
+      "latency_samples": 1175,
+      "evaluation_timing": {
+        "fusion_ms": {
+          "mean_ms": 0.7714108676035091,
+          "p95_ms": 2.2220399929210557
+        },
+        "match_ms": {
+          "mean_ms": 1.7542002526642095,
+          "p95_ms": 5.508590006502347
+        },
+        "coverage_ms": {
+          "mean_ms": 16.25726933445132,
+          "p95_ms": 33.35009998991156
+        }
+      }
+    }
+  },
+  "stages": {
+    "A_preprocess_ms": {
+      "mean_ms": 29.298293105935915,
+      "p95_ms": 56.668919998628546,
+      "samples": 1175
+    },
+    "A_forward_ms": {
+      "mean_ms": 244.9172151489852,
+      "p95_ms": 414.5213899959344,
+      "samples": 1175
+    },
+    "A_postprocess_ms": {
+      "mean_ms": 3.9391549785145896,
+      "p95_ms": 5.650470008549745,
+      "samples": 1175
+    },
+    "A_total_ms": {
+      "mean_ms": 278.1546632334357,
+      "p95_ms": 474.4558699967456,
+      "samples": 1175
+    },
+    "B_preprocess_ms": {
+      "mean_ms": 59.83157736179914,
+      "p95_ms": 78.25875999114942,
+      "samples": 1175
+    },
+    "B_forward_ms": {
+      "mean_ms": 7592.03125463811,
+      "p95_ms": 8499.276139994618,
+      "samples": 1175
+    },
+    "B_postprocess_ms": {
+      "mean_ms": 26.632972255440805,
+      "p95_ms": 78.2518300024094,
+      "samples": 1175
+    },
+    "B_total_ms": {
+      "mean_ms": 7678.495804255351,
+      "p95_ms": 8588.562910001201,
+      "samples": 1175
+    }
+  },
+  "sources": {
+    "new": 1127,
+    "confirmation_cache": 48,
+    "selection_12_cache": 12
+  },
+  "fusion_vs_YuNet": {
+    "gained_gt": 1850,
+    "lost_gt": 0
+  },
+  "timing": "Detector stages timed once per image, one A and one B forward. Fusion, matching, coverage separate. Image I/O and startup excluded. Legacy floor .01 latency excluded from optimized means. Cached confirmation timings reused."
+}

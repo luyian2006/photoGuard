@@ -1,0 +1,210 @@
+{
+  "comparison": {
+    "evidence": "User supplied embedded JPEG thumbnails, not original files; feedback regression, not independent accuracy evaluation.",
+    "common_cases": [
+      "M01O",
+      "M01R",
+      "M02",
+      "M02O",
+      "M03O",
+      "M05O",
+      "M06O",
+      "M08",
+      "R01",
+      "R02",
+      "R05",
+      "S01",
+      "S02",
+      "S04O",
+      "S06",
+      "S09",
+      "S13O",
+      "S16O",
+      "S17",
+      "S17O",
+      "S17R",
+      "S18",
+      "S21",
+      "S22",
+      "S23",
+      "S24"
+    ],
+    "before": {
+      "face": {
+        "gt": 18,
+        "predictions": 44,
+        "tp": 18,
+        "fn": 0,
+        "fp": 20,
+        "duplicates": 6,
+        "coverage_below_90": 6,
+        "coverage_100": 6
+      },
+      "qr": {
+        "gt": 14,
+        "predictions": 11,
+        "tp": 11,
+        "fn": 3,
+        "fp": 0,
+        "duplicates": 0,
+        "coverage_below_90": 4,
+        "coverage_100": 5
+      }
+    },
+    "after": {
+      "face": {
+        "gt": 18,
+        "predictions": 18,
+        "tp": 18,
+        "fn": 0,
+        "fp": 0,
+        "duplicates": 0,
+        "coverage_below_90": 5,
+        "coverage_100": 6
+      },
+      "qr": {
+        "gt": 14,
+        "predictions": 14,
+        "tp": 14,
+        "fn": 0,
+        "fp": 0,
+        "duplicates": 0,
+        "coverage_below_90": 0,
+        "coverage_100": 14
+      }
+    },
+    "final_all_cases": 62,
+    "final_all_labeled": {
+      "face": {
+        "gt": 56,
+        "predictions": 56,
+        "tp": 56,
+        "fn": 0,
+        "fp": 0,
+        "duplicates": 0,
+        "coverage_below_90": 10,
+        "coverage_100": 25
+      },
+      "qr": {
+        "gt": 30,
+        "predictions": 30,
+        "tp": 30,
+        "fn": 0,
+        "fp": 0,
+        "duplicates": 0,
+        "coverage_below_90": 0,
+        "coverage_100": 30
+      }
+    }
+  },
+  "unit_tests": {
+    "count": 53,
+    "passed": true
+  },
+  "large_image": {
+    "shape": [
+      3072,
+      4096,
+      3
+    ],
+    "input_megapixels": 12.582912,
+    "faces": 1,
+    "qr": 1,
+    "seconds": 34.54,
+    "coordinates_valid": true,
+    "peak_working_set_mb": 928.078125,
+    "qr_diagnostics": {
+      "detector": "YOLOv8n V2 .025 + bounded contrast/crop/structure rescue; geometry-union-v3",
+      "total_ms": 20096.414499916136,
+      "rectangle_fallback": true,
+      "postprocessing": "geometry-union-v3",
+      "candidates_before_merge": 39,
+      "candidates_after_merge": 1,
+      "structural_anchor_boxes": [
+        [
+          2088,
+          1010,
+          2821,
+          1744
+        ]
+      ],
+      "windows": 5,
+      "inference_passes": 13,
+      "allocation_retries": 0,
+      "max_model_side": 1280
+    },
+    "passed": true,
+    "limitation": "One generated large input; not the original C allocation-failure file. Peak is process-wide, includes model loading."
+  },
+  "qr_challenges": [
+    {
+      "case": "low_contrast_20_levels",
+      "shape": [
+        640,
+        640,
+        3
+      ],
+      "intensity_range": [
+        120,
+        140
+      ],
+      "qr": 1,
+      "diagnostics": {
+        "detector": "YOLOv8n V2 .025 + bounded contrast/crop/structure rescue; geometry-union-v3",
+        "total_ms": 18143.898300011642,
+        "rectangle_fallback": true,
+        "postprocessing": "geometry-union-v3",
+        "candidates_before_merge": 2,
+        "candidates_after_merge": 1,
+        "structural_anchor_boxes": [
+          [
+            200,
+            200,
+            440,
+            440
+          ]
+        ],
+        "windows": 5,
+        "inference_passes": 13,
+        "allocation_retries": 0,
+        "max_model_side": 1280
+      }
+    },
+    {
+      "case": "legacy_fullframe",
+      "shape": [
+        410,
+        410,
+        3
+      ],
+      "intensity_range": [
+        0,
+        255
+      ],
+      "qr": 1,
+      "diagnostics": {
+        "detector": "YOLOv8n V2 .025 + bounded contrast/crop/structure rescue; geometry-union-v3",
+        "total_ms": 4936.148999957368,
+        "rectangle_fallback": true,
+        "postprocessing": "geometry-union-v3",
+        "candidates_before_merge": 2,
+        "candidates_after_merge": 1,
+        "structural_anchor_boxes": [
+          [
+            40,
+            40,
+            373,
+            369
+          ]
+        ],
+        "windows": 5,
+        "inference_passes": 13,
+        "allocation_retries": 0,
+        "max_model_side": 1280
+      }
+    }
+  ],
+  "validation_method": "Full 62-image run, then full QR component retest and targeted face component retests; unchanged other-component results retained. Final group-envelope merging and margins reapplied to saved unexpanded candidates without GT or repeated inference.",
+  "models_changed": false,
+  "interfaces_changed": false
+}

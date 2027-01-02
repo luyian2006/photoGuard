@@ -1,0 +1,81 @@
+{
+  "audit_date": "2026-12-07",
+  "note": "Only small metadata/annotation files; no dataset images downloaded. TXT snapshots can contain original HTML. See DATASET_AUDIT.md for source URLs and access limitations.",
+  "files": [
+    {
+      "name": "barber_converter.txt",
+      "bytes": 10242,
+      "sha256": "142e66798a8d5c299ce35d64a4772826a450922957f3c3804a970fc64fe28563"
+    },
+    {
+      "name": "barber_page.txt",
+      "bytes": 23791,
+      "sha256": "ffde3a321f6c1c3ac0ecb30d90f0f82d25196421a435932c552e71136175b7f0"
+    },
+    {
+      "name": "barber_stats.txt",
+      "bytes": 456239,
+      "sha256": "f464c5ade3ba44f8586ea619070b47cfd506b8932a99660302efeb94261a0861"
+    },
+    {
+      "name": "old_train.txt",
+      "bytes": 3911,
+      "sha256": "70c41741df544c1ca10ea79f5e825aebb18d82d2ebebb044456cbee56ff590c3"
+    },
+    {
+      "name": "recount_annotations.py",
+      "bytes": 2225,
+      "sha256": "e9e852757358b9dbadeb3d328f1ae663c898147f514a620c8d48756ef70d7918"
+    },
+    {
+      "name": "szent_page.txt",
+      "bytes": 86899,
+      "sha256": "cb61d325d19a2032b4c344dd1d03ccdcef9f00a142abf50a94b8f45d454f23e9"
+    },
+    {
+      "name": "train_tree.txt",
+      "bytes": 34086,
+      "sha256": "6cff8f624203ed3fbaf4f6fb5402fa7adceb00298f440caa9912bd4dc617a892"
+    },
+    {
+      "name": "ufdd_annotations.zip",
+      "bytes": 391013,
+      "sha256": "c5622ae535e1ad9594f67c2b41faf6cad24024360eb9ec3458f160382c5bc4ba"
+    },
+    {
+      "name": "ufdd_counts.json",
+      "bytes": 1299,
+      "sha256": "e8b71f23179a3a294188418222bcc842b02c498c71909639d2553a836f229d6c"
+    },
+    {
+      "name": "ufdd_information.zip",
+      "bytes": 78578,
+      "sha256": "3fbc571c7cd89eca4662e799cf0d467bb7e1e604a0cdc15bd95a7dbbfeaee60e"
+    },
+    {
+      "name": "ufdd_listing.html",
+      "bytes": 347384,
+      "sha256": "af26857621fe8fb7d1e23b5d15259963ce19dbcaf201d801d601d11e2fc09bf8"
+    },
+    {
+      "name": "ufdd_readme.txt",
+      "bytes": 1056,
+      "sha256": "e2ca0676b3b114516c7330790dc001ac7176031648ad03a7e63e2634d873959c"
+    },
+    {
+      "name": "ufdd_source.txt",
+      "bytes": 13706,
+      "sha256": "d959c174248a75b350621876bd330bee485fe331b1d7f34e51b3053feb566deb"
+    },
+    {
+      "name": "wider_annotations.zip",
+      "bytes": 3591642,
+      "sha256": "c7561e4f5e7a118c249e0a5c5c902b0de90bbf120d7da9fa28d99041f68a8a5c"
+    },
+    {
+      "name": "wider_counts.json",
+      "bytes": 1412,
+      "sha256": "ca5fe2fafe0f79b10ebffe6f139c99d3a468d188b7b5e9dde6a64199a89a59ee"
+    }
+  ]
+}

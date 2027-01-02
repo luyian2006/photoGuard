@@ -1,0 +1,143 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "unit",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 7.175880399998277
+    },
+    {
+      "check": "models",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 28.545518800005084
+    },
+    {
+      "check": "api_example",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 30.573829999979353
+    },
+    {
+      "check": "acceptance",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 87.0467820999911
+    },
+    {
+      "check": "six synthetic detection regressions",
+      "status": "PASS",
+      "cases": 6,
+      "comparison": "exact Region/counts/coordinate metadata equality to frozen expected"
+    },
+    {
+      "check": "frozen material unchanged",
+      "status": "PASS",
+      "files": 184
+    },
+    {
+      "check": "API exact three PNG pixel regression",
+      "status": "PASS",
+      "files": [
+        "preview.png",
+        "mask.png",
+        "redacted.png"
+      ]
+    },
+    {
+      "check": "model inventory equality to frozen inventory",
+      "status": "PASS"
+    }
+  ],
+  "unit_tests": 19,
+  "unit_failures": 0,
+  "restored_history": [
+    {
+      "file": "A/docs/history/DATASET_AUDIT.md",
+      "public_url_occurrences": 22,
+      "previous_corrupted_links": 22,
+      "status": "PASS",
+      "original_sha256": "b93bb823f4461a35319ffebefa6aefee4676c1520f595fa3e27ccc8f757e6a57"
+    },
+    {
+      "file": "A/docs/history/FACE_EXPERIMENT_ANALYSIS.md",
+      "public_url_occurrences": 0,
+      "previous_corrupted_links": 0,
+      "status": "PASS",
+      "original_sha256": "01c09c53b4689cdfdcab1e7ccd0fa3ae080643c1e3c99ef7c76ae4fc17fedf42"
+    },
+    {
+      "file": "A/docs/history/FACE_EXPERIMENT_REPORT.md",
+      "public_url_occurrences": 3,
+      "previous_corrupted_links": 3,
+      "status": "PASS",
+      "original_sha256": "d707b1ab33f5aed4bf9d352e36924abc1a7a3e682736a0c61f2f2dd9b172e0b7"
+    },
+    {
+      "file": "A/docs/history/FACE_F5_FINAL_ANALYSIS.md",
+      "public_url_occurrences": 0,
+      "previous_corrupted_links": 0,
+      "status": "PASS",
+      "original_sha256": "285312233fa01a56c8c12096e26103264a90d21922792bc107ac1d7c1744a2c4"
+    },
+    {
+      "file": "A/docs/history/FACE_F6_INFERENCE_OPTIMIZATION.md",
+      "public_url_occurrences": 0,
+      "previous_corrupted_links": 0,
+      "status": "PASS",
+      "original_sha256": "74721fafd73b4a0773bc6688bbe4294a76e80b15e291625dc320500f5954ed89"
+    },
+    {
+      "file": "A/docs/history/FACE_F7_THRESHOLD_ANALYSIS.md",
+      "public_url_occurrences": 1,
+      "previous_corrupted_links": 1,
+      "status": "PASS",
+      "original_sha256": "93335d505313629eb3f039ff836853bfcc24601c1a51cbe513355fc6424b35c5"
+    },
+    {
+      "file": "A/docs/history/FACE_FINAL_REPORT.md",
+      "public_url_occurrences": 0,
+      "previous_corrupted_links": 0,
+      "status": "PASS",
+      "original_sha256": "b3a77fa25a75ab2c15b8725aecfedc493dc15ad3bee31ae366f50a11458be4dd"
+    },
+    {
+      "file": "A/docs/history/FACE_FN_FAILURE_AUDIT.md",
+      "public_url_occurrences": 0,
+      "previous_corrupted_links": 0,
+      "status": "PASS",
+      "original_sha256": "7510df96f91a0360d2dd114b7c7a77b8fb345a6041d261e6436d10a970853506"
+    },
+    {
+      "file": "A/docs/history/FACE_RECALL_FIRST_ANALYSIS.md",
+      "public_url_occurrences": 0,
+      "previous_corrupted_links": 0,
+      "status": "PASS",
+      "original_sha256": "0fcb84ef188f8cdfe336041a086d7ee7efd89636d0aa1b2a23b3af599dff0800"
+    },
+    {
+      "file": "A/docs/history/QR_MODEL_COMPARISON.md",
+      "public_url_occurrences": 0,
+      "previous_corrupted_links": 0,
+      "status": "PASS",
+      "original_sha256": "8cdfc156ba77f7f4884ce2027db72dd4515689d898e066e220112faff118c3fc"
+    },
+    {
+      "file": "A/docs/history/QR_OPENCV_REPAIR_REPORT.md",
+      "public_url_occurrences": 0,
+      "previous_corrupted_links": 0,
+      "status": "PASS",
+      "original_sha256": "794cff363d4d0678a5f89d01a34ddad75f356f1f050f27fc17b7e4b2de5d49e3"
+    },
+    {
+      "file": "A/docs/history/QR_THRESHOLD_ANALYSIS.md",
+      "public_url_occurrences": 0,
+      "previous_corrupted_links": 0,
+      "status": "PASS",
+      "original_sha256": "0b4e58b78812fffdc99d250e51ed8e4c122ee7a8cf8e2e7deea712487a972f6d"
+    }
+  ],
+  "scope": "API example + six synthetic cases; no historical dataset inference or full evaluation",
+  "frozen_files_unchanged": 184
+}

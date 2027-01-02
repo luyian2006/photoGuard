@@ -1,0 +1,164 @@
+{
+  "AP50_floor_0.01": 0.6410334247754463,
+  "images": 3226,
+  "GT": 39112,
+  "small_GT": 28179,
+  "selected": {
+    "threshold": 0.6647449731826782,
+    "precision": 0.9000216778668979,
+    "recall": 0.5307578236858254,
+    "f1": 0.6677388745034338,
+    "small_recall": 0.404698534369566,
+    "fp_per_image": 0.7148171109733416,
+    "TP": 20759,
+    "FP": 2306
+  },
+  "thresholds": [
+    {
+      "threshold": 0.010000004433095455,
+      "precision": 0.022069273873489063,
+      "recall": 0.7344804663530374,
+      "f1": 0.04285098442257005,
+      "small_recall": 0.6514425636111998,
+      "fp_per_image": 394.58989460632364,
+      "TP": 28727,
+      "FP": 1272947,
+      "requested_threshold": 0.01
+    },
+    {
+      "threshold": 0.02000001072883606,
+      "precision": 0.03878427037913567,
+      "recall": 0.7311566782573123,
+      "f1": 0.07366117713121435,
+      "small_recall": 0.6484261329358743,
+      "fp_per_image": 219.69559826410415,
+      "TP": 28597,
+      "FP": 708738,
+      "requested_threshold": 0.02
+    },
+    {
+      "threshold": 0.05000011995434761,
+      "precision": 0.08889147838574965,
+      "recall": 0.7216455307833913,
+      "f1": 0.15828552521632824,
+      "small_recall": 0.6384186805777352,
+      "fp_per_image": 89.67668939863609,
+      "TP": 28225,
+      "FP": 289297,
+      "requested_threshold": 0.05
+    },
+    {
+      "threshold": 0.10000009834766388,
+      "precision": 0.1846231866650652,
+      "recall": 0.7074043771732461,
+      "f1": 0.29282335136050464,
+      "small_recall": 0.6217750807338799,
+      "fp_per_image": 37.877867327960324,
+      "TP": 27668,
+      "FP": 122194,
+      "requested_threshold": 0.1
+    },
+    {
+      "threshold": 0.20000241696834564,
+      "precision": 0.3817840563929165,
+      "recall": 0.6812998568214359,
+      "f1": 0.4893488081683623,
+      "small_recall": 0.5900138400936867,
+      "fp_per_image": 13.375387476751396,
+      "TP": 26647,
+      "FP": 43149,
+      "requested_threshold": 0.2
+    },
+    {
+      "threshold": 0.3000141680240631,
+      "precision": 0.548594960206542,
+      "recall": 0.6573685825322152,
+      "f1": 0.5980762744391073,
+      "small_recall": 0.5604883068952057,
+      "fp_per_image": 6.557966522008679,
+      "TP": 25711,
+      "FP": 21156,
+      "requested_threshold": 0.3
+    },
+    {
+      "threshold": 0.4000033438205719,
+      "precision": 0.6777665197031519,
+      "recall": 0.6327981182245858,
+      "f1": 0.6545108357905036,
+      "small_recall": 0.5308208240178857,
+      "fp_per_image": 3.647551146931184,
+      "TP": 24750,
+      "FP": 11767,
+      "requested_threshold": 0.4
+    },
+    {
+      "threshold": 0.5000590682029724,
+      "precision": 0.7768230452674897,
+      "recall": 0.6032931069748415,
+      "f1": 0.6791486177270568,
+      "small_recall": 0.4938074452606551,
+      "fp_per_image": 2.10136391816491,
+      "TP": 23596,
+      "FP": 6779,
+      "requested_threshold": 0.5
+    },
+    {
+      "threshold": 0.6000465750694275,
+      "precision": 0.8556633303705994,
+      "recall": 0.566117815504193,
+      "f1": 0.6814076228284787,
+      "small_recall": 0.448206110933674,
+      "fp_per_image": 1.15778053316801,
+      "TP": 22142,
+      "FP": 3735,
+      "requested_threshold": 0.6
+    },
+    {
+      "threshold": 0.7000131607055664,
+      "precision": 0.9218815428278975,
+      "recall": 0.5065964409899775,
+      "f1": 0.6538734427852487,
+      "small_recall": 0.374782639554278,
+      "fp_per_image": 0.5204587724736516,
+      "TP": 19814,
+      "FP": 1679,
+      "requested_threshold": 0.7
+    },
+    {
+      "threshold": 0.8000191450119019,
+      "precision": 0.9763021163350653,
+      "recall": 0.3939455921456331,
+      "f1": 0.5613728276314351,
+      "small_recall": 0.2372688881791405,
+      "fp_per_image": 0.11593304401735896,
+      "TP": 15408,
+      "FP": 374,
+      "requested_threshold": 0.8
+    },
+    {
+      "threshold": 0.9000442028045654,
+      "precision": 0.9990868969715416,
+      "recall": 0.1678512988341174,
+      "f1": 0.28741544994855855,
+      "small_recall": 0.0349196209943575,
+      "fp_per_image": 0.0018598884066955983,
+      "TP": 6565,
+      "FP": 6,
+      "requested_threshold": 0.9
+    },
+    {
+      "threshold": 0.950158417224884,
+      "precision": 1.0,
+      "recall": 0.00181529965228063,
+      "f1": 0.0036240206211877596,
+      "small_recall": 0.0,
+      "fp_per_image": 0.0,
+      "TP": 71,
+      "FP": 0,
+      "requested_threshold": 0.95
+    }
+  ],
+  "F0_high_score_mismatch_images": 0,
+  "max_post_NMS_detections": 14013,
+  "top_k_upper_bound_note": "1,000,000 exceeds feature sites for every validation image; NMS .3 remains intentional suppression; scores below .01 not measured."
+}

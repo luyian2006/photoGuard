@@ -1,0 +1,124 @@
+{
+  "face_solid": {
+    "selected_ids": [
+      "F001"
+    ],
+    "method": "solid",
+    "outside_mask_identical": true,
+    "mask_pixels": 32412
+  },
+  "qr_mosaic": {
+    "selected_ids": [
+      "Q001"
+    ],
+    "method": "mosaic",
+    "outside_mask_identical": true,
+    "mask_pixels": 17932
+  },
+  "mixed_blur": {
+    "selected_ids": [
+      "F001",
+      "Q002"
+    ],
+    "method": "blur",
+    "outside_mask_identical": true,
+    "mask_pixels": 50344
+  },
+  "all_solid": {
+    "selected_ids": [
+      "F001",
+      "Q001",
+      "Q002"
+    ],
+    "method": "solid",
+    "outside_mask_identical": true,
+    "mask_pixels": 68276
+  },
+  "none": {
+    "selected_ids": [],
+    "method": "blur",
+    "outside_mask_identical": true,
+    "mask_pixels": 0
+  },
+  "blank": {
+    "selected_ids": [],
+    "method": "solid",
+    "outside_mask_identical": true,
+    "mask_pixels": 0
+  },
+  "exhibition_face": {
+    "selected_ids": [
+      "F010"
+    ],
+    "method": "mosaic",
+    "outside_mask_identical": true,
+    "mask_pixels": 8824
+  },
+  "exhibition_qr": {
+    "selected_ids": [
+      "Q001"
+    ],
+    "method": "solid",
+    "outside_mask_identical": true,
+    "mask_pixels": 12274
+  },
+  "exhibition_mixed": {
+    "selected_ids": [
+      "F015",
+      "Q001",
+      "Q002"
+    ],
+    "method": "blur",
+    "outside_mask_identical": true,
+    "mask_pixels": 54670
+  },
+  "exhibition_all": {
+    "selected_ids": [
+      "F001",
+      "F002",
+      "F003",
+      "F004",
+      "F005",
+      "F006",
+      "F007",
+      "F008",
+      "F009",
+      "F010",
+      "F011",
+      "F012",
+      "F013",
+      "F014",
+      "F015",
+      "F016",
+      "F017",
+      "Q001",
+      "Q002"
+    ],
+    "method": "solid",
+    "outside_mask_identical": true,
+    "mask_pixels": 204135
+  },
+  "exif": {
+    "selected_ids": [
+      "F001",
+      "Q001",
+      "Q002"
+    ],
+    "method": "mosaic",
+    "outside_mask_identical": true,
+    "mask_pixels": 68429
+  },
+  "cli_selected": {
+    "exit_code": 0
+  },
+  "cli_all": {
+    "exit_code": 0
+  },
+  "cli_invalid": {
+    "exit_code": 1
+  },
+  "cli_interactive": {
+    "exit_code": 0
+  },
+  "neighbor_protection_overlap_clipping": "passed"
+}

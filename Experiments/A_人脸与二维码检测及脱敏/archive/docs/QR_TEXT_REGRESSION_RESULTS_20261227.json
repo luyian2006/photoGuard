@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-27",
+  "model_weights_retrained": false,
+  "matching": "one-to-one IoU >= 0.30, C feedback regression protocol",
+  "unit_tests": {
+    "count": 60,
+    "result": "passed"
+  },
+  "regression": {
+    "scope": "Local feedback/synthetic regression, not independent test accuracy. Screenshots retain existing UI annotations.",
+    "total_cases": 86,
+    "groups": {
+      "user_screenshots": {
+        "cases": 2,
+        "before": {
+          "gt": 0,
+          "predictions": 3,
+          "tp": 0,
+          "fn": 0,
+          "fp": 3,
+          "duplicates": 0,
+          "coverage_below_90": 0,
+          "coverage_100": 0
+        },
+        "after": {
+          "gt": 0,
+          "predictions": 0,
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "duplicates": 0,
+          "coverage_below_90": 0,
+          "coverage_100": 0
+        }
+      },
+      "generated_text": {
+        "cases": 12,
+        "before": {
+          "gt": 0,
+          "predictions": 36,
+          "tp": 0,
+          "fn": 0,
+          "fp": 36,
+          "duplicates": 0,
+          "coverage_below_90": 0,
+          "coverage_100": 0
+        },
+        "after": {
+          "gt": 0,
+          "predictions": 0,
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "duplicates": 0,
+          "coverage_below_90": 0,
+          "coverage_100": 0
+        }
+      },
+      "generated_text_with_qr": {
+        "cases": 4,
+        "before": {
+          "gt": 4,
+          "predictions": 28,
+          "tp": 4,
+          "fn": 0,
+          "fp": 24,
+          "duplicates": 0,
+          "coverage_below_90": 0,
+          "coverage_100": 4
+        },
+        "after": {
+          "gt": 4,
+          "predictions": 5,
+          "tp": 4,
+          "fn": 0,
+          "fp": 1,
+          "duplicates": 0,
+          "coverage_below_90": 0,
+          "coverage_100": 4
+        }
+      },
+      "c_feedback": {
+        "cases": 57,
+        "before": {
+          "gt": 30,
+          "predictions": 30,
+          "tp": 30,
+          "fn": 0,
+          "fp": 0,
+          "duplicates": 0,
+          "coverage_below_90": 0,
+          "coverage_100": 30
+        },
+        "after": {
+          "gt": 30,
+          "predictions": 30,
+          "tp": 30,
+          "fn": 0,
+          "fp": 0,
+          "duplicates": 0,
+          "coverage_below_90": 0,
+          "coverage_100": 30
+        }
+      }
+    },
+    "final_gate_replay_mismatches": [],
+    "unlabeled_candidate_counts": {
+      "R01": [
+        1,
+        1
+      ],
+      "R02": [
+        1,
+        1
+      ],
+      "R03": [
+        2,
+        2
+      ],
+      "R04": [
+        1,
+        1
+      ],
+      "R05": [
+        1,
+        1
+      ],
+      "example_qr": [
+        1,
+        1
+      ],
+      "example_multi_small_edge_occluded": [
+        3,
+        3
+      ],
+      "example_qr_fullframe_failure": [
+        1,
+        1
+      ],
+      "example_mixed": [
+        1,
+        1
+      ],
+      "example_blank": [
+        0,
+        0
+      ],
+      "low_contrast": [
+        1,
+        1
+      ]
+    }
+  },
+  "validation_subset": {
+    "cases": 63,
+    "positive_images": 39,
+    "negative_images": 24,
+    "seed": 20261227,
+    "scope": "All QR-positive frozen validation images + 24 seeded negatives. Gate replay on identical merged inference; not an independent test set.",
+    "before": {
+      "gt": 49,
+      "predictions": 123,
+      "tp": 45,
+      "fn": 4,
+      "fp": 78,
+      "duplicates": 0,
+      "coverage_below_90": 0,
+      "coverage_100": 45,
+      "small_gt": 10,
+      "small_tp": 9
+    },
+    "after": {
+      "gt": 49,
+      "predictions": 58,
+      "tp": 45,
+      "fn": 4,
+      "fp": 13,
+      "duplicates": 0,
+      "coverage_below_90": 0,
+      "coverage_100": 45,
+      "small_gt": 10,
+      "small_tp": 9
+    }
+  },
+  "limits": [
+    "Development regression and existing validation subset, not independent test accuracy.",
+    "User inputs are already annotated screenshots.",
+    "One residual extra candidate remains in four generated text-plus-QR images.",
+    "Four existing misses and thirteen false positives remain on the 63-image validation subset.",
+    "Five real scenes lack target-level ground truth."
+  ]
+}

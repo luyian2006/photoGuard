@@ -1,0 +1,9 @@
+﻿experiment,group,targets,tp,fn,recall
+A0,medium,3,2,1,0.6666666666666666
+A0,small,22,0,22,0.0
+A1,medium,3,3,0,1.0
+A1,small,22,12,10,0.5454545454545454
+A2,medium,3,3,0,1.0
+A2,small,22,8,14,0.36363636363636365
+A3,medium,3,3,0,1.0
+A3,small,22,8,14,0.36363636363636365

@@ -1,0 +1,12 @@
+{
+  "status": "BLOCKED",
+  "gradient_updates": 0,
+  "checkpoint_created": false,
+  "reasons": [
+    "Official full source/checkpoint retrieval not completed; architecture and weight compatibility not locally verified",
+    "Current official labelv2 parser drops empty annotations in training mode; original negative samples and ignore loss semantics need adapter validation",
+    "Installed PyTorch 2.11.0+cpu has no CUDA runtime; independent GPU environment not provisioned"
+  ],
+  "ufdd_gate": "BLOCKED: unresolved per-image license",
+  "initialization": "NONE: no training started"
+}

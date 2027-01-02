@@ -1,0 +1,177 @@
+{
+  "status": "PASS",
+  "confirmation_images": 48,
+  "selection_overlap": 0,
+  "thresholds_unchanged": {
+    "YuNet_original": {
+      "task": "A",
+      "ta": 0.65,
+      "tb": null
+    },
+    "SCRFD_review": {
+      "task": "B",
+      "ta": null,
+      "tb": 0.3
+    },
+    "Fusion_review": {
+      "task": "C",
+      "ta": 0.5,
+      "tb": 0.3
+    }
+  },
+  "frozen_before_confirmation": true,
+  "all_three_policies_independent_matching": "48 x 3: EXACT counts, assignments and coverage",
+  "original_commits_unchanged": 2,
+  "historical_YuNet": "48 per-image TP/FP/candidate counts exact (runner assertion)",
+  "raw_probe": {
+    "id": "wider_train:17--Ceremony/17_Ceremony_Ceremony_17_87.jpg",
+    "actual_output_shapes": [
+      [
+        51200,
+        1
+      ],
+      [
+        12800,
+        1
+      ],
+      [
+        3200,
+        1
+      ],
+      [
+        51200,
+        4
+      ],
+      [
+        12800,
+        4
+      ],
+      [
+        3200,
+        4
+      ]
+    ],
+    "counts_before_dedup": 579,
+    "after_dedup": 131,
+    "threshold_before_vs_after_lowfloor_dedup": "EXACT",
+    "independent_decode": "EXACT",
+    "lowfloor_candidates_before": 9729,
+    "lowfloor_after": 9161,
+    "score_distributions": [
+      {
+        "stride": 8,
+        "quantiles": [
+          0.000397413969039917,
+          0.0030750036239624023,
+          0.0044476985931396484,
+          0.006935231387615204,
+          0.01383623480796814,
+          0.34373772144317627,
+          0.873826265335083
+        ],
+        "count_ge_001": 7426,
+        "count_ge_003": 2818,
+        "count_ge_03": 579
+      },
+      {
+        "stride": 16,
+        "quantiles": [
+          0.0017039477825164795,
+          0.006154358386993408,
+          0.007254347205162048,
+          0.008572109043598175,
+          0.009945335797965527,
+          0.013934954069554806,
+          0.043721795082092285
+        ],
+        "count_ge_001": 1226,
+        "count_ge_003": 6,
+        "count_ge_03": 0
+      },
+      {
+        "stride": 32,
+        "quantiles": [
+          0.004380017518997192,
+          0.011188603937625885,
+          0.01214146614074707,
+          0.013250105082988739,
+          0.015254581347107887,
+          0.019733939319849014,
+          0.037431567907333374
+        ],
+        "count_ge_001": 2918,
+        "count_ge_003": 8,
+        "count_ge_03": 0
+      }
+    ],
+    "extra_audit_ms": 739.2834999918705,
+    "extra_forward_calls": 0
+  },
+  "complementarity": {
+    "gained_vs_B": 16,
+    "lost_vs_B": 0,
+    "gained_vs_A": 271,
+    "lost_vs_A": 0
+  },
+  "size_groups": {
+    "YuNet_original": {
+      "tiny_lt10": {
+        "gt": 479,
+        "tp": 57
+      },
+      "small10_32": {
+        "gt": 1001,
+        "tp": 741
+      },
+      "medium32_96": {
+        "gt": 233,
+        "tp": 217
+      },
+      "large96plus": {
+        "gt": 27,
+        "tp": 26
+      }
+    },
+    "SCRFD_review": {
+      "tiny_lt10": {
+        "gt": 479,
+        "tp": 138
+      },
+      "small10_32": {
+        "gt": 1001,
+        "tp": 901
+      },
+      "medium32_96": {
+        "gt": 233,
+        "tp": 230
+      },
+      "large96plus": {
+        "gt": 27,
+        "tp": 27
+      }
+    },
+    "Fusion_review": {
+      "tiny_lt10": {
+        "gt": 479,
+        "tp": 143
+      },
+      "small10_32": {
+        "gt": 1001,
+        "tp": 912
+      },
+      "medium32_96": {
+        "gt": 233,
+        "tp": 230
+      },
+      "large96plus": {
+        "gt": 27,
+        "tp": 27
+      }
+    }
+  },
+  "new_tp_count": 271,
+  "new_tp_min_iou": 0.502878621973065,
+  "memoized_full_identity": "exact content; repeated checks use one cached read per ID set",
+  "full_started": false,
+  "no_model_inference_in_acceptance": true
+}

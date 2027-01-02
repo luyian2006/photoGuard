@@ -1,0 +1,59 @@
+{
+  "seed": 20261231,
+  "face_quotas": {
+    "distractor": 222,
+    "snow": 41,
+    "rain": 37,
+    "haze": 27,
+    "illumination": 36,
+    "focus": 13,
+    "motion": 18,
+    "lens": 6
+  },
+  "qr_quotas": {
+    "blurred": 34,
+    "bright_spots": 24,
+    "brightness": 21,
+    "close": 30,
+    "curved": 37,
+    "damaged": 28,
+    "glare": 37,
+    "high_version": 25,
+    "lots": 5,
+    "monitor": 13,
+    "nominal": 48,
+    "noncompliant": 12,
+    "pathological": 17,
+    "perspective": 26,
+    "rotations": 33,
+    "shadows": 10
+  },
+  "required_qr_holdout_ids": [
+    "boofcv:qrcodes/detection/blurred/image008.jpg",
+    "boofcv:qrcodes/detection/nominal/image024.jpg"
+  ],
+  "sources": [
+    {
+      "path": "C:\\Users\\31802\\Desktop\\计算机视觉与多媒体信息处理\\PhotoGuard_A\\experiments\\final_independent_test\\frozen\\face.jsonl",
+      "sha256": "d007db3825bcb98b407890171adbecb265fd48e5d4fe87d470014b155fd55c35"
+    },
+    {
+      "path": "C:\\Users\\31802\\Desktop\\计算机视觉与多媒体信息处理\\PhotoGuard_A\\experiments\\final_independent_test\\frozen\\qr.jsonl",
+      "sha256": "5a43f2477aee37e284dbf32561efd86f4217bbbcdb5f4970d1252cd82f942890"
+    },
+    {
+      "path": "C:\\Users\\31802\\Desktop\\计算机视觉与多媒体信息处理\\PhotoGuard_A\\experiments\\final_independent_test\\audit\\qr_full_inventory.jsonl",
+      "sha256": "f8b1e45716c00479364aea64b347671fda03026f31f5cd09b8d79bcaadccb39b"
+    },
+    {
+      "path": "C:\\Users\\31802\\Desktop\\计算机视觉与多媒体信息处理\\PhotoGuard_A\\experiments\\final_independent_test\\frozen\\config.json",
+      "sha256": "eabd6e521bb10b85414e7c74ae25815674c92bca9117aaa071cfed23e5bf4894"
+    },
+    {
+      "path": "C:\\Users\\31802\\Desktop\\计算机视觉与多媒体信息处理\\PhotoGuard_A\\experiments\\final_independent_test\\frozen\\lock.json",
+      "sha256": "5d1a516d48fbc25a7af3a20a333313c0679e5135c683883605602612cff134cb"
+    }
+  ],
+  "outcomes_not_used_for_selection": true,
+  "face_selection_not_conditioned_on_completion": true
+}

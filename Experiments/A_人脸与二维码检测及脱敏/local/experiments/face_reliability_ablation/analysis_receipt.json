@@ -1,0 +1,9 @@
+{
+  "A0_full_recomputed": true,
+  "images": 400,
+  "trace_images": 2,
+  "original_result_sha256": "0858339e4a79d80de2af3d98cc7d2c49e4b7aaf828447ce3091bf8f543d34c11",
+  "full_inference_started_by_analysis": false,
+  "known_original_hash": "5b27cb8d11b7dcf47de042c90e08e798bb0d0bd1886fea9758c91e9ca6fde629",
+  "source_database_unchanged": true
+}

@@ -1,0 +1,142 @@
+{
+  "status": "PASS WITH MINOR ISSUES",
+  "scope": "A module final delivery on supplied samples; not a population accuracy benchmark",
+  "measured": {
+    "image_files_opened": 117,
+    "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+    "versions": {
+      "opencv-python": "4.14.0.94",
+      "numpy": "2.4.0",
+      "Pillow": "12.0.0"
+    },
+    "demos": [
+      {
+        "directory": "outputs\\final_demo\\all",
+        "original_reference": "test_real\\02.jpg",
+        "counts": {
+          "face": 17,
+          "qr": 2
+        },
+        "selected_ids": [
+          "F001",
+          "F002",
+          "F003",
+          "F004",
+          "F005",
+          "F006",
+          "F007",
+          "F008",
+          "F009",
+          "F010",
+          "F011",
+          "F012",
+          "F013",
+          "F014",
+          "F015",
+          "F016",
+          "F017",
+          "Q001",
+          "Q002"
+        ],
+        "method": "solid",
+        "outside_mask_identical": true
+      },
+      {
+        "directory": "outputs\\final_demo\\dual_qr",
+        "original_reference": "test_real\\02.jpg",
+        "counts": {
+          "face": 17,
+          "qr": 2
+        },
+        "selected_ids": [],
+        "method": "solid",
+        "outside_mask_identical": true
+      },
+      {
+        "directory": "outputs\\final_demo\\interactive",
+        "original_reference": "examples\\test.jpg",
+        "counts": {
+          "face": 1,
+          "qr": 2
+        },
+        "selected_ids": [
+          "F001"
+        ],
+        "method": "solid",
+        "outside_mask_identical": true
+      },
+      {
+        "directory": "outputs\\final_demo\\mixed",
+        "original_reference": "test_real\\02.jpg",
+        "counts": {
+          "face": 17,
+          "qr": 2
+        },
+        "selected_ids": [
+          "F015",
+          "Q001",
+          "Q002"
+        ],
+        "method": "blur",
+        "outside_mask_identical": true
+      },
+      {
+        "directory": "outputs\\final_demo\\multi_face",
+        "original_reference": "test_real\\02.jpg",
+        "counts": {
+          "face": 17,
+          "qr": 2
+        },
+        "selected_ids": [],
+        "method": "solid",
+        "outside_mask_identical": true
+      },
+      {
+        "directory": "outputs\\final_demo\\one_face",
+        "original_reference": "test_real\\02.jpg",
+        "counts": {
+          "face": 17,
+          "qr": 2
+        },
+        "selected_ids": [
+          "F010"
+        ],
+        "method": "mosaic",
+        "outside_mask_identical": true
+      },
+      {
+        "directory": "outputs\\final_demo\\one_qr",
+        "original_reference": "test_real\\02.jpg",
+        "counts": {
+          "face": 17,
+          "qr": 2
+        },
+        "selected_ids": [
+          "Q001"
+        ],
+        "method": "solid",
+        "outside_mask_identical": true
+      }
+    ]
+  },
+  "verified": {
+    "source_and_original_hashes_unchanged": {
+      "algorithms\\face_detector.py": true,
+      "algorithms\\image_io.py": true,
+      "algorithms\\masks.py": true,
+      "algorithms\\qr_detector.py": true,
+      "algorithms\\redaction.py": true,
+      "algorithms\\regions.py": true,
+      "algorithms\\visualization.py": true,
+      "algorithms\\__init__.py": true,
+      "demo.py": true,
+      "test_real\\01_single_face.jpg": true,
+      "test_real\\02.jpg": true
+    },
+    "api_documented_example_runs": true,
+    "local_document_links_exist": true,
+    "model_license_present": true,
+    "all_output_images_readable": true
+  },
+  "minor_issue": "Existing shared global environment has unrelated weasyprint/tinycss2 and zhipuai/pyjwt conflicts; no changes to those packages. Clean-venv installation was documented, not reinstalled in this audit."
+}

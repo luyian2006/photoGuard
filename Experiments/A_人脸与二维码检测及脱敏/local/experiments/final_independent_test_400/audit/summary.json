@@ -1,0 +1,143 @@
+{
+  "raw_quality": {
+    "face": {
+      "images": 6424,
+      "targets": 10895,
+      "positive_images": 2974,
+      "negative_images": 3450,
+      "small_targets": 5390,
+      "scenes": {
+        "rain": 628,
+        "lens": 95,
+        "focus": 205,
+        "illumination": 612,
+        "motion": 312,
+        "snow": 680,
+        "haze": 442,
+        "distractor": 3450
+      },
+      "scales": {
+        "large": 1064,
+        "medium": 4441,
+        "small": 5390
+      },
+      "single_code_images": 1071,
+      "multi_code_images": 1903,
+      "unreadable": 0,
+      "invalid_annotations": 0,
+      "exif_transformed_images": 0
+    },
+    "qr": {
+      "images": 536,
+      "targets": 1232,
+      "positive_images": 536,
+      "negative_images": 0,
+      "small_targets": 0,
+      "scenes": {
+        "blurred": 45,
+        "bright_spots": 32,
+        "brightness": 28,
+        "close": 40,
+        "curved": 50,
+        "damaged": 37,
+        "glare": 50,
+        "high_version": 33,
+        "lots": 7,
+        "monitor": 17,
+        "nominal": 65,
+        "noncompliant": 16,
+        "pathological": 23,
+        "perspective": 35,
+        "rotations": 44,
+        "shadows": 14
+      },
+      "scales": {
+        "large": 1096,
+        "medium": 136
+      },
+      "single_code_images": 368,
+      "multi_code_images": 168,
+      "unreadable": 0,
+      "invalid_annotations": 0,
+      "exif_transformed_images": 24
+    }
+  },
+  "boofcv_all_files": 562,
+  "boofcv_detection_files": 536,
+  "boofcv_excluded_decode_files": 26,
+  "frozen_face": {
+    "images": 400,
+    "targets": 632,
+    "positive_images": 178,
+    "negative_images": 222,
+    "small_targets": 283,
+    "scenes": {
+      "distractor": 222,
+      "snow": 41,
+      "rain": 37,
+      "haze": 27,
+      "illumination": 36,
+      "focus": 13,
+      "motion": 18,
+      "lens": 6
+    },
+    "scales": {
+      "medium": 276,
+      "small": 283,
+      "large": 73
+    },
+    "single_code_images": 64,
+    "multi_code_images": 114
+  },
+  "frozen_qr": {
+    "images": 400,
+    "targets": 913,
+    "positive_images": 400,
+    "negative_images": 0,
+    "small_targets": 0,
+    "scenes": {
+      "nominal": 48,
+      "perspective": 26,
+      "rotations": 33,
+      "glare": 37,
+      "bright_spots": 24,
+      "brightness": 21,
+      "lots": 5,
+      "shadows": 10,
+      "curved": 37,
+      "pathological": 17,
+      "monitor": 13,
+      "damaged": 28,
+      "close": 30,
+      "blurred": 34,
+      "noncompliant": 12,
+      "high_version": 25
+    },
+    "scales": {
+      "medium": 60,
+      "large": 853
+    },
+    "single_code_images": 270,
+    "multi_code_images": 130
+  },
+  "qr_limited_holdout": {
+    "images": 2,
+    "targets": 2,
+    "positive_images": 2,
+    "negative_images": 0,
+    "small_targets": 0,
+    "scenes": {
+      "blurred": 1,
+      "nominal": 1
+    },
+    "scales": {
+      "large": 2
+    },
+    "single_code_images": 2,
+    "multi_code_images": 0
+  },
+  "qr_scope": "400 train/val-disjoint BoofCV images; report all 400 plus a separate two-file limited holdout subset",
+  "original_experiment": "C:\\Users\\31802\\Desktop\\计算机视觉与多媒体信息处理\\PhotoGuard_A\\experiments\\final_independent_test",
+  "source_audit_sha256": "e3b4b4e5a6c49a62f67da7aa7c0e2743f54f9dfa0425bce4b8bb54e1b0aeb383",
+  "independence_definition": "No detected overlap with project training and validation sets; historical development contact disclosed separately, not an exclusion gate"
+}

@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "images": 3226,
+  "F0_operating_point_counts_exactly_reproduced": true,
+  "AP_integral_verified": true,
+  "privacy_rule_verified": true,
+  "score_floor": 0.01,
+  "full_score_AP_claimed": false
+}

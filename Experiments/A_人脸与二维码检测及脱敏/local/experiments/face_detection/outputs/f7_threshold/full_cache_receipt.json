@@ -1,0 +1,25 @@
+{
+  "files": [
+    {
+      "path": "experiments\\face_detection\\outputs\\f7\\smoke\\predictions.sqlite",
+      "sha256": "2ec9ef6580b562e83d54383e74ad17003a9ba7834260381e9244b15a196d6db3"
+    },
+    {
+      "path": "experiments\\face_detection\\outputs\\f7_threshold\\confirm48\\predictions.sqlite",
+      "sha256": "fe8d9dcaeee1ef76e5fc7dc7e32352a71f9a040fa2f78562775f5e8dcedc16ad"
+    },
+    {
+      "path": "experiments\\face_detection\\outputs\\f7_threshold\\confirm48\\identity.json",
+      "sha256": "4c8dbd7c2d63e636f657b9a4a15f5e3e8335e375e062a2633b4c14edb99cc080"
+    },
+    {
+      "path": "experiments\\face_detection\\outputs\\f7_threshold\\frozen_plan.json",
+      "sha256": "4a477293425325926ddd038f772f8bf3a7a8746c293bda51f9a2e4c340b39f7b"
+    },
+    {
+      "path": "experiments\\face_detection\\outputs\\f7_threshold\\execution_plan.json",
+      "sha256": "f0d6df5d5266e9b512867a3e735bc1145b39961e650e17e9faf78bc59c9c11d5"
+    }
+  ],
+  "note": "Quiescent source caches verified once per manual full Run/Resume before reuse"
+}

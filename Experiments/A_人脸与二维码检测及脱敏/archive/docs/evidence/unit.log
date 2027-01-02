@@ -1,0 +1,22 @@
+test_all_methods (test_contract.Contract.test_all_methods) ... ok
+test_bad_image (test_contract.Contract.test_bad_image) ... ok
+test_corrupt_model (test_contract.Contract.test_corrupt_model) ... ok
+test_exif (test_contract.Contract.test_exif) ... ok
+test_export (test_contract.Contract.test_export) ... ok
+test_ids (test_contract.Contract.test_ids) ... ok
+test_invalid_image (test_contract.Contract.test_invalid_image) ... ok
+test_missing_model (test_contract.Contract.test_missing_model) ... ok
+test_output_collision (test_contract.Contract.test_output_collision) ... ok
+test_overlap (test_contract.Contract.test_overlap) ... ok
+test_parameters (test_contract.Contract.test_parameters) ... ok
+test_polygon (test_contract.Contract.test_polygon) ... ok
+test_preview (test_contract.Contract.test_preview) ... ok
+test_protected (test_contract.Contract.test_protected) ... ok
+test_qr_missing_model (test_contract.Contract.test_qr_missing_model) ... ok
+test_rectangle_fallback (test_contract.Contract.test_rectangle_fallback) ... ok
+test_selection (test_contract.Contract.test_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.576s
+
+OK

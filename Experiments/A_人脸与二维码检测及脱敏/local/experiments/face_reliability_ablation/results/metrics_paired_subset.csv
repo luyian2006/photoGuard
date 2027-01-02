@@ -1,0 +1,5 @@
+﻿group,scope,status,images,expected_images,targets,tp,fp,fn,precision,recall,f1,small_targets,small_tp,small_fn,small_recall,medium_targets,medium_tp,medium_fn,medium_recall,large_targets,large_tp,large_fn,large_recall,fp_per_image,negative_images,negative_images_with_fp,negative_false_alarm_rate,mean_gt_coverage,coverage_ge95_targets,coverage_ge95_ratio,fn_reduced_vs_A0,fp_added_vs_A0,newly_matched_gt,lost_previously_matched_gt
+A0,paired_trace_subset,COMPLETE,2,2,25,2,2,23,0.5,0.08,0.13793103448275862,22,0,22,0.0,3,2,1,0.6666666666666666,0,0,0,,1.0,0,0,,0.11860740740740741,3,0.12,0,0,0,0
+A1,paired_trace_subset,COMPLETE,2,2,25,15,31,10,0.32608695652173914,0.6,0.4225352112676056,22,12,10,0.5454545454545454,3,3,0,1.0,0,0,0,,15.5,0,0,,0.9086098547479352,19,0.76,13,29,13,0
+A2,paired_trace_subset,COMPLETE,2,2,25,11,5,14,0.6875,0.44,0.5365853658536586,22,8,14,0.36363636363636365,3,3,0,1.0,0,0,0,,2.5,0,0,,0.5781742572070746,13,0.52,9,3,9,0
+A3,paired_trace_subset,COMPLETE,2,2,25,11,5,14,0.6875,0.44,0.5365853658536586,22,8,14,0.36363636363636365,3,3,0,1.0,0,0,0,,2.5,0,0,,0.5781742572070746,13,0.52,9,3,9,0

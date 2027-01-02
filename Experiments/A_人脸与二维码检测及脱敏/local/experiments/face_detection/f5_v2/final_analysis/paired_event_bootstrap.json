@@ -1,0 +1,14 @@
+{
+  "threshold": 0.65,
+  "resamples": 2000,
+  "event_groups": 6,
+  "scale_minus_control": [
+    -0.023491634274125373,
+    -0.004607852548718427
+  ],
+  "control_minus_B_F4": [
+    -0.010271774020971569,
+    -0.0021291009387399695
+  ],
+  "limits": "Internal dev and one training seed; thresholds/checkpoints already selected on same dev; six events only; not independent generalization proof"
+}

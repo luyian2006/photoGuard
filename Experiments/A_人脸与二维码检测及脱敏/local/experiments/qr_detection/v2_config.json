@@ -1,0 +1,12 @@
+{
+  "experiment": "zvz_v8n_hardneg_v2",
+  "mining_confidence": 0.25,
+  "maximum_review_images": 80,
+  "hard_negative_repeats": 2,
+  "small_positive_repeats": 3,
+  "training": {
+    "epochs": 30,
+    "batch": 8,
+    "lr0": 0.0003
+  }
+}

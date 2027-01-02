@@ -1,0 +1,9 @@
+{
+  "floor": 0.01,
+  "nms": 0.3,
+  "top_k": 1000000,
+  "rule": "Among thresholds with precision>=0.90 and FP/image<=1, maximize recall; tie higher threshold. If infeasible report no selection.",
+  "model_sha": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+  "manifest_sha": "91f8ab32e719d12b41e8040149250463825e7d31ac1326833bbc3d7a04f2f938",
+  "threads": 1
+}

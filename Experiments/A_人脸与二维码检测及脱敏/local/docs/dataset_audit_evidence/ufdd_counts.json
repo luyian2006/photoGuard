@@ -1,0 +1,65 @@
+{
+  "UFDD-annotationfile/UFDD_split/UFDD_val_bbx_gt-woDistractor.txt": {
+    "images": 2974,
+    "unique_names": 2974,
+    "boxes": 10895,
+    "zero_images": 0,
+    "conditions": {
+      "rain": 628,
+      "lens": 95,
+      "focus": 205,
+      "illumination": 612,
+      "motion": 312,
+      "snow": 680,
+      "haze": 442
+    },
+    "field_lengths": {
+      "9": 10895
+    },
+    "tail_values": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "nonpositive_wh": 0,
+    "small_area_lt1024": 5390,
+    "small_percent": 49.4722349701698
+  },
+  "UFDD-annotationfile/UFDD_split/UFDD_val_bbx_gt.txt": {
+    "images": 6424,
+    "unique_names": 6424,
+    "boxes": 10895,
+    "zero_images": 3450,
+    "conditions": {
+      "rain": 628,
+      "lens": 95,
+      "focus": 205,
+      "illumination": 612,
+      "motion": 312,
+      "snow": 680,
+      "haze": 442,
+      "distractor": 3450
+    },
+    "field_lengths": {
+      "9": 10895
+    },
+    "tail_values": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "nonpositive_wh": 0,
+    "small_area_lt1024": 5390,
+    "small_percent": 49.4722349701698
+  },
+  "source_records": 6441,
+  "source_url_dash": 4345
+}

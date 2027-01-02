@@ -1,0 +1,155 @@
+{
+  "frozen_time_ns": 1797409804124174600,
+  "manifest_sha256": "e027de7608bf34f6267e32d020128be373d28d4f16c2fd890a9dac56734101ce",
+  "model_sha256": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+  "yunet_sha256": "4e108f67666a3af5bdc4b7e5bf44e18f19b030a5f4b4f988d0ea996413481a4c",
+  "source_cache_sha256": "2ec9ef6580b562e83d54383e74ad17003a9ba7834260381e9244b15a196d6db3",
+  "sensitivity_sha256": "de9794967e4ac376c6634ac0a33234d09f69437e35ab15844d41b77a9e0c574c",
+  "thresholds": [
+    0.01,
+    0.025,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.65
+  ],
+  "policies": {
+    "YuNet_original": {
+      "task": "A",
+      "ta": 0.65,
+      "tb": null
+    },
+    "SCRFD_review": {
+      "task": "B",
+      "ta": null,
+      "tb": 0.3
+    },
+    "Fusion_review": {
+      "task": "C",
+      "ta": 0.5,
+      "tb": 0.3
+    },
+    "Fusion_FN1": {
+      "task": "C",
+      "ta": 0.01,
+      "tb": 0.025
+    },
+    "Fusion_FN0": {
+      "task": "C",
+      "ta": 0.01,
+      "tb": 0.01
+    }
+  },
+  "reasons": {
+    "SCRFD_review": "Among requested grid: min FP under FN<=9 (~96% Recall) on selection 12.",
+    "Fusion_review": "Min FP under FN<=8 (~96.46% Recall); keep one fewer selection FN than SCRFD_review, with independent A/B thresholds.",
+    "Fusion_FN1": "Strict FN<=1 minimum FP fusion",
+    "Fusion_FN0": "Strict FN=0 minimum FP fusion"
+  },
+  "no_F1_or_precision_selection": true,
+  "postprocess": "Unchanged conservative SCRFD near-duplicate rules and exact cross-model dedup, A then B fixed order",
+  "seed": 20261218,
+  "confirmation_ids": [
+    "wider_train:17--Ceremony/17_Ceremony_Ceremony_17_87.jpg",
+    "wider_train:17--Ceremony/17_Ceremony_Ceremony_17_382.jpg",
+    "wider_train:17--Ceremony/17_Ceremony_Ceremony_17_626.jpg",
+    "wider_train:17--Ceremony/17_Ceremony_Ceremony_17_1026.jpg",
+    "wider_train:17--Ceremony/17_Ceremony_Ceremony_17_9.jpg",
+    "wider_train:17--Ceremony/17_Ceremony_Ceremony_17_495.jpg",
+    "wider_train:17--Ceremony/17_Ceremony_Ceremony_17_717.jpg",
+    "wider_train:17--Ceremony/17_Ceremony_Ceremony_17_633.jpg",
+    "wider_train:17--Ceremony/17_Ceremony_Ceremony_17_111.jpg",
+    "wider_train:17--Ceremony/17_Ceremony_Ceremony_17_443.jpg",
+    "wider_train:18--Concerts/18_Concerts_Concerts_18_649.jpg",
+    "wider_train:18--Concerts/18_Concerts_Concerts_18_731.jpg",
+    "wider_train:18--Concerts/18_Concerts_Concerts_18_328.jpg",
+    "wider_train:18--Concerts/18_Concerts_Concerts_18_542.jpg",
+    "wider_train:18--Concerts/18_Concerts_Concerts_18_606.jpg",
+    "wider_train:18--Concerts/18_Concerts_Concerts_18_949.jpg",
+    "wider_train:18--Concerts/18_Concerts_Concerts_18_834.jpg",
+    "wider_train:18--Concerts/18_Concerts_Concerts_18_335.jpg",
+    "wider_train:18--Concerts/18_Concerts_Concerts_18_376.jpg",
+    "wider_train:18--Concerts/18_Concerts_Concerts_18_63.jpg",
+    "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_157.jpg",
+    "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_983.jpg",
+    "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_792.jpg",
+    "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_578.jpg",
+    "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_344.jpg",
+    "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_230.jpg",
+    "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_181.jpg",
+    "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_227.jpg",
+    "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_342.jpg",
+    "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_402.jpg",
+    "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_137.jpg",
+    "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_60.jpg",
+    "wider_train:51--Dresses/51_Dresses_wearingdress_51_885.jpg",
+    "wider_train:51--Dresses/51_Dresses_wearingdress_51_201.jpg",
+    "wider_train:51--Dresses/51_Dresses_wearingdress_51_629.jpg",
+    "wider_train:51--Dresses/51_Dresses_wearingdress_51_984.jpg",
+    "wider_train:51--Dresses/51_Dresses_wearingdress_51_165.jpg",
+    "wider_train:51--Dresses/51_Dresses_wearingdress_51_624.jpg",
+    "wider_train:51--Dresses/51_Dresses_wearingdress_51_271.jpg",
+    "wider_train:6--Funeral/6_Funeral_Funeral_6_151.jpg",
+    "wider_train:6--Funeral/6_Funeral_Funeral_6_692.jpg",
+    "wider_train:6--Funeral/6_Funeral_Funeral_6_552.jpg",
+    "wider_train:6--Funeral/6_Funeral_Funeral_6_95.jpg",
+    "wider_train:6--Funeral/6_Funeral_Funeral_6_541.jpg",
+    "wider_train:6--Funeral/6_Funeral_Funeral_6_172.jpg",
+    "wider_train:6--Funeral/6_Funeral_Funeral_6_214.jpg",
+    "wider_train:6--Funeral/6_Funeral_Funeral_6_87.jpg",
+    "wider_train:6--Funeral/6_Funeral_Funeral_6_890.jpg"
+  ],
+  "selection_ids": [
+    "wider_train:17--Ceremony/17_Ceremony_Ceremony_17_44.jpg",
+    "wider_train:18--Concerts/18_Concerts_Concerts_18_738.jpg",
+    "wider_train:18--Concerts/18_Concerts_Concerts_18_880.jpg",
+    "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_238.jpg",
+    "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_513.jpg",
+    "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_537.jpg",
+    "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_267.jpg",
+    "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_70.jpg",
+    "wider_train:51--Dresses/51_Dresses_wearingdress_51_470.jpg",
+    "wider_train:6--Funeral/6_Funeral_Funeral_6_130.jpg",
+    "wider_train:6--Funeral/6_Funeral_Funeral_6_468.jpg",
+    "wider_train:6--Funeral/6_Funeral_Funeral_6_775.jpg"
+  ],
+  "strata": {
+    "tiny": {
+      "pool": 110,
+      "selected": 8
+    },
+    "small": {
+      "pool": 318,
+      "selected": 8
+    },
+    "heavy": {
+      "pool": 321,
+      "selected": 8
+    },
+    "dense": {
+      "pool": 113,
+      "selected": 8
+    },
+    "ordinary": {
+      "pool": 1062,
+      "selected": 8
+    },
+    "large": {
+      "pool": 715,
+      "selected": 8
+    }
+  },
+  "confirmation_groups": {
+    "tiny": 12,
+    "small": 30,
+    "heavy": 27,
+    "dense": 18,
+    "ordinary": 30,
+    "large": 17
+  },
+  "timing_floor": 0.01,
+  "no_confirmation_retuning": true
+}

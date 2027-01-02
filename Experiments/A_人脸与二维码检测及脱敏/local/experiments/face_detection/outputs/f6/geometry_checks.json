@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "geometry": [
+    {
+      "size": [
+        1,
+        1
+      ],
+      "windows": 1,
+      "coverage": "full",
+      "mapping": "PASS"
+    },
+    {
+      "size": [
+        101,
+        63
+      ],
+      "windows": 4,
+      "coverage": "full",
+      "mapping": "PASS"
+    },
+    {
+      "size": [
+        640,
+        480
+      ],
+      "windows": 4,
+      "coverage": "full",
+      "mapping": "PASS"
+    },
+    {
+      "size": [
+        1921,
+        1081
+      ],
+      "windows": 4,
+      "coverage": "full",
+      "mapping": "PASS"
+    },
+    {
+      "size": [
+        4000,
+        3000
+      ],
+      "windows": 4,
+      "coverage": "full",
+      "mapping": "PASS"
+    }
+  ],
+  "dense_adjacent_preserved": true,
+  "duplicate_ignore_order": true,
+  "union_coverage": true
+}

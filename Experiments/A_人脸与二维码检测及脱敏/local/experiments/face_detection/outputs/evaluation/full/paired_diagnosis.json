@@ -1,0 +1,97 @@
+{
+  "comparisons": {
+    "A_original vs A_F4": {
+      "direction": "right minus left",
+      "recall_delta": 0.08266005318060954,
+      "small_recall_delta": 0.09851307711416304,
+      "percentile95_CI_recall_small": [
+        [
+          0.07403230660587413,
+          0.09282053887590741
+        ],
+        [
+          0.08588918830687944,
+          0.11291280891444253
+        ]
+      ]
+    },
+    "A_F4 vs A_F2": {
+      "direction": "right minus left",
+      "recall_delta": -0.004090816117815532,
+      "small_recall_delta": -0.002661556478228466,
+      "percentile95_CI_recall_small": [
+        [
+          -0.006197237875788504,
+          -0.0020193816375743893
+        ],
+        [
+          -0.005245424192438183,
+          -7.952234595387305e-05
+        ]
+      ]
+    },
+    "A_F2 vs A_F3": {
+      "direction": "right minus left",
+      "recall_delta": 0.0015340560441808315,
+      "small_recall_delta": 0.0042230029454558005,
+      "percentile95_CI_recall_small": [
+        [
+          -0.0008054563696496236,
+          0.00372337597242347
+        ],
+        [
+          0.0014056484069270487,
+          0.00715635523391841
+        ]
+      ]
+    },
+    "B_original vs B_F4": {
+      "direction": "right minus left",
+      "recall_delta": 0.06747289834321946,
+      "small_recall_delta": 0.08907342347137936,
+      "percentile95_CI_recall_small": [
+        [
+          0.05834513071838775,
+          0.0758210354739629
+        ],
+        [
+          0.07802276716965051,
+          0.09868249013274806
+        ]
+      ]
+    },
+    "B_F4 vs B_F2": {
+      "direction": "right minus left",
+      "recall_delta": -0.012988341174064222,
+      "small_recall_delta": -0.011249512047978971,
+      "percentile95_CI_recall_small": [
+        [
+          -0.015406718706218011,
+          -0.010379188471667659
+        ],
+        [
+          -0.014512819136292855,
+          -0.007887876252998355
+        ]
+      ]
+    },
+    "B_F2 vs B_F3": {
+      "direction": "right minus left",
+      "recall_delta": -0.007670280220904102,
+      "small_recall_delta": -0.00429397778487528,
+      "percentile95_CI_recall_small": [
+        [
+          -0.010576694097840783,
+          -0.004778614802991947
+        ],
+        [
+          -0.008117683468366391,
+          -0.0001976456115528248
+        ]
+      ]
+    }
+  },
+  "resamples": 500,
+  "seed": 20261210,
+  "limits": "Paired images, fixed thresholds selected on same Val; not multi-seed training, not independent test, does not model event-level scene correlation or threshold-selection uncertainty."
+}

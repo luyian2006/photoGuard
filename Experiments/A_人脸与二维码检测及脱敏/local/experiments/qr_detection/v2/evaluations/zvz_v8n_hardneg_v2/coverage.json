@@ -1,0 +1,4539 @@
+[
+  {
+    "model": "yolo_v1",
+    "threshold": 0.005,
+    "ground_truth": [
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0001.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9956899251168196
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0005.tif",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0013.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0022.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0024.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0027.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9993598140476314
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0028.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9993277891722266
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0032.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0033.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0036.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0042.tiff",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.8800719373898869
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0065.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9944600568817354
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0072.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.8689849398848715
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0124.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9999999999999999
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0141.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.993061031091941
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0174.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0186.jpeg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0188.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9996819294674296
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0194.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9290788204786192
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0197.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9990789724598143
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9997572025678375
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9718940793467666
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9999999999999998
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0216.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0217.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9998657032842598
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0218.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9925238778786788
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0219.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9873893989753441
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0220.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9896925586765095
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0221.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9967807701655796
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0222.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9976510218199056
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9917733940683432
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 2,
+        "small": true,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 3,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9954870123349626
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9983628966908962
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9996843878537133
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 3,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9738043594360346
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0245.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9960440033542197
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9896444891983287
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0295.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0296.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0298.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9988703754883187
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0311.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9858216279352022
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0314.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9997658925513698
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0317.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9557140261627907
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0319.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9993555448138782
+      }
+    ]
+  },
+  {
+    "model": "yolo_v1",
+    "threshold": 0.01,
+    "ground_truth": [
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0001.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9956899251168196
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0005.tif",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0013.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9975218821974361
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0022.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0024.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9973898527820918
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0027.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9993598140476317
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0028.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9993277891722266
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0032.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0033.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.995635430346106
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0036.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0042.tiff",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.8800719373898869
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0065.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9944600568817354
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0072.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.8689849398848715
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0124.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9999999999999999
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0141.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.993061031091941
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0174.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0186.jpeg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0188.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9996819294674296
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0194.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9290788204786192
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0197.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9990789724598143
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9997572025678375
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9718940793467666
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9807461628514117
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0216.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0217.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.992382035133945
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0218.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.990322089799391
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0219.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9873893989753441
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0220.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9896925586765097
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0221.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9927226332642908
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0222.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9953364356827312
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9917733940683433
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 2,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9951900396423353
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 3,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9954870123349626
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9970926982535604
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9996098523111572
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 3,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9738043594360346
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0245.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9713567331296589
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9856096258180009
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9960440033542197
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9896444891983287
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0295.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0296.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9621680778399325
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0298.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9988703754883187
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0311.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9858216279352022
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0314.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9997658925513698
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0317.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9557140261627907
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0319.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9986405493218581
+      }
+    ]
+  },
+  {
+    "model": "yolo_v1",
+    "threshold": 0.025,
+    "ground_truth": [
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0001.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9880266303856065
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0005.tif",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0013.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9975218821974361
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0022.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0024.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9909100437795885
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0027.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9978512153103376
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0028.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9975200986523657
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0032.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0033.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9926658728543443
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0036.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0042.tiff",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.8800719373898869
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0065.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9884816103710258
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0072.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.8424225064576896
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0124.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9999999999999999
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0141.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.993061031091941
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0174.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0186.jpeg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0188.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9877558233132255
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0194.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9290788204786192
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0197.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9990789724598143
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9962337328040081
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9704043952720283
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9790694892336566
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0216.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0217.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9857042020769647
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0218.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.990322089799391
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0219.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9751284079118214
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0220.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9896925586765097
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0221.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9720336028507779
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0222.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9571011161220909
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9917733940683433
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 2,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9951900396423353
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 3,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9954870123349626
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9970926982535604
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9996098523111572
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 3,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9738043594360346
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0245.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9856096258180009
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9849736136574734
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9356011718839075
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0295.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0296.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9621680778399325
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0298.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9988703754883187
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0311.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9319591288016117
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0314.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9997658925513698
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0317.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9557140261627907
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0319.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9986405493218581
+      }
+    ]
+  },
+  {
+    "model": "yolo_v1",
+    "threshold": 0.05,
+    "ground_truth": [
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0001.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9786252650112502
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0005.tif",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0013.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9975218821974361
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0022.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0024.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9909100437795885
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0027.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9978512153103373
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0028.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9975200986523658
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0032.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0033.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9926658728543443
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0036.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0042.tiff",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.8800719373898869
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0065.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9884816103710258
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0072.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.8424225064576896
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0124.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9999999999999999
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0141.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.993061031091941
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0174.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0186.jpeg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9523774896349216
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0188.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9719176309244034
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0194.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9290788204786192
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0197.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9990361929472956
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9962337328040081
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9704043952720283
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9790694892336566
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0216.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.95227202853641
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0217.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9857042020769647
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0218.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.990322089799391
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0219.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9751284079118214
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0220.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9896925586765097
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0221.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9720336028507779
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0222.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9571011161220909
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9855914287129435
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 2,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9837247725857069
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 3,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9954870123349626
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9970926982535604
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9916167997447561
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 3,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9738043594360346
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0245.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9856096258180009
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9561263429187941
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9356011718839075
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0295.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0296.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9584479540481162
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0298.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9988703754883187
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0311.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9171480100426628
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0314.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9997658925513698
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0317.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9557140261627907
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0319.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9986405493218581
+      }
+    ]
+  },
+  {
+    "model": "yolo_v1",
+    "threshold": 0.1,
+    "ground_truth": [
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0001.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9564381379347588
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0005.tif",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0013.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9975218821974361
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0022.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0024.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9909100437795885
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0027.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.979523140696146
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0028.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9789261346435025
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0032.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0033.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9926658728543443
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0036.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0042.tiff",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.8800719373898869
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0065.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.97372947467698
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0072.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.8424225064576896
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0124.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9999999999999999
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0141.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.993061031091941
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0174.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0186.jpeg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9523774896349216
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0188.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9719176309244034
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0194.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9290788204786192
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0197.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9990361929472956
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9962337328040081
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9704043952720283
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9790694892336566
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0216.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.95227202853641
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0217.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9857042020769647
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0218.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.990322089799391
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0219.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9751284079118214
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0220.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9896925586765097
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0221.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9720336028507779
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0222.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9571011161220909
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9855914287129435
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 2,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9837247725857069
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 3,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.99070865093469
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9885316295961364
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9916167997447561
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 3,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9738043594360346
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0245.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9856096258180009
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9561263429187941
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9356011718839075
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0295.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0296.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9584479540481162
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0298.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9963962152685596
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0311.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.8128786818912629
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0314.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9997658925513698
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0317.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9557140261627907
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0319.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9986405493218581
+      }
+    ]
+  },
+  {
+    "model": "yolo_v1",
+    "threshold": 0.25,
+    "ground_truth": [
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0001.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9564381379347588
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0005.tif",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0013.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9975218821974361
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0022.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0024.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9909100437795885
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0027.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.979523140696146
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0028.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9789261346435025
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0032.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0033.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9926658728543443
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0036.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0042.tiff",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.8800719373898869
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0065.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.97372947467698
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0072.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.8424225064576896
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0124.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0141.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9805749518203227
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0174.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0186.jpeg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9523774896349216
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0188.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9704012510999742
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0194.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9290788204786192
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0197.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9650785006009616
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9962337328040081
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9704043952720283
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9790694892336566
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0216.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.95227202853641
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0217.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9857042020769647
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0218.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.990322089799391
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0219.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9751284079118214
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0220.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9896925586765097
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0221.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9720336028507779
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0222.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9571011161220909
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9780209049297752
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 2,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9251868937599559
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 3,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9723147985178612
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9885316295961364
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9916167997447561
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 3,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9738043594360346
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0245.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9856096258180009
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9561263429187941
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9356011718839075
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0295.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0296.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9584479540481162
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0298.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9963962152685596
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0311.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.8128786818912629
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0314.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.975984756260702
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0317.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9557140261627907
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0319.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9870148402883832
+      }
+    ]
+  },
+  {
+    "model": "opencv_repaired",
+    "threshold": null,
+    "ground_truth": [
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0001.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.973216498804892
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0005.tif",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0013.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9601484380440717
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0022.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9888904735528472
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0024.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9555335064622944
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0027.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9709529346448781
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0028.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9709529346448781
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0032.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9597430654565157
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0033.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.995380969366411
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0036.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9832640451037898
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0042.tiff",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": false,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0065.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9807600231070172
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0072.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0124.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0141.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9782583053764737
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0174.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0186.jpeg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9676917159111701
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0188.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9349443683880039
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0194.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9896366679869397
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0197.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.980818414322251
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9464326225045365
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0216.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0217.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0218.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9935344827586208
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0219.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0220.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9614044380017842
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0221.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9736761083743835
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0222.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.947617522750814
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9828750270513616
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 2,
+        "small": true,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 3,
+        "small": true,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9651039418303476
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9877168384248148
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9604922161652499
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 3,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9875415209790193
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0245.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0295.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0296.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9805976483557227
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0298.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9793724655410286
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0311.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0314.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9590943683409436
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0317.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0319.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": false,
+        "coverage": 0.0
+      }
+    ]
+  },
+  {
+    "model": "yolo_v2",
+    "threshold": 0.005,
+    "ground_truth": [
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0001.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.995352133726463
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0005.tif",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0013.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9954453835224508
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0022.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0024.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0027.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9836509107877424
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0028.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9821384685665536
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0032.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0033.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0036.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0042.tiff",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9637905924032736
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0065.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0072.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.943330438966154
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0124.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9988676196778995
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0141.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0174.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9861247405691294
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0186.jpeg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9999580340496999
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0188.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9823061087881455
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0194.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9132199629934377
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0197.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9995371512840189
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9605826484819665
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.956845199852659
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0216.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9927253207644902
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0217.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0218.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9793126521439388
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0219.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9938085544400098
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0220.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0221.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.991074868610927
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0222.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9928196154142682
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 2,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9964073677452243
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 3,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9717933275890462
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.99237139457095
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9720919631089264
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 3,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9934702301025385
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0245.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9999999999999999
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.994312576919792
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0295.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0296.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0298.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9843237745712071
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0311.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9579099547248908
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0314.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0317.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9982051405795785
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0319.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9999970437850687
+      }
+    ]
+  },
+  {
+    "model": "yolo_v2",
+    "threshold": 0.01,
+    "ground_truth": [
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0001.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.995352133726463
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0005.tif",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0013.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9954453835224508
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0022.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0024.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0027.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9836509107877424
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0028.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9821384685665536
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0032.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0033.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0036.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0042.tiff",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9637905924032736
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0065.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0072.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.943330438966154
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0124.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9988676196778995
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0141.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0174.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9861247405691294
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0186.jpeg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9999580340496999
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0188.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9823061087881455
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0194.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9132199629934377
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0197.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9995371512840189
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9605826484819665
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.956845199852659
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0216.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9927253207644902
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0217.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0218.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9793126521439388
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0219.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9938085544400098
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0220.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0221.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.991074868610927
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0222.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9928196154142682
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 2,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9964073677452243
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 3,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9717933275890462
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.99237139457095
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9720919631089264
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 3,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9934702301025385
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0245.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.994312576919792
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0295.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0296.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0298.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9843237745712071
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0311.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9579099547248908
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0314.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0317.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9982051405795785
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0319.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9997662936939908
+      }
+    ]
+  },
+  {
+    "model": "yolo_v2",
+    "threshold": 0.025,
+    "ground_truth": [
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0001.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.995352133726463
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0005.tif",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.976590332057741
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0013.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.991675503597044
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0022.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0024.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0027.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9836509107877424
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0028.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9821384685665536
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0032.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0033.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0036.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0042.tiff",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9637905924032736
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0065.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0072.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.943330438966154
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0124.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9988676196778995
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0141.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0174.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9764732442876344
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0186.jpeg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9999580340496999
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0188.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9823061087881455
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0194.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9132199629934377
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0197.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9995371512840189
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9605826484819665
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.956845199852659
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0216.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9927253207644902
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0217.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0218.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9793126521439388
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0219.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9938085544400098
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0220.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0221.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.991074868610927
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0222.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9928196154142682
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 2,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9964073677452243
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 3,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.971793327589046
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.99237139457095
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9720919631089264
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 3,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9934702301025385
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0245.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9814188835166744
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0295.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0296.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0298.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9843237745712071
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0311.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9579099547248908
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0314.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0317.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9982051405795785
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0319.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9997662936939908
+      }
+    ]
+  },
+  {
+    "model": "yolo_v2",
+    "threshold": 0.05,
+    "ground_truth": [
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0001.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.995352133726463
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0005.tif",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0013.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.991675503597044
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0022.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0024.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0027.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9836509107877424
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0028.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9821384685665536
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0032.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0033.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0036.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0042.tiff",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9637905924032736
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0065.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0072.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.943330438966154
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0124.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9988676196778995
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0141.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0174.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9764732442876344
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0186.jpeg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9966689493054547
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0188.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9823061087881455
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0194.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9132199629934377
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0197.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9888406271462912
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9605826484819665
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.956845199852659
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0216.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9927253207644902
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0217.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0218.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9793126521439388
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0219.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9938085544400098
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0220.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0221.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.991074868610927
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0222.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9928196154142682
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 2,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9964073677452243
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 3,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.971793327589046
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.99237139457095
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9720919631089264
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 3,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9934702301025385
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0245.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9814188835166744
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0295.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0296.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0298.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9843237745712071
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0311.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9579099547248908
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0314.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0317.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9982051405795785
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0319.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9997662936939908
+      }
+    ]
+  },
+  {
+    "model": "yolo_v2",
+    "threshold": 0.1,
+    "ground_truth": [
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0001.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.995352133726463
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0005.tif",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0013.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.991675503597044
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0022.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0024.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0027.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9836509107877424
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0028.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9821384685665536
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0032.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0033.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0036.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0042.tiff",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9637905924032736
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0065.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0072.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.943330438966154
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0124.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9922054782750854
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0141.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0174.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9764732442876344
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0186.jpeg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9966689493054547
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0188.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9823061087881455
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0194.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9132199629934377
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0197.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9888406271462912
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9605826484819665
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.956845199852659
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0216.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9927253207644902
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0217.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0218.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9793126521439388
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0219.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9938085544400098
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0220.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0221.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.991074868610927
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0222.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9928196154142682
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 2,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9964073677452243
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 3,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.971793327589046
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.99237139457095
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9705056697104683
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 3,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9934702301025385
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0245.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9814188835166744
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0295.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0296.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0298.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9843237745712071
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0311.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9579099547248908
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0314.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0317.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9982051405795785
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0319.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9997662936939908
+      }
+    ]
+  },
+  {
+    "model": "yolo_v2",
+    "threshold": 0.25,
+    "ground_truth": [
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0001.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.995352133726463
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0005.tif",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": false,
+        "coverage": 0.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0013.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.991675503597044
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0022.tif",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0024.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0027.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9836509107877424
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0028.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9821384685665536
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0032.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0033.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0036.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0042.tiff",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9637905924032736
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0065.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0072.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.943330438966154
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0124.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9758842327359806
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0141.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0174.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9764732442876344
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0186.jpeg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9966689493054547
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0188.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9823061087881455
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0194.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9132199629934377
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0197.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9888406271462912
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9605826484819665
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0198.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.956845199852659
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0216.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9927253207644902
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0217.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0218.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9793126521439388
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0219.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9938085544400098
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0220.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0221.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.991074868610927
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0222.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9928196154142682
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 2,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9964073677452243
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0223.jpg",
+        "gt_index": 3,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.971793327589046
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.99237139457095
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9705056697104683
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0224.jpg",
+        "gt_index": 3,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9934702301025385
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0245.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 1,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0253.tiff",
+        "gt_index": 2,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9814188835166744
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0295.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0296.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0298.tiff",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9843237745712071
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0311.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9579099547248908
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0314.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 1.0
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0317.jpg",
+        "gt_index": 0,
+        "small": true,
+        "iou_match": true,
+        "coverage": 0.9982051405795785
+      },
+      {
+        "id": "zvz:ZVZ-real-512/Image/Special_0319.jpg",
+        "gt_index": 0,
+        "small": false,
+        "iou_match": true,
+        "coverage": 0.9997662936939908
+      }
+    ]
+  }
+]

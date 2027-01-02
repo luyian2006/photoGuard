@@ -1,0 +1,50 @@
+{
+  "F5_control_geometry": {
+    "status": "PASS",
+    "updates": 4386,
+    "best_epoch": 3,
+    "best_key": [
+      0.6851507257164123,
+      0.7938221064384071,
+      0.8126163007071083,
+      0.823781168589505,
+      0.8349460364719018,
+      0.0,
+      0.8386676590993674
+    ],
+    "complete_artifacts_verified": true,
+    "order_verified": true,
+    "onnx_real_random_non_square_check": true,
+    "effective_status": {
+      "state": "COMPLETED",
+      "raw_state": "RUNNING",
+      "locked": false,
+      "integrity": "PASS"
+    },
+    "init_sha": "9c7c9e14a4d60e57491d77e4d8b0d451bd834f300e05c0dea7fd1f6533817b06"
+  },
+  "F5_scale_geometry": {
+    "status": "PASS",
+    "updates": 4386,
+    "best_epoch": 3,
+    "best_key": [
+      0.6703572757722367,
+      0.7859136583550428,
+      0.8063825828061034,
+      0.8185708969110532,
+      0.8316896166728693,
+      0.0,
+      0.834108671380722
+    ],
+    "complete_artifacts_verified": true,
+    "order_verified": true,
+    "onnx_real_random_non_square_check": true,
+    "effective_status": {
+      "state": "COMPLETED",
+      "raw_state": "RUNNING",
+      "locked": false,
+      "integrity": "PASS"
+    },
+    "init_sha": "9c7c9e14a4d60e57491d77e4d8b0d451bd834f300e05c0dea7fd1f6533817b06"
+  }
+}

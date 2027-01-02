@@ -1,0 +1,5 @@
+{
+  "status": "PASS",
+  "files_checked": 8,
+  "scope": "Original API and detector/evaluator source hashes unchanged from packaging start; histories, datasets and models never written by this task"
+}

@@ -1,0 +1,31 @@
+{
+  "initial_tensor_exact": true,
+  "initial_sha256": "9c7c9e14a4d60e57491d77e4d8b0d451bd834f300e05c0dea7fd1f6533817b06",
+  "parameters": 75856,
+  "epoch_order_hashes": [
+    "0f7223b1f815d4b91e0f2b3998b23f2e0f36d84c3821da530d8ebd261e0d9996",
+    "398fc72928f2dc98c725029a08a9a2c01dc0625a1b2e676047b66243fd248ac0",
+    "0ae22d8f837fedc4389a0ef3956b954c6bd2b64fcc542a2c5dd26ff480fe5f77"
+  ],
+  "updates": 4386,
+  "fit_sha256": "d34279d2c53e40a59f30f644eb1b714d9f86761fe9f4bf03052f8d8a9fb66384",
+  "dev_sha256": "e027de7608bf34f6267e32d020128be373d28d4f16c2fd890a9dac56734101ce",
+  "config_shared": {
+    "seed": 20261215,
+    "batch": 8,
+    "size": 640,
+    "epochs": 3,
+    "lr": 0.001,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "clip": 10,
+    "precision": "BF16 forward FP32 loss",
+    "workers": 0,
+    "accumulation": 1,
+    "ema": false,
+    "deterministic": true,
+    "save_every": 20,
+    "selection": "lexicographic Recall at FP/image budgets [1,10,50,100,500,.1], then unrestricted Recall; tie earliest",
+    "geometry_version": "all-GT-rectangular-scale-v3"
+  }
+}

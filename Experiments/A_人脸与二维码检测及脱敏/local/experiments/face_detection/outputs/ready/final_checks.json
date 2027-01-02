@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "decoded_boxes": 248,
+  "measured_batch": 8,
+  "measured_resolution": 640,
+  "measured_steps_seconds": [
+    0.4375059999874793,
+    0.3546399000333622,
+    0.47887360001914203,
+    0.33203200000571087
+  ],
+  "warmup_updates": 2,
+  "measured_updates": 4,
+  "peak_allocated_mb": 698.60205078125,
+  "checkpoint_seconds": 0.13906969997333363,
+  "validation_images": 8,
+  "validation_seconds": 1.8968553000013344,
+  "estimated_hours_per_group": 1.1846157032431195,
+  "estimate_note": "Extrapolated from 4 train batches and 8 validation images; image difficulty and postprocess cost vary. Includes ZIP/decode/transfer/step, validation and checkpoint; excludes process startup."
+}

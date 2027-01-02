@@ -1,0 +1,68 @@
+[
+  {
+    "case": "face.png",
+    "expected": "valid C JSON; original unchanged; mask-exterior exact; PNG all methods and selections",
+    "status": "PASS",
+    "counts": {
+      "face": 1,
+      "qr": 0
+    },
+    "partial": "selected F001",
+    "seconds": 26.66792550001992
+  },
+  {
+    "case": "qr.png",
+    "expected": "valid C JSON; original unchanged; mask-exterior exact; PNG all methods and selections",
+    "status": "PASS",
+    "counts": {
+      "face": 0,
+      "qr": 5
+    },
+    "partial": "overlap correctly rejected",
+    "seconds": 11.348638600000413
+  },
+  {
+    "case": "mixed.png",
+    "expected": "valid C JSON; original unchanged; mask-exterior exact; PNG all methods and selections",
+    "status": "PASS",
+    "counts": {
+      "face": 1,
+      "qr": 3
+    },
+    "partial": "selected F001",
+    "seconds": 12.005309999978635
+  },
+  {
+    "case": "multi_small_edge_occluded.png",
+    "expected": "valid C JSON; original unchanged; mask-exterior exact; PNG all methods and selections",
+    "status": "PASS",
+    "counts": {
+      "face": 2,
+      "qr": 5
+    },
+    "partial": "selected F001",
+    "seconds": 13.425956999999471
+  },
+  {
+    "case": "blank.png",
+    "expected": "valid C JSON; original unchanged; mask-exterior exact; PNG all methods and selections",
+    "status": "PASS",
+    "counts": {
+      "face": 0,
+      "qr": 0
+    },
+    "partial": "empty",
+    "seconds": 8.405792000005022
+  },
+  {
+    "case": "exif.jpg",
+    "expected": "valid C JSON; original unchanged; mask-exterior exact; PNG all methods and selections",
+    "status": "PASS",
+    "counts": {
+      "face": 0,
+      "qr": 5
+    },
+    "partial": "overlap correctly rejected",
+    "seconds": 12.485635099990759
+  }
+]

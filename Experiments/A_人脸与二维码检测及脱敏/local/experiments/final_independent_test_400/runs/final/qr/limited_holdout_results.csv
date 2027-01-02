@@ -1,0 +1,3 @@
+﻿id,scene,evaluation_partition,gt,predictions,tp,fp,fn,all_targets_detected,inference_seconds,mean_gt_coverage
+boofcv:qrcodes/detection/blurred/image008.jpg,blurred,limited_holdout,1,0,0,0,1,False,1.9820000999607146,0.0
+boofcv:qrcodes/detection/nominal/image024.jpg,nominal,limited_holdout,1,1,1,0,0,True,2.647500899853185,1.0

@@ -1,0 +1,293 @@
+{
+  "F0": {
+    "images": 3226,
+    "TP": 15408,
+    "FP": 374,
+    "FN": 23704,
+    "precision": 0.9763021163350653,
+    "recall": 0.3939455921456331,
+    "f1": 0.5613728276314351,
+    "AP50_score_ge_0.8": 0.39204510376146806,
+    "AP50_full": null,
+    "AP50_note": "Production threshold truncates predictions below 0.8. This is AP of frozen pipeline, not full-score model AP.",
+    "recall_subsets": {
+      "all": {
+        "tp": 15408,
+        "gt": 39112,
+        "recall": 0.3939455921456331
+      },
+      "small": {
+        "tp": 6686,
+        "gt": 28179,
+        "recall": 0.2372688881791405
+      },
+      "size_lt10": {
+        "tp": 37,
+        "gt": 9247,
+        "recall": 0.004001297718178869
+      },
+      "occlusion_2": {
+        "tp": 742,
+        "gt": 8587,
+        "recall": 0.0864096890648655
+      },
+      "illumination_0": {
+        "tp": 14291,
+        "gt": 36832,
+        "recall": 0.38800499565595137
+      },
+      "blur_2": {
+        "tp": 4092,
+        "gt": 23369,
+        "recall": 0.17510376995164534
+      },
+      "dense_ge20": {
+        "tp": 7900,
+        "gt": 27104,
+        "recall": 0.291469893742621
+      },
+      "occlusion_1": {
+        "tp": 1395,
+        "gt": 7097,
+        "recall": 0.19656192757503171
+      },
+      "occlusion_0": {
+        "tp": 13271,
+        "gt": 23428,
+        "recall": 0.5664589380228786
+      },
+      "size_10_32": {
+        "tp": 6649,
+        "gt": 18932,
+        "recall": 0.3512043101626875
+      },
+      "illumination_1": {
+        "tp": 1117,
+        "gt": 2280,
+        "recall": 0.4899122807017544
+      },
+      "blur_0": {
+        "tp": 4375,
+        "gt": 5365,
+        "recall": 0.8154706430568499
+      },
+      "blur_1": {
+        "tp": 6941,
+        "gt": 10378,
+        "recall": 0.6688186548467913
+      },
+      "large": {
+        "tp": 1990,
+        "gt": 2327,
+        "recall": 0.8551783412118608
+      },
+      "size_ge32": {
+        "tp": 8722,
+        "gt": 10933,
+        "recall": 0.7977682246409952
+      },
+      "medium": {
+        "tp": 6732,
+        "gt": 8606,
+        "recall": 0.7822449453869393
+      }
+    },
+    "mean_ms": 202.46891655229663,
+    "median_ms": 172.67280002124608
+  },
+  "F1_selected": {
+    "threshold": 0.6647449731826782,
+    "precision": 0.9000216778668979,
+    "recall": 0.5307578236858254,
+    "f1": 0.6677388745034338,
+    "small_recall": 0.404698534369566,
+    "fp_per_image": 0.7148171109733416,
+    "TP": 20759,
+    "FP": 2306
+  },
+  "Val_unified": {
+    "A_F4": {
+      "threshold": 0.6451923847198486,
+      "precision": 0.9000049234405002,
+      "recall": 0.4673757414604214,
+      "f1": 0.6152499873786245,
+      "small_recall": 0.31406366443095923,
+      "heavy_occlusion_recall": 0.1573308489577268,
+      "fp_per_image": 0.62957222566646,
+      "tp": 18280,
+      "fp": 2031
+    },
+    "B_F2": {
+      "threshold": 0.6848917603492737,
+      "precision": 0.9,
+      "recall": 0.5948302311311107,
+      "f1": 0.71626489332225,
+      "small_recall": 0.4949785301110756,
+      "heavy_occlusion_recall": 0.2474671014323978,
+      "fp_per_image": 0.801301921884687,
+      "tp": 23265,
+      "fp": 2585
+    },
+    "B_F3": {
+      "threshold": 0.7390615940093994,
+      "precision": 0.9000235146574698,
+      "recall": 0.5871599509102066,
+      "f1": 0.7106826762394008,
+      "small_recall": 0.49068455232620034,
+      "heavy_occlusion_recall": 0.24001397461278676,
+      "fp_per_image": 0.7907625542467452,
+      "tp": 22965,
+      "fp": 2551
+    },
+    "B_F4": {
+      "threshold": 0.6675635576248169,
+      "precision": 0.9000151434845158,
+      "recall": 0.6078185723051749,
+      "f1": 0.725605103317767,
+      "small_recall": 0.5062280421590546,
+      "heavy_occlusion_recall": 0.26318854081751486,
+      "fp_per_image": 0.8186608803471792,
+      "tp": 23773,
+      "fp": 2641
+    }
+  },
+  "F5_training_acceptance": {
+    "F5_control_geometry": {
+      "status": "PASS",
+      "updates": 4386,
+      "best_epoch": 3,
+      "best_key": [
+        0.6851507257164123,
+        0.7938221064384071,
+        0.8126163007071083,
+        0.823781168589505,
+        0.8349460364719018,
+        0.0,
+        0.8386676590993674
+      ],
+      "complete_artifacts_verified": true,
+      "order_verified": true,
+      "onnx_real_random_non_square_check": true,
+      "effective_status": {
+        "state": "COMPLETED",
+        "raw_state": "RUNNING",
+        "locked": false,
+        "integrity": "PASS"
+      },
+      "init_sha": "9c7c9e14a4d60e57491d77e4d8b0d451bd834f300e05c0dea7fd1f6533817b06"
+    },
+    "F5_scale_geometry": {
+      "status": "PASS",
+      "updates": 4386,
+      "best_epoch": 3,
+      "best_key": [
+        0.6703572757722367,
+        0.7859136583550428,
+        0.8063825828061034,
+        0.8185708969110532,
+        0.8316896166728693,
+        0.0,
+        0.834108671380722
+      ],
+      "complete_artifacts_verified": true,
+      "order_verified": true,
+      "onnx_real_random_non_square_check": true,
+      "effective_status": {
+        "state": "COMPLETED",
+        "raw_state": "RUNNING",
+        "locked": false,
+        "integrity": "PASS"
+      },
+      "init_sha": "9c7c9e14a4d60e57491d77e4d8b0d451bd834f300e05c0dea7fd1f6533817b06"
+    }
+  },
+  "F5_Val_fixed": {
+    "images": 3226,
+    "tp": 24140,
+    "fp": 3018,
+    "gt": 39112,
+    "recall": 0.6172018817754142,
+    "fp_per_image": 0.9355238685678859,
+    "groups": {
+      "overall": 0.6172018817754142,
+      "small": 0.5181518151815182,
+      "heavy": 0.2743682310469314,
+      "tiny": 0.2141234995133557,
+      "10_32": 0.6666490597929432,
+      "32_96": 0.8638159423657913,
+      "96plus": 0.9045981951009884
+    },
+    "localization_gt_coverage": 0.6176365309879321,
+    "fp_quantiles": [
+      0.0,
+      0.0,
+      4.0,
+      14.0,
+      65.0
+    ],
+    "inference_seconds": 0,
+    "historical_floor001_inference_ms": {
+      "median": 415.6726000001072,
+      "p95": 1257.1220999998332
+    },
+    "note": "Reused frozen predictions; source_ms is original .001 inference measurement, not direct .65 latency. Cache import wall time is not inference latency. No AP claimed from threshold-filtered predictions.",
+    "identity": {
+      "plan": {
+        "frozen_on": "2026-12-16",
+        "source": "internal dev only, 1187 images",
+        "candidate": "B_F4",
+        "model": "experiments\\face_detection\\outputs\\evaluation\\models\\F4_dynamic.onnx",
+        "model_sha256": "4e108f67666a3af5bdc4b7e5bf44e18f19b030a5f4b4f988d0ea996413481a4c",
+        "threshold": 0.65,
+        "policy": "max Recall on existing fixed threshold grid subject to mean FP/image<=1; tie small Recall, heavy Recall, lower FP",
+        "selected_dev_metrics": {
+          "threshold": 0.65,
+          "tp": 7430,
+          "fp": 758,
+          "gt": 10748,
+          "recall": 0.6912914030517305,
+          "fp_per_image": 0.6385846672283066,
+          "groups": {
+            "overall": 0.6912914030517305,
+            "small": 0.56000600060006,
+            "heavy": 0.3640699523052464,
+            "tiny": 0.260427807486631,
+            "10_32": 0.676814011676397,
+            "32_96": 0.8891108891108891,
+            "96plus": 0.9518072289156626
+          },
+          "fp_quantiles": [
+            0.0,
+            0.0,
+            3.0,
+            10.0,
+            32.0
+          ],
+          "candidate_quantiles": [
+            0.0,
+            2.0,
+            24.0,
+            74.1400000000001,
+            255.0
+          ]
+        },
+        "protocol": {
+          "floor": 0.001,
+          "iou": 0.5,
+          "nms": 0.3,
+          "score": "sqrt(cls*obj), ONNX already sigmoid",
+          "mode": "native",
+          "backend": "ORT CPU FP32 one thread"
+        },
+        "manifest_sha256": "e027de7608bf34f6267e32d020128be373d28d4f16c2fd890a9dac56734101ce",
+        "val_manifest_sha256": "91f8ab32e719d12b41e8040149250463825e7d31ac1326833bbc3d7a04f2f938",
+        "no_val_selection": true
+      },
+      "cache_sha256": "14743cee73128d87108fc65f219842ed03d1d8ebf348e0edd9098aad0cde5863",
+      "runner_sha256": "0093ed4a4af3a390bd9139dc9c002c6421d2c283043bce156701a83ab4720042",
+      "matcher_sha256": "d6540b5c324c7e022faee9edced732f515fd789a30a76fc1c04badef818e1393"
+    },
+    "import_wall_seconds": 135.650441699996
+  },
+  "F6_full_metrics_present": false
+}

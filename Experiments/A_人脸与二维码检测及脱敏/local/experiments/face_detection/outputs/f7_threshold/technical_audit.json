@@ -1,0 +1,706 @@
+{
+  "status": "PASS_WITH_IMPLEMENTATION_COST_FINDING",
+  "no_model_inference": true,
+  "weight_sha256": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+  "score_sigmoid_outputs": [
+    "448",
+    "471",
+    "494"
+  ],
+  "duplicate_sigmoid": false,
+  "confidence": "Direct graph sigmoid; no extra sigmoid in adapter",
+  "decoding": "Official stride/2-anchor/ltrb contract; real output shapes verified in prior acceptance, synthetic reference checks retained",
+  "matching": "Independent scalar greedy matches frozen block matcher for all 18 singles/2 original fusion grids and all frozen policies",
+  "threshold_dedup_idempotence_checks": 108,
+  "old_grid_metrics": "All 12 original aggregate rows exact",
+  "new_tp_count": 13,
+  "new_tp_min_iou": 0.5103280739282791,
+  "diagnostics": [
+    {
+      "id": "wider_train:17--Ceremony/17_Ceremony_Ceremony_17_44.jpg",
+      "threshold": 0.01,
+      "candidates": 11858,
+      "tp": 73,
+      "fp": 11785,
+      "fp_hitting_already_assigned_GT": 379,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 5883,
+        "tp": 73,
+        "fp": 5810
+      },
+      "nms0.7": {
+        "candidates": 10960,
+        "tp": 73,
+        "fp": 10887
+      }
+    },
+    {
+      "id": "wider_train:17--Ceremony/17_Ceremony_Ceremony_17_44.jpg",
+      "threshold": 0.025,
+      "candidates": 3371,
+      "tp": 73,
+      "fp": 3298,
+      "fp_hitting_already_assigned_GT": 377,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 1394,
+        "tp": 73,
+        "fp": 1321
+      },
+      "nms0.7": {
+        "candidates": 2833,
+        "tp": 73,
+        "fp": 2760
+      }
+    },
+    {
+      "id": "wider_train:17--Ceremony/17_Ceremony_Ceremony_17_44.jpg",
+      "threshold": 0.3,
+      "candidates": 118,
+      "tp": 73,
+      "fp": 45,
+      "fp_hitting_already_assigned_GT": 21,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 90,
+        "tp": 73,
+        "fp": 17
+      },
+      "nms0.7": {
+        "candidates": 91,
+        "tp": 73,
+        "fp": 18
+      }
+    },
+    {
+      "id": "wider_train:18--Concerts/18_Concerts_Concerts_18_880.jpg",
+      "threshold": 0.01,
+      "candidates": 5220,
+      "tp": 1,
+      "fp": 5219,
+      "fp_hitting_already_assigned_GT": 15,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 1357,
+        "tp": 1,
+        "fp": 1356
+      },
+      "nms0.7": {
+        "candidates": 4233,
+        "tp": 1,
+        "fp": 4232
+      }
+    },
+    {
+      "id": "wider_train:18--Concerts/18_Concerts_Concerts_18_880.jpg",
+      "threshold": 0.025,
+      "candidates": 365,
+      "tp": 1,
+      "fp": 364,
+      "fp_hitting_already_assigned_GT": 12,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 56,
+        "tp": 1,
+        "fp": 55
+      },
+      "nms0.7": {
+        "candidates": 200,
+        "tp": 1,
+        "fp": 199
+      }
+    },
+    {
+      "id": "wider_train:18--Concerts/18_Concerts_Concerts_18_880.jpg",
+      "threshold": 0.3,
+      "candidates": 2,
+      "tp": 1,
+      "fp": 1,
+      "fp_hitting_already_assigned_GT": 0,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 2,
+        "tp": 1,
+        "fp": 1
+      },
+      "nms0.7": {
+        "candidates": 2,
+        "tp": 1,
+        "fp": 1
+      }
+    },
+    {
+      "id": "wider_train:18--Concerts/18_Concerts_Concerts_18_738.jpg",
+      "threshold": 0.01,
+      "candidates": 11490,
+      "tp": 13,
+      "fp": 11477,
+      "fp_hitting_already_assigned_GT": 102,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 4946,
+        "tp": 13,
+        "fp": 4933
+      },
+      "nms0.7": {
+        "candidates": 10594,
+        "tp": 13,
+        "fp": 10581
+      }
+    },
+    {
+      "id": "wider_train:18--Concerts/18_Concerts_Concerts_18_738.jpg",
+      "threshold": 0.025,
+      "candidates": 2247,
+      "tp": 12,
+      "fp": 2235,
+      "fp_hitting_already_assigned_GT": 90,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 868,
+        "tp": 12,
+        "fp": 856
+      },
+      "nms0.7": {
+        "candidates": 1920,
+        "tp": 12,
+        "fp": 1908
+      }
+    },
+    {
+      "id": "wider_train:18--Concerts/18_Concerts_Concerts_18_738.jpg",
+      "threshold": 0.3,
+      "candidates": 15,
+      "tp": 10,
+      "fp": 5,
+      "fp_hitting_already_assigned_GT": 4,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 11,
+        "tp": 10,
+        "fp": 1
+      },
+      "nms0.7": {
+        "candidates": 11,
+        "tp": 10,
+        "fp": 1
+      }
+    },
+    {
+      "id": "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_537.jpg",
+      "threshold": 0.01,
+      "candidates": 9311,
+      "tp": 23,
+      "fp": 9288,
+      "fp_hitting_already_assigned_GT": 274,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 3573,
+        "tp": 23,
+        "fp": 3550
+      },
+      "nms0.7": {
+        "candidates": 8262,
+        "tp": 23,
+        "fp": 8239
+      }
+    },
+    {
+      "id": "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_537.jpg",
+      "threshold": 0.025,
+      "candidates": 2371,
+      "tp": 23,
+      "fp": 2348,
+      "fp_hitting_already_assigned_GT": 251,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 778,
+        "tp": 23,
+        "fp": 755
+      },
+      "nms0.7": {
+        "candidates": 1914,
+        "tp": 23,
+        "fp": 1891
+      }
+    },
+    {
+      "id": "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_537.jpg",
+      "threshold": 0.3,
+      "candidates": 45,
+      "tp": 21,
+      "fp": 24,
+      "fp_hitting_already_assigned_GT": 19,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 24,
+        "tp": 21,
+        "fp": 3
+      },
+      "nms0.7": {
+        "candidates": 25,
+        "tp": 21,
+        "fp": 4
+      }
+    },
+    {
+      "id": "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_513.jpg",
+      "threshold": 0.01,
+      "candidates": 4545,
+      "tp": 1,
+      "fp": 4544,
+      "fp_hitting_already_assigned_GT": 24,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 1439,
+        "tp": 1,
+        "fp": 1438
+      },
+      "nms0.7": {
+        "candidates": 3979,
+        "tp": 1,
+        "fp": 3978
+      }
+    },
+    {
+      "id": "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_513.jpg",
+      "threshold": 0.025,
+      "candidates": 300,
+      "tp": 1,
+      "fp": 299,
+      "fp_hitting_already_assigned_GT": 24,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 74,
+        "tp": 1,
+        "fp": 73
+      },
+      "nms0.7": {
+        "candidates": 196,
+        "tp": 1,
+        "fp": 195
+      }
+    },
+    {
+      "id": "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_513.jpg",
+      "threshold": 0.3,
+      "candidates": 3,
+      "tp": 1,
+      "fp": 2,
+      "fp_hitting_already_assigned_GT": 2,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 1,
+        "tp": 1,
+        "fp": 0
+      },
+      "nms0.7": {
+        "candidates": 1,
+        "tp": 1,
+        "fp": 0
+      }
+    },
+    {
+      "id": "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_238.jpg",
+      "threshold": 0.01,
+      "candidates": 4245,
+      "tp": 1,
+      "fp": 4244,
+      "fp_hitting_already_assigned_GT": 14,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 1280,
+        "tp": 1,
+        "fp": 1279
+      },
+      "nms0.7": {
+        "candidates": 3715,
+        "tp": 1,
+        "fp": 3714
+      }
+    },
+    {
+      "id": "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_238.jpg",
+      "threshold": 0.025,
+      "candidates": 118,
+      "tp": 1,
+      "fp": 117,
+      "fp_hitting_already_assigned_GT": 10,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 27,
+        "tp": 1,
+        "fp": 26
+      },
+      "nms0.7": {
+        "candidates": 80,
+        "tp": 1,
+        "fp": 79
+      }
+    },
+    {
+      "id": "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_238.jpg",
+      "threshold": 0.3,
+      "candidates": 1,
+      "tp": 1,
+      "fp": 0,
+      "fp_hitting_already_assigned_GT": 0,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 1,
+        "tp": 1,
+        "fp": 0
+      },
+      "nms0.7": {
+        "candidates": 1,
+        "tp": 1,
+        "fp": 0
+      }
+    },
+    {
+      "id": "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_267.jpg",
+      "threshold": 0.01,
+      "candidates": 7719,
+      "tp": 6,
+      "fp": 7713,
+      "fp_hitting_already_assigned_GT": 175,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 2271,
+        "tp": 6,
+        "fp": 2265
+      },
+      "nms0.7": {
+        "candidates": 6434,
+        "tp": 6,
+        "fp": 6428
+      }
+    },
+    {
+      "id": "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_267.jpg",
+      "threshold": 0.025,
+      "candidates": 1195,
+      "tp": 6,
+      "fp": 1189,
+      "fp_hitting_already_assigned_GT": 155,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 224,
+        "tp": 6,
+        "fp": 218
+      },
+      "nms0.7": {
+        "candidates": 744,
+        "tp": 6,
+        "fp": 738
+      }
+    },
+    {
+      "id": "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_267.jpg",
+      "threshold": 0.3,
+      "candidates": 12,
+      "tp": 6,
+      "fp": 6,
+      "fp_hitting_already_assigned_GT": 6,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 6,
+        "tp": 6,
+        "fp": 0
+      },
+      "nms0.7": {
+        "candidates": 6,
+        "tp": 6,
+        "fp": 0
+      }
+    },
+    {
+      "id": "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_70.jpg",
+      "threshold": 0.01,
+      "candidates": 7126,
+      "tp": 28,
+      "fp": 7098,
+      "fp_hitting_already_assigned_GT": 550,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 2119,
+        "tp": 28,
+        "fp": 2091
+      },
+      "nms0.7": {
+        "candidates": 6154,
+        "tp": 28,
+        "fp": 6126
+      }
+    },
+    {
+      "id": "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_70.jpg",
+      "threshold": 0.025,
+      "candidates": 1360,
+      "tp": 28,
+      "fp": 1332,
+      "fp_hitting_already_assigned_GT": 471,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 269,
+        "tp": 28,
+        "fp": 241
+      },
+      "nms0.7": {
+        "candidates": 901,
+        "tp": 28,
+        "fp": 873
+      }
+    },
+    {
+      "id": "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_70.jpg",
+      "threshold": 0.3,
+      "candidates": 36,
+      "tp": 28,
+      "fp": 8,
+      "fp_hitting_already_assigned_GT": 8,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 28,
+        "tp": 28,
+        "fp": 0
+      },
+      "nms0.7": {
+        "candidates": 28,
+        "tp": 28,
+        "fp": 0
+      }
+    },
+    {
+      "id": "wider_train:51--Dresses/51_Dresses_wearingdress_51_470.jpg",
+      "threshold": 0.01,
+      "candidates": 6672,
+      "tp": 6,
+      "fp": 6666,
+      "fp_hitting_already_assigned_GT": 124,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 1778,
+        "tp": 5,
+        "fp": 1773
+      },
+      "nms0.7": {
+        "candidates": 5583,
+        "tp": 6,
+        "fp": 5577
+      }
+    },
+    {
+      "id": "wider_train:51--Dresses/51_Dresses_wearingdress_51_470.jpg",
+      "threshold": 0.025,
+      "candidates": 865,
+      "tp": 6,
+      "fp": 859,
+      "fp_hitting_already_assigned_GT": 114,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 144,
+        "tp": 5,
+        "fp": 139
+      },
+      "nms0.7": {
+        "candidates": 548,
+        "tp": 6,
+        "fp": 542
+      }
+    },
+    {
+      "id": "wider_train:51--Dresses/51_Dresses_wearingdress_51_470.jpg",
+      "threshold": 0.3,
+      "candidates": 13,
+      "tp": 5,
+      "fp": 8,
+      "fp_hitting_already_assigned_GT": 8,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 5,
+        "tp": 5,
+        "fp": 0
+      },
+      "nms0.7": {
+        "candidates": 5,
+        "tp": 5,
+        "fp": 0
+      }
+    },
+    {
+      "id": "wider_train:6--Funeral/6_Funeral_Funeral_6_775.jpg",
+      "threshold": 0.01,
+      "candidates": 8136,
+      "tp": 21,
+      "fp": 8115,
+      "fp_hitting_already_assigned_GT": 425,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 1975,
+        "tp": 21,
+        "fp": 1954
+      },
+      "nms0.7": {
+        "candidates": 6449,
+        "tp": 21,
+        "fp": 6428
+      }
+    },
+    {
+      "id": "wider_train:6--Funeral/6_Funeral_Funeral_6_775.jpg",
+      "threshold": 0.025,
+      "candidates": 1891,
+      "tp": 21,
+      "fp": 1870,
+      "fp_hitting_already_assigned_GT": 361,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 310,
+        "tp": 21,
+        "fp": 289
+      },
+      "nms0.7": {
+        "candidates": 1187,
+        "tp": 21,
+        "fp": 1166
+      }
+    },
+    {
+      "id": "wider_train:6--Funeral/6_Funeral_Funeral_6_775.jpg",
+      "threshold": 0.3,
+      "candidates": 37,
+      "tp": 21,
+      "fp": 16,
+      "fp_hitting_already_assigned_GT": 4,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 25,
+        "tp": 21,
+        "fp": 4
+      },
+      "nms0.7": {
+        "candidates": 28,
+        "tp": 21,
+        "fp": 7
+      }
+    },
+    {
+      "id": "wider_train:6--Funeral/6_Funeral_Funeral_6_468.jpg",
+      "threshold": 0.01,
+      "candidates": 8875,
+      "tp": 34,
+      "fp": 8841,
+      "fp_hitting_already_assigned_GT": 464,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 3569,
+        "tp": 34,
+        "fp": 3535
+      },
+      "nms0.7": {
+        "candidates": 8008,
+        "tp": 34,
+        "fp": 7974
+      }
+    },
+    {
+      "id": "wider_train:6--Funeral/6_Funeral_Funeral_6_468.jpg",
+      "threshold": 0.025,
+      "candidates": 1776,
+      "tp": 34,
+      "fp": 1742,
+      "fp_hitting_already_assigned_GT": 429,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 549,
+        "tp": 34,
+        "fp": 515
+      },
+      "nms0.7": {
+        "candidates": 1367,
+        "tp": 34,
+        "fp": 1333
+      }
+    },
+    {
+      "id": "wider_train:6--Funeral/6_Funeral_Funeral_6_468.jpg",
+      "threshold": 0.3,
+      "candidates": 47,
+      "tp": 33,
+      "fp": 14,
+      "fp_hitting_already_assigned_GT": 12,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 34,
+        "tp": 33,
+        "fp": 1
+      },
+      "nms0.7": {
+        "candidates": 35,
+        "tp": 33,
+        "fp": 2
+      }
+    },
+    {
+      "id": "wider_train:6--Funeral/6_Funeral_Funeral_6_130.jpg",
+      "threshold": 0.01,
+      "candidates": 11843,
+      "tp": 18,
+      "fp": 11825,
+      "fp_hitting_already_assigned_GT": 346,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 4308,
+        "tp": 18,
+        "fp": 4290
+      },
+      "nms0.7": {
+        "candidates": 10437,
+        "tp": 18,
+        "fp": 10419
+      }
+    },
+    {
+      "id": "wider_train:6--Funeral/6_Funeral_Funeral_6_130.jpg",
+      "threshold": 0.025,
+      "candidates": 2137,
+      "tp": 18,
+      "fp": 2119,
+      "fp_hitting_already_assigned_GT": 312,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 647,
+        "tp": 18,
+        "fp": 629
+      },
+      "nms0.7": {
+        "candidates": 1596,
+        "tp": 18,
+        "fp": 1578
+      }
+    },
+    {
+      "id": "wider_train:6--Funeral/6_Funeral_Funeral_6_130.jpg",
+      "threshold": 0.3,
+      "candidates": 25,
+      "tp": 17,
+      "fp": 8,
+      "fp_hitting_already_assigned_GT": 8,
+      "exact_duplicate_rectangles": 0,
+      "nms0.4": {
+        "candidates": 17,
+        "tp": 17,
+        "fp": 0
+      },
+      "nms0.7": {
+        "candidates": 18,
+        "tp": 17,
+        "fp": 1
+      }
+    }
+  ],
+  "finding": "No conventional IoU NMS in F7 SCRFD path: intentionally conservative conjunction of IoU .85, area ratio .85, center .05. It executes and is idempotent, but retains many shifted/scale duplicates and low-confidence background boxes. Cross-model exact-only dedup also retains near duplicates.",
+  "caveat": "IoU>=.5 proves protocol localization, not semantic confidence or useful privacy masks; .01 floods the image. NMS controls are diagnostic, never substituted in threshold/confirmation results."
+}

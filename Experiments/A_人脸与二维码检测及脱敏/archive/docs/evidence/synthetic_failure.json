@@ -1,0 +1,7 @@
+{
+  "input": "examples/qr_fullframe_failure.png",
+  "gt_qr": 1,
+  "regions": [],
+  "expected": "known detection limitation; record actual candidates, do not demand zero FN",
+  "actual_count": 0
+}

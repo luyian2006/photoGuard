@@ -1,0 +1,313 @@
+{
+  "state": "PASS_CONTRACT_AND_HISTORICAL_A_REGRESSION",
+  "sample_ids": [
+    "wider_train:17--Ceremony/17_Ceremony_Ceremony_17_44.jpg",
+    "wider_train:18--Concerts/18_Concerts_Concerts_18_880.jpg",
+    "wider_train:18--Concerts/18_Concerts_Concerts_18_738.jpg",
+    "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_537.jpg",
+    "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_513.jpg",
+    "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_238.jpg",
+    "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_267.jpg",
+    "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_70.jpg",
+    "wider_train:51--Dresses/51_Dresses_wearingdress_51_470.jpg",
+    "wider_train:6--Funeral/6_Funeral_Funeral_6_775.jpg",
+    "wider_train:6--Funeral/6_Funeral_Funeral_6_468.jpg",
+    "wider_train:6--Funeral/6_Funeral_Funeral_6_130.jpg"
+  ],
+  "groups": {
+    "ordinary": 1069,
+    "small": 329,
+    "heavy": 329,
+    "dense": 118,
+    "negative": 0
+  },
+  "historical_A_images": 12,
+  "checks": [
+    "RGB normalization/padding",
+    "stride/2-anchor ltrb decode",
+    "batched/unbatched",
+    "empty predictions",
+    "different raw score scales",
+    "exact cross-model dedup",
+    "neighbor retention",
+    "frozen matching/ignore/coverage",
+    "12 x 3 historical A regression"
+  ],
+  "historical_a_mean_ms": 155.48644166725958,
+  "elapsed_seconds": 0.9977089000021806,
+  "actual_yunet_native": [
+    {
+      "id": "wider_train:17--Ceremony/17_Ceremony_Ceremony_17_44.jpg",
+      "candidates": 1663,
+      "ms": 78.52949999505654,
+      "cache_exact_above005": true,
+      "regression001": true
+    },
+    {
+      "id": "wider_train:18--Concerts/18_Concerts_Concerts_18_880.jpg",
+      "candidates": 226,
+      "ms": 81.13770000636578,
+      "cache_exact_above005": true,
+      "regression001": true
+    }
+  ],
+  "scrfd_real_inference": "BLOCKED_MISSING_OFFICIAL_WEIGHT",
+  "scrfd_sha256": null,
+  "real_fusion_smoke": "NOT_RUN",
+  "stop_resume_real_inference": "NOT_RUN",
+  "full_run_started": false,
+  "regression": [
+    {
+      "id": "wider_train:17--Ceremony/17_Ceremony_Ceremony_17_44.jpg",
+      "threshold": 0.05,
+      "tp": 71,
+      "fp": 364,
+      "candidates": 435
+    },
+    {
+      "id": "wider_train:17--Ceremony/17_Ceremony_Ceremony_17_44.jpg",
+      "threshold": 0.3,
+      "tp": 70,
+      "fp": 46,
+      "candidates": 116
+    },
+    {
+      "id": "wider_train:17--Ceremony/17_Ceremony_Ceremony_17_44.jpg",
+      "threshold": 0.65,
+      "tp": 68,
+      "fp": 6,
+      "candidates": 74
+    },
+    {
+      "id": "wider_train:18--Concerts/18_Concerts_Concerts_18_880.jpg",
+      "threshold": 0.05,
+      "tp": 1,
+      "fp": 28,
+      "candidates": 29
+    },
+    {
+      "id": "wider_train:18--Concerts/18_Concerts_Concerts_18_880.jpg",
+      "threshold": 0.3,
+      "tp": 1,
+      "fp": 0,
+      "candidates": 1
+    },
+    {
+      "id": "wider_train:18--Concerts/18_Concerts_Concerts_18_880.jpg",
+      "threshold": 0.65,
+      "tp": 1,
+      "fp": 0,
+      "candidates": 1
+    },
+    {
+      "id": "wider_train:18--Concerts/18_Concerts_Concerts_18_738.jpg",
+      "threshold": 0.05,
+      "tp": 10,
+      "fp": 151,
+      "candidates": 161
+    },
+    {
+      "id": "wider_train:18--Concerts/18_Concerts_Concerts_18_738.jpg",
+      "threshold": 0.3,
+      "tp": 10,
+      "fp": 9,
+      "candidates": 19
+    },
+    {
+      "id": "wider_train:18--Concerts/18_Concerts_Concerts_18_738.jpg",
+      "threshold": 0.65,
+      "tp": 8,
+      "fp": 0,
+      "candidates": 8
+    },
+    {
+      "id": "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_537.jpg",
+      "threshold": 0.05,
+      "tp": 21,
+      "fp": 206,
+      "candidates": 227
+    },
+    {
+      "id": "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_537.jpg",
+      "threshold": 0.3,
+      "tp": 21,
+      "fp": 8,
+      "candidates": 29
+    },
+    {
+      "id": "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_537.jpg",
+      "threshold": 0.65,
+      "tp": 18,
+      "fp": 1,
+      "candidates": 19
+    },
+    {
+      "id": "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_513.jpg",
+      "threshold": 0.05,
+      "tp": 1,
+      "fp": 6,
+      "candidates": 7
+    },
+    {
+      "id": "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_513.jpg",
+      "threshold": 0.3,
+      "tp": 1,
+      "fp": 0,
+      "candidates": 1
+    },
+    {
+      "id": "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_513.jpg",
+      "threshold": 0.65,
+      "tp": 1,
+      "fp": 0,
+      "candidates": 1
+    },
+    {
+      "id": "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_238.jpg",
+      "threshold": 0.05,
+      "tp": 1,
+      "fp": 10,
+      "candidates": 11
+    },
+    {
+      "id": "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_238.jpg",
+      "threshold": 0.3,
+      "tp": 1,
+      "fp": 0,
+      "candidates": 1
+    },
+    {
+      "id": "wider_train:23--Shoppers/23_Shoppers_Shoppers_23_238.jpg",
+      "threshold": 0.65,
+      "tp": 1,
+      "fp": 0,
+      "candidates": 1
+    },
+    {
+      "id": "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_267.jpg",
+      "threshold": 0.05,
+      "tp": 4,
+      "fp": 47,
+      "candidates": 51
+    },
+    {
+      "id": "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_267.jpg",
+      "threshold": 0.3,
+      "tp": 4,
+      "fp": 4,
+      "candidates": 8
+    },
+    {
+      "id": "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_267.jpg",
+      "threshold": 0.65,
+      "tp": 4,
+      "fp": 1,
+      "candidates": 5
+    },
+    {
+      "id": "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_70.jpg",
+      "threshold": 0.05,
+      "tp": 28,
+      "fp": 42,
+      "candidates": 70
+    },
+    {
+      "id": "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_70.jpg",
+      "threshold": 0.3,
+      "tp": 28,
+      "fp": 1,
+      "candidates": 29
+    },
+    {
+      "id": "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_70.jpg",
+      "threshold": 0.65,
+      "tp": 28,
+      "fp": 0,
+      "candidates": 28
+    },
+    {
+      "id": "wider_train:51--Dresses/51_Dresses_wearingdress_51_470.jpg",
+      "threshold": 0.05,
+      "tp": 5,
+      "fp": 18,
+      "candidates": 23
+    },
+    {
+      "id": "wider_train:51--Dresses/51_Dresses_wearingdress_51_470.jpg",
+      "threshold": 0.3,
+      "tp": 3,
+      "fp": 1,
+      "candidates": 4
+    },
+    {
+      "id": "wider_train:51--Dresses/51_Dresses_wearingdress_51_470.jpg",
+      "threshold": 0.65,
+      "tp": 3,
+      "fp": 0,
+      "candidates": 3
+    },
+    {
+      "id": "wider_train:6--Funeral/6_Funeral_Funeral_6_775.jpg",
+      "threshold": 0.05,
+      "tp": 21,
+      "fp": 78,
+      "candidates": 99
+    },
+    {
+      "id": "wider_train:6--Funeral/6_Funeral_Funeral_6_775.jpg",
+      "threshold": 0.3,
+      "tp": 21,
+      "fp": 10,
+      "candidates": 31
+    },
+    {
+      "id": "wider_train:6--Funeral/6_Funeral_Funeral_6_775.jpg",
+      "threshold": 0.65,
+      "tp": 19,
+      "fp": 3,
+      "candidates": 22
+    },
+    {
+      "id": "wider_train:6--Funeral/6_Funeral_Funeral_6_468.jpg",
+      "threshold": 0.05,
+      "tp": 32,
+      "fp": 51,
+      "candidates": 83
+    },
+    {
+      "id": "wider_train:6--Funeral/6_Funeral_Funeral_6_468.jpg",
+      "threshold": 0.3,
+      "tp": 32,
+      "fp": 4,
+      "candidates": 36
+    },
+    {
+      "id": "wider_train:6--Funeral/6_Funeral_Funeral_6_468.jpg",
+      "threshold": 0.65,
+      "tp": 31,
+      "fp": 0,
+      "candidates": 31
+    },
+    {
+      "id": "wider_train:6--Funeral/6_Funeral_Funeral_6_130.jpg",
+      "threshold": 0.05,
+      "tp": 16,
+      "fp": 110,
+      "candidates": 126
+    },
+    {
+      "id": "wider_train:6--Funeral/6_Funeral_Funeral_6_130.jpg",
+      "threshold": 0.3,
+      "tp": 15,
+      "fp": 7,
+      "candidates": 22
+    },
+    {
+      "id": "wider_train:6--Funeral/6_Funeral_Funeral_6_130.jpg",
+      "threshold": 0.65,
+      "tp": 15,
+      "fp": 2,
+      "candidates": 17
+    }
+  ]
+}

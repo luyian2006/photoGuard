@@ -1,0 +1,17 @@
+{
+  "python": "3.13.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.4.0",
+    "Pillow": "13.0.0",
+    "opencv-python": "4.14.0.94",
+    "onnxruntime": "1.25.1",
+    "torch": "2.11.0",
+    "torchvision": "0.26.0",
+    "ultralytics": "8.3.228",
+    "onnx": "1.21.0",
+    "qrcode": "8.2"
+  },
+  "isolated_prefix": true,
+  "system_site_packages": false
+}

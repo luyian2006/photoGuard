@@ -1,0 +1,58 @@
+[
+  {
+    "test": "pip_check",
+    "status": "PASS",
+    "exit_code": 0
+  },
+  {
+    "test": "model_inventory",
+    "status": "PASS",
+    "exit_code": 0
+  },
+  {
+    "test": "minimal",
+    "status": "PASS",
+    "exit_code": 0
+  },
+  {
+    "test": "cli",
+    "status": "PASS",
+    "exit_code": 0
+  },
+  {
+    "test": "image_io.read_image signature",
+    "status": "PASS"
+  },
+  {
+    "test": "image_io.save_image signature",
+    "status": "PASS"
+  },
+  {
+    "test": "face_detector.detect_faces signature",
+    "status": "PASS"
+  },
+  {
+    "test": "qr_detector.detect_qr_codes signature",
+    "status": "PASS"
+  },
+  {
+    "test": "regions.assign_ids signature",
+    "status": "PASS"
+  },
+  {
+    "test": "masks.region_mask signature",
+    "status": "PASS"
+  },
+  {
+    "test": "masks.build_mask signature",
+    "status": "PASS"
+  },
+  {
+    "test": "redaction.redact signature",
+    "status": "PASS"
+  },
+  {
+    "test": "visualization.draw_regions signature",
+    "status": "PASS"
+  }
+]

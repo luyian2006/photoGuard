@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "environment": {
+    "python": "C:\\Users\\31802\\Desktop\\计算机视觉与多媒体信息处理\\PhotoGuard_A\\delivery_20261217\\.venv\\Scripts\\python.exe",
+    "torch": "2.11.0+cpu",
+    "cuda_available": false,
+    "opencv": "4.14.0",
+    "onnxruntime": "1.25.1",
+    "onnx_providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "ultralytics": "8.3.228",
+    "pillow": "13.0.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "commit": "0c6fff8c27e717644f6af31d94caf9843cfc7fbf",
+  "checks": [
+    "frozen SHA256",
+    "unique manifests",
+    "stored/EXIF coordinate transformations",
+    "metric synthetic cases",
+    "official model load and synthetic warmup",
+    "public output/mask API"
+  ]
+}

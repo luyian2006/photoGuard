@@ -1,0 +1,88 @@
+{
+  "images": 3226,
+  "tp": 24140,
+  "fp": 3018,
+  "gt": 39112,
+  "recall": 0.6172018817754142,
+  "fp_per_image": 0.9355238685678859,
+  "groups": {
+    "overall": 0.6172018817754142,
+    "small": 0.5181518151815182,
+    "heavy": 0.2743682310469314,
+    "tiny": 0.2141234995133557,
+    "10_32": 0.6666490597929432,
+    "32_96": 0.8638159423657913,
+    "96plus": 0.9045981951009884
+  },
+  "localization_gt_coverage": 0.6176365309879321,
+  "fp_quantiles": [
+    0.0,
+    0.0,
+    4.0,
+    14.0,
+    65.0
+  ],
+  "inference_seconds": 0,
+  "historical_floor001_inference_ms": {
+    "median": 415.6726000001072,
+    "p95": 1257.1220999998332
+  },
+  "note": "Reused frozen predictions; source_ms is original .001 inference measurement, not direct .65 latency. Cache import wall time is not inference latency. No AP claimed from threshold-filtered predictions.",
+  "identity": {
+    "plan": {
+      "frozen_on": "2026-12-16",
+      "source": "internal dev only, 1187 images",
+      "candidate": "B_F4",
+      "model": "experiments\\face_detection\\outputs\\evaluation\\models\\F4_dynamic.onnx",
+      "model_sha256": "4e108f67666a3af5bdc4b7e5bf44e18f19b030a5f4b4f988d0ea996413481a4c",
+      "threshold": 0.65,
+      "policy": "max Recall on existing fixed threshold grid subject to mean FP/image<=1; tie small Recall, heavy Recall, lower FP",
+      "selected_dev_metrics": {
+        "threshold": 0.65,
+        "tp": 7430,
+        "fp": 758,
+        "gt": 10748,
+        "recall": 0.6912914030517305,
+        "fp_per_image": 0.6385846672283066,
+        "groups": {
+          "overall": 0.6912914030517305,
+          "small": 0.56000600060006,
+          "heavy": 0.3640699523052464,
+          "tiny": 0.260427807486631,
+          "10_32": 0.676814011676397,
+          "32_96": 0.8891108891108891,
+          "96plus": 0.9518072289156626
+        },
+        "fp_quantiles": [
+          0.0,
+          0.0,
+          3.0,
+          10.0,
+          32.0
+        ],
+        "candidate_quantiles": [
+          0.0,
+          2.0,
+          24.0,
+          74.1400000000001,
+          255.0
+        ]
+      },
+      "protocol": {
+        "floor": 0.001,
+        "iou": 0.5,
+        "nms": 0.3,
+        "score": "sqrt(cls*obj), ONNX already sigmoid",
+        "mode": "native",
+        "backend": "ORT CPU FP32 one thread"
+      },
+      "manifest_sha256": "e027de7608bf34f6267e32d020128be373d28d4f16c2fd890a9dac56734101ce",
+      "val_manifest_sha256": "91f8ab32e719d12b41e8040149250463825e7d31ac1326833bbc3d7a04f2f938",
+      "no_val_selection": true
+    },
+    "cache_sha256": "14743cee73128d87108fc65f219842ed03d1d8ebf348e0edd9098aad0cde5863",
+    "runner_sha256": "0093ed4a4af3a390bd9139dc9c002c6421d2c283043bce156701a83ab4720042",
+    "matcher_sha256": "d6540b5c324c7e022faee9edced732f515fd789a30a76fc1c04badef818e1393"
+  },
+  "import_wall_seconds": 135.650441699996
+}

@@ -1,0 +1,67 @@
+{
+  "state": "PASS",
+  "real_dev_images": 12,
+  "model_sha256": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+  "model_source": "User attested official buffalo_l.zip",
+  "variant": "SCRFD-10G BN KPS",
+  "score_outputs": "3 graph Sigmoid outputs; no repeated sigmoid",
+  "actual_output_shapes": [
+    [
+      51200,
+      1
+    ],
+    [
+      12800,
+      1
+    ],
+    [
+      3200,
+      1
+    ],
+    [
+      51200,
+      4
+    ],
+    [
+      12800,
+      4
+    ],
+    [
+      3200,
+      4
+    ],
+    [
+      51200,
+      10
+    ],
+    [
+      12800,
+      10
+    ],
+    [
+      3200,
+      10
+    ]
+  ],
+  "input_size": 1280,
+  "resize_scales": [
+    1.25,
+    1.249266862170088
+  ],
+  "coordinates": "finite and clipped: all 12 images",
+  "historical_A_regression": "All 12 x 4 thresholds passed in runner",
+  "dedup_random_reference": "4 seeds x 1220 boxes: exact",
+  "indexed_vs_initial": "2 real images: exact boxes and raw scores",
+  "streamed_analysis": "12/12 per-image payloads and all non-timing metrics exactly match prior in-memory summary",
+  "safe_stop": {
+    "state": "STOPPED",
+    "done": 2,
+    "total": 12,
+    "pid": 12216,
+    "time_ns": 1797396244420901100
+  },
+  "resume": "12 unique committed IDs; original predictions unchanged",
+  "fusion_lost_gt": 0,
+  "full_run_started": false,
+  "note": "12-image engineering smoke only, not full-dev evidence or independent threshold validation"
+}

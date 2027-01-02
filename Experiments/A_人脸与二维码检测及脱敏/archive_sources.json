@@ -1,0 +1,501 @@
+{
+  "source_commit": "d300ecfddfebc2b76de07973e05be9befc321dd2",
+  "scope": "Exact previously committed public archive; no datasets, model weights or private feedback images transferred.",
+  "files": [
+    {
+      "path": "archive/docs/A_FINAL_DELIVERY_ACCEPTANCE.md",
+      "original_path": "A/docs/A_FINAL_DELIVERY_ACCEPTANCE.md",
+      "git_blob_sha": "a64f067910cc728ffed012c8248c345fda55fe91"
+    },
+    {
+      "path": "archive/docs/A_LIGHTWEIGHT_REVISION.md",
+      "original_path": "A/docs/A_LIGHTWEIGHT_REVISION.md",
+      "git_blob_sha": "eeff404e59c3e3aaa100d82d08e0ed08334d9e06"
+    },
+    {
+      "path": "archive/docs/CHALLENGE_REPAIR_20261228.md",
+      "original_path": "A/docs/CHALLENGE_REPAIR_20261228.md",
+      "git_blob_sha": "b9aaccf4dabb9e3da75c65b447860c147bc64ef9"
+    },
+    {
+      "path": "archive/docs/CHALLENGE_RESULTS_20261228.json",
+      "original_path": "A/docs/CHALLENGE_RESULTS_20261228.json",
+      "git_blob_sha": "6fdbf210b872dbb0e347b58f3476ae683ee989b9"
+    },
+    {
+      "path": "archive/docs/C_FEEDBACK_FIX_20261225.md",
+      "original_path": "A/docs/C_FEEDBACK_FIX_20261225.md",
+      "git_blob_sha": "9bec38982c9101e23b13e27828c8644fc25357ce"
+    },
+    {
+      "path": "archive/docs/C_FEEDBACK_RESULTS_20261225.json",
+      "original_path": "A/docs/C_FEEDBACK_RESULTS_20261225.json",
+      "git_blob_sha": "18f47c6b11220cd848752c9d5582385d9d9c67b2"
+    },
+    {
+      "path": "archive/docs/C_FEEDBACK_RESULTS_20261225.md",
+      "original_path": "A/docs/C_FEEDBACK_RESULTS_20261225.md",
+      "git_blob_sha": "09c582d065f22b603b26d70b67706030aacb47f6"
+    },
+    {
+      "path": "archive/docs/DEDUPLICATION.md",
+      "original_path": "A/docs/DEDUPLICATION.md",
+      "git_blob_sha": "a2fb001d67576a402d004cdb6c2658b8b427d176"
+    },
+    {
+      "path": "archive/docs/EXPERIMENT_AND_INTEGRATION_REPORT.md",
+      "original_path": "A/docs/EXPERIMENT_AND_INTEGRATION_REPORT.md",
+      "git_blob_sha": "65f3b36b845c4628395fd66fc616437fb63f0a9c"
+    },
+    {
+      "path": "archive/docs/QR_TEXT_FALSE_POSITIVE_FIX_20261227.md",
+      "original_path": "A/docs/QR_TEXT_FALSE_POSITIVE_FIX_20261227.md",
+      "git_blob_sha": "da3770f331c9da49cd288f6d8849198b520d79ac"
+    },
+    {
+      "path": "archive/docs/QR_TEXT_REGRESSION_RESULTS_20261227.json",
+      "original_path": "A/docs/QR_TEXT_REGRESSION_RESULTS_20261227.json",
+      "git_blob_sha": "ba18d95e7741ee9086e54684d20e3cc4c4247523"
+    },
+    {
+      "path": "archive/docs/ROTATION_SUPPORT.md",
+      "original_path": "A/docs/ROTATION_SUPPORT.md",
+      "git_blob_sha": "b3d0b30e21ab01bd5ec584aba1d188beb32f1f8f"
+    },
+    {
+      "path": "archive/docs/evidence/cache_regression.json",
+      "original_path": "A/docs/evidence/cache_regression.json",
+      "git_blob_sha": "7dbfe3aad66021fd0aab656d6389f3b2ce74d0f3"
+    },
+    {
+      "path": "archive/docs/evidence/cli.log",
+      "original_path": "A/docs/evidence/cli.log",
+      "git_blob_sha": "3a7de39cc8925fa47ec59f5b7ebf888f56290d4e"
+    },
+    {
+      "path": "archive/docs/evidence/e2e.json",
+      "original_path": "A/docs/evidence/e2e.json",
+      "git_blob_sha": "fefc02b487155134af9dcb2bda8264ced3057178"
+    },
+    {
+      "path": "archive/docs/evidence/e2e.log",
+      "original_path": "A/docs/evidence/e2e.log",
+      "git_blob_sha": "074fab114f3ab35113e40e14ca7a5958bf4bc095"
+    },
+    {
+      "path": "archive/docs/evidence/environment.json",
+      "original_path": "A/docs/evidence/environment.json",
+      "git_blob_sha": "ca840de95b72c50875c8112d6d389db84d495724"
+    },
+    {
+      "path": "archive/docs/evidence/face_final_metrics.json",
+      "original_path": "A/docs/evidence/face_final_metrics.json",
+      "git_blob_sha": "dfc3aaa8d02fb003417c5ac7a1b502ff8305ce58"
+    },
+    {
+      "path": "archive/docs/evidence/history_unchanged.json",
+      "original_path": "A/docs/evidence/history_unchanged.json",
+      "git_blob_sha": "3bc4dafa72243959302b0489b4d6694737eb738e"
+    },
+    {
+      "path": "archive/docs/evidence/minimal.log",
+      "original_path": "A/docs/evidence/minimal.log",
+      "git_blob_sha": "007da719eb7007d7a37fef31b72d270623f6a799"
+    },
+    {
+      "path": "archive/docs/evidence/model_inventory.json",
+      "original_path": "A/docs/evidence/model_inventory.json",
+      "git_blob_sha": "1aeb053f2bc9863aa2d5c29799b2f79c7088abb4"
+    },
+    {
+      "path": "archive/docs/evidence/model_inventory.log",
+      "original_path": "A/docs/evidence/model_inventory.log",
+      "git_blob_sha": "dc50c0615671e6035972135b5d50a6055f32a8d7"
+    },
+    {
+      "path": "archive/docs/evidence/pip_check.log",
+      "original_path": "A/docs/evidence/pip_check.log",
+      "git_blob_sha": "5c7a95a1123daef23ddc6831a08c3a59baedb153"
+    },
+    {
+      "path": "archive/docs/evidence/qr_final_metrics.json",
+      "original_path": "A/docs/evidence/qr_final_metrics.json",
+      "git_blob_sha": "436bcb481f82202905c9afd2188346caec22ad72"
+    },
+    {
+      "path": "archive/docs/evidence/qr_training_receipt.json",
+      "original_path": "A/docs/evidence/qr_training_receipt.json",
+      "git_blob_sha": "8092b1b9cb10562ac39c23837535d5d2b0ddb933"
+    },
+    {
+      "path": "archive/docs/evidence/standalone.json",
+      "original_path": "A/docs/evidence/standalone.json",
+      "git_blob_sha": "b6bdaa6443d91c5b1d37b842bb20d1b346cfb7ed"
+    },
+    {
+      "path": "archive/docs/evidence/synthetic_failure.json",
+      "original_path": "A/docs/evidence/synthetic_failure.json",
+      "git_blob_sha": "e5dffe9ea68ba445cb099bac7ff8c2f9419f0245"
+    },
+    {
+      "path": "archive/docs/evidence/unit.json",
+      "original_path": "A/docs/evidence/unit.json",
+      "git_blob_sha": "7271a07f49043ab4fee16d7b22c9e3f259de3dc9"
+    },
+    {
+      "path": "archive/docs/evidence/unit.log",
+      "original_path": "A/docs/evidence/unit.log",
+      "git_blob_sha": "45f0e3c952ffb18db5b49fef0fce9de7cd5311bf"
+    },
+    {
+      "path": "archive/docs/history/DATASET_AUDIT.md",
+      "original_path": "A/docs/history/DATASET_AUDIT.md",
+      "git_blob_sha": "b0a6a8aa3ad4bae872089cb7dc4cba0d89d7c8b1"
+    },
+    {
+      "path": "archive/docs/history/FACE_EXPERIMENT_ANALYSIS.md",
+      "original_path": "A/docs/history/FACE_EXPERIMENT_ANALYSIS.md",
+      "git_blob_sha": "41c0b482b22f13b0818da262c54827a9587965f3"
+    },
+    {
+      "path": "archive/docs/history/FACE_EXPERIMENT_REPORT.md",
+      "original_path": "A/docs/history/FACE_EXPERIMENT_REPORT.md",
+      "git_blob_sha": "d39fde442346bb5b155b5578f3ad033201a833f0"
+    },
+    {
+      "path": "archive/docs/history/FACE_F5_FINAL_ANALYSIS.md",
+      "original_path": "A/docs/history/FACE_F5_FINAL_ANALYSIS.md",
+      "git_blob_sha": "dd6f996b92250221b251684111abebc429a2433c"
+    },
+    {
+      "path": "archive/docs/history/FACE_F6_INFERENCE_OPTIMIZATION.md",
+      "original_path": "A/docs/history/FACE_F6_INFERENCE_OPTIMIZATION.md",
+      "git_blob_sha": "036b653c6339381f11c14a2737689602cf2236d0"
+    },
+    {
+      "path": "archive/docs/history/FACE_F7_THRESHOLD_ANALYSIS.md",
+      "original_path": "A/docs/history/FACE_F7_THRESHOLD_ANALYSIS.md",
+      "git_blob_sha": "b51bd31ed960df12003557a4674b04175ad49d86"
+    },
+    {
+      "path": "archive/docs/history/FACE_FINAL_REPORT.md",
+      "original_path": "A/docs/history/FACE_FINAL_REPORT.md",
+      "git_blob_sha": "aa89625b5bc566b5d6f9673317b949d018a8bb38"
+    },
+    {
+      "path": "archive/docs/history/FACE_FN_FAILURE_AUDIT.md",
+      "original_path": "A/docs/history/FACE_FN_FAILURE_AUDIT.md",
+      "git_blob_sha": "a8f1768623fe1c0e33c735829f4c06268d83e785"
+    },
+    {
+      "path": "archive/docs/history/FACE_RECALL_FIRST_ANALYSIS.md",
+      "original_path": "A/docs/history/FACE_RECALL_FIRST_ANALYSIS.md",
+      "git_blob_sha": "4fc4a12dcaff9c382cbf842db8f45121b2acde0c"
+    },
+    {
+      "path": "archive/docs/history/QR_MODEL_COMPARISON.md",
+      "original_path": "A/docs/history/QR_MODEL_COMPARISON.md",
+      "git_blob_sha": "b616c407790cc5c3a8d2e779f30942668a54e18f"
+    },
+    {
+      "path": "archive/docs/history/QR_OPENCV_REPAIR_REPORT.md",
+      "original_path": "A/docs/history/QR_OPENCV_REPAIR_REPORT.md",
+      "git_blob_sha": "af582a7a6f732c6248e066e8e0b2b1e4208984a3"
+    },
+    {
+      "path": "archive/docs/history/QR_THRESHOLD_ANALYSIS.md",
+      "original_path": "A/docs/history/QR_THRESHOLD_ANALYSIS.md",
+      "git_blob_sha": "ff111554fc749f56b500aebd250adf5da3dc4afa"
+    },
+    {
+      "path": "archive/docs/history/assets/11a710e7_occlusion_recall_curve.png",
+      "original_path": "A/docs/history/assets/11a710e7_occlusion_recall_curve.png",
+      "git_blob_sha": "73efc3c5d516c11de47e605c240043bae502a714"
+    },
+    {
+      "path": "archive/docs/history/assets/1d848e28_application_occlusion.png",
+      "original_path": "A/docs/history/assets/1d848e28_application_occlusion.png",
+      "git_blob_sha": "857c1469372b51b80825d85edbfb56c3ba6041e2"
+    },
+    {
+      "path": "archive/docs/history/assets/223061ae_failure_breakdown.png",
+      "original_path": "A/docs/history/assets/223061ae_failure_breakdown.png",
+      "git_blob_sha": "2e817a832b8f40cb6bafbfc9d6a6e35d6af77e57"
+    },
+    {
+      "path": "archive/docs/history/assets/23f6c076_multiscale_pr.png",
+      "original_path": "A/docs/history/assets/23f6c076_multiscale_pr.png",
+      "git_blob_sha": "e9101207a750127b16f3a7ba573a3cc3aee6340f"
+    },
+    {
+      "path": "archive/docs/history/assets/2df38ee6_pr_curve.png",
+      "original_path": "A/docs/history/assets/2df38ee6_pr_curve.png",
+      "git_blob_sha": "5c7d0c4c00c37a3618b21f1e116b012d8edfbcec"
+    },
+    {
+      "path": "archive/docs/history/assets/31a2ec76_recall_fp_pareto.svg",
+      "original_path": "A/docs/history/assets/31a2ec76_recall_fp_pareto.svg",
+      "git_blob_sha": "287e5b833358a415faaaf0844a004af602242591"
+    },
+    {
+      "path": "archive/docs/history/assets/42738760_size_recall_curve.png",
+      "original_path": "A/docs/history/assets/42738760_size_recall_curve.png",
+      "git_blob_sha": "9ced26b2f390e5038219dc8d45cb1d4efac3e299"
+    },
+    {
+      "path": "archive/docs/history/assets/462962ee_coverage_curve.png",
+      "original_path": "A/docs/history/assets/462962ee_coverage_curve.png",
+      "git_blob_sha": "c45536fbadaf0c4b34356c724f595e6fc571f8c7"
+    },
+    {
+      "path": "archive/docs/history/assets/5656adca_size_recall.png",
+      "original_path": "A/docs/history/assets/5656adca_size_recall.png",
+      "git_blob_sha": "c39e6fe6cfeef439d479c18badfdd1b58e17926b"
+    },
+    {
+      "path": "archive/docs/history/assets/59e439c9_size_occlusion_heatmap.png",
+      "original_path": "A/docs/history/assets/59e439c9_size_occlusion_heatmap.png",
+      "git_blob_sha": "96d46b50c31c3f2d60122417353e348d0ec2078a"
+    },
+    {
+      "path": "archive/docs/history/assets/5cbcfcd9_final_comparison.png",
+      "original_path": "A/docs/history/assets/5cbcfcd9_final_comparison.png",
+      "git_blob_sha": "757bc5527167ffc68291252286564b24b22689ff"
+    },
+    {
+      "path": "archive/docs/history/assets/7096800b_iou_stage_diagnostics.png",
+      "original_path": "A/docs/history/assets/7096800b_iou_stage_diagnostics.png",
+      "git_blob_sha": "8b5281d62b674591fdfb88ab2c09350b6a1bfea3"
+    },
+    {
+      "path": "archive/docs/history/assets/73e8b778_latency.png",
+      "original_path": "A/docs/history/assets/73e8b778_latency.png",
+      "git_blob_sha": "610fc606dbe76f3bad2cca81953c6ffc46990291"
+    },
+    {
+      "path": "archive/docs/history/assets/7816d4a6_baseline_pr.png",
+      "original_path": "A/docs/history/assets/7816d4a6_baseline_pr.png",
+      "git_blob_sha": "bb0f36e04a57caadaaf9d3ef411d368e3bfe21f9"
+    },
+    {
+      "path": "archive/docs/history/assets/84f2b627_recall_latency.png",
+      "original_path": "A/docs/history/assets/84f2b627_recall_latency.png",
+      "git_blob_sha": "3355d02314e1ddd472f6ef6da9480cd3cac3ffcc"
+    },
+    {
+      "path": "archive/docs/history/assets/89b82816_dev_loss.png",
+      "original_path": "A/docs/history/assets/89b82816_dev_loss.png",
+      "git_blob_sha": "6f094aa1a32a9ab899dae66b3e19a13cf6146154"
+    },
+    {
+      "path": "archive/docs/history/assets/8ad3c198_recall_fp_pareto.png",
+      "original_path": "A/docs/history/assets/8ad3c198_recall_fp_pareto.png",
+      "git_blob_sha": "30f3558046f3bf6ebf1735f41cb52c5b644d889c"
+    },
+    {
+      "path": "archive/docs/history/assets/b8e2d673_small_recall_fp.png",
+      "original_path": "A/docs/history/assets/b8e2d673_small_recall_fp.png",
+      "git_blob_sha": "6e8e6e5f3dd7c9f4f61c83fee1ae97a12752f694"
+    },
+    {
+      "path": "archive/docs/history/assets/bfa6f2d8_train_loss.png",
+      "original_path": "A/docs/history/assets/bfa6f2d8_train_loss.png",
+      "git_blob_sha": "45a2438254fcedc451e502b8281e95fff5c36e39"
+    },
+    {
+      "path": "archive/docs/history/assets/c13b5c9b_f1_confidence_curve.png",
+      "original_path": "A/docs/history/assets/c13b5c9b_f1_confidence_curve.png",
+      "git_blob_sha": "b35922e7b5998a96eb79771975a78551070ef537"
+    },
+    {
+      "path": "archive/docs/history/assets/c3c2064f_recall_fp_curve.png",
+      "original_path": "A/docs/history/assets/c3c2064f_recall_fp_curve.png",
+      "git_blob_sha": "101e3778d8c2464b783ae11b62a12f8eea050afe"
+    },
+    {
+      "path": "archive/docs/history/assets/c8f8707d_controlled_pr.png",
+      "original_path": "A/docs/history/assets/c8f8707d_controlled_pr.png",
+      "git_blob_sha": "10f7ff2f53bdfc0fbe367acc117708de69d5b053"
+    },
+    {
+      "path": "archive/docs/history/assets/deafea60_heavy_recall_fp.png",
+      "original_path": "A/docs/history/assets/deafea60_heavy_recall_fp.png",
+      "git_blob_sha": "995971521b556a6a1f4cbad391290265fc81230d"
+    },
+    {
+      "path": "archive/docs/history/assets/e0440ef5_controlled_sizes.png",
+      "original_path": "A/docs/history/assets/e0440ef5_controlled_sizes.png",
+      "git_blob_sha": "17963a6389b0a134a06f97db0ebe5091cb88246a"
+    },
+    {
+      "path": "archive/docs/history/assets/e4ca141f_multiscale_latency.png",
+      "original_path": "A/docs/history/assets/e4ca141f_multiscale_latency.png",
+      "git_blob_sha": "6f8f059085d5f718f7a78fae9ed670139e2cd7d0"
+    },
+    {
+      "path": "archive/docs/history/assets/ff4663cc_overall_recall_fp.png",
+      "original_path": "A/docs/history/assets/ff4663cc_overall_recall_fp.png",
+      "git_blob_sha": "044220ac7ad7920f7802abc34d884be33d49b51a"
+    },
+    {
+      "path": "archive/docs/integration_metrics.png",
+      "original_path": "A/docs/integration_metrics.png",
+      "git_blob_sha": "2c97034d13945f4be4549d31b6df1b7c39ff051d"
+    },
+    {
+      "path": "archive/docs/revision/api_example.log",
+      "original_path": "A/docs/revision/api_example.log",
+      "git_blob_sha": "3303441f492ea6bf62aafe0a2364ebb0bd338bc6"
+    },
+    {
+      "path": "archive/docs/revision/models.log",
+      "original_path": "A/docs/revision/models.log",
+      "git_blob_sha": "a88f0c9c06f23d7cc3ad53bfdb562062a064f780"
+    },
+    {
+      "path": "archive/docs/revision/unit.log",
+      "original_path": "A/docs/revision/unit.log",
+      "git_blob_sha": "ac0224a0182fce7165124f2e1e811e534af2f6b7"
+    },
+    {
+      "path": "archive/docs/revision/verification.json",
+      "original_path": "A/docs/revision/verification.json",
+      "git_blob_sha": "bfe5c2bbe5fa3c1e4eb85cc96cf2d04962f7b497"
+    },
+    {
+      "path": "archive/tests/test_c_feedback.py",
+      "original_path": "A/tests/test_c_feedback.py",
+      "git_blob_sha": "fec5616f808d66cf8bd54eaba937670e72477a7a"
+    },
+    {
+      "path": "archive/tests/test_challenge_repairs.py",
+      "original_path": "A/tests/test_challenge_repairs.py",
+      "git_blob_sha": "fc8f255921b3cba56fa8b522f080f3028f40fa6a"
+    },
+    {
+      "path": "archive/tests/test_contract.py",
+      "original_path": "A/tests/test_contract.py",
+      "git_blob_sha": "7c1b9cd01b3aef7413e3ae2b5ea1c9ad7bdba249"
+    },
+    {
+      "path": "archive/tests/test_deduplication.py",
+      "original_path": "A/tests/test_deduplication.py",
+      "git_blob_sha": "cac712c36662a63a9e89e782243928db4989c883"
+    },
+    {
+      "path": "archive/tests/test_output_management.py",
+      "original_path": "A/tests/test_output_management.py",
+      "git_blob_sha": "ca26495658378f3e1eb5955f51bf600094786ee5"
+    },
+    {
+      "path": "archive/tests/test_qr_text_evidence.py",
+      "original_path": "A/tests/test_qr_text_evidence.py",
+      "git_blob_sha": "aaf671d0a4187bc48fbf03072ccb914fb776ee99"
+    },
+    {
+      "path": "archive/tests/test_rotation.py",
+      "original_path": "A/tests/test_rotation.py",
+      "git_blob_sha": "3504c98a1053b98f9d58cf4a842d686a708ccc7c"
+    },
+    {
+      "path": "archive/tools/acceptance.py",
+      "original_path": "A/tools/acceptance.py",
+      "git_blob_sha": "fe7fb5a2b83ae03c545592a2bd53837f38e8c054"
+    },
+    {
+      "path": "archive/tools/c_feedback_regression.py",
+      "original_path": "A/tools/c_feedback_regression.py",
+      "git_blob_sha": "21cb679a3f11b0a88104828776bec7f6a9c63571"
+    },
+    {
+      "path": "archive/tools/cache_regression.py",
+      "original_path": "A/tools/cache_regression.py",
+      "git_blob_sha": "1b284a3c47900368989d58c734c12dabef4e4984"
+    },
+    {
+      "path": "archive/tools/challenge_regression.py",
+      "original_path": "A/tools/challenge_regression.py",
+      "git_blob_sha": "b01aaa073d89da87e39bc4b55bacfa404970b630"
+    },
+    {
+      "path": "archive/tools/check_models.py",
+      "original_path": "A/tools/check_models.py",
+      "git_blob_sha": "85b4d1f128b9afeaeba0156662954340991a2b60"
+    },
+    {
+      "path": "archive/tools/extract_c_evidence.py",
+      "original_path": "A/tools/extract_c_evidence.py",
+      "git_blob_sha": "2cce7dd4aca1fe4dfeee1f76c0f769acfc71f190"
+    },
+    {
+      "path": "archive/tools/large_image_smoke.py",
+      "original_path": "A/tools/large_image_smoke.py",
+      "git_blob_sha": "eb25433cd72bdab69b7c5eb67e303a629299034d"
+    },
+    {
+      "path": "archive/tools/low_cpu.py",
+      "original_path": "A/tools/low_cpu.py",
+      "git_blob_sha": "7231f624248b2d618d0ebf142c24be155c284b96"
+    },
+    {
+      "path": "archive/tools/package_c_feedback.py",
+      "original_path": "A/tools/package_c_feedback.py",
+      "git_blob_sha": "3c8988c3f86922c8402ee8d59244040160b6bd42"
+    },
+    {
+      "path": "archive/tools/qr_challenge_smoke.py",
+      "original_path": "A/tools/qr_challenge_smoke.py",
+      "git_blob_sha": "38ad3043bd7e5c28fdee51d6ae77668cb1de19c7"
+    },
+    {
+      "path": "archive/tools/qr_text_fixtures.py",
+      "original_path": "A/tools/qr_text_fixtures.py",
+      "git_blob_sha": "1bb3330bcb636a5970e12847bef95fbd0ff16eb8"
+    },
+    {
+      "path": "archive/tools/qr_text_regression.py",
+      "original_path": "A/tools/qr_text_regression.py",
+      "git_blob_sha": "d84cd25fd172700bb8661a7b31cf7545a58ee836"
+    },
+    {
+      "path": "archive/tools/qr_validation_smoke.py",
+      "original_path": "A/tools/qr_validation_smoke.py",
+      "git_blob_sha": "bd239aee1a2abc2ef1bb67756d81c8e704d97617"
+    },
+    {
+      "path": "archive/tools/replay_qr_gate.py",
+      "original_path": "A/tools/replay_qr_gate.py",
+      "git_blob_sha": "5d0f9eaa82a1061407cb8f74f92cd79c5f16db66"
+    },
+    {
+      "path": "archive/tools/rotation_smoke.py",
+      "original_path": "A/tools/rotation_smoke.py",
+      "git_blob_sha": "09d1cfb617e9878512c0788391c1288e80eb2657"
+    },
+    {
+      "path": "archive/tools/run_outputs.py",
+      "original_path": "A/tools/run_outputs.py",
+      "git_blob_sha": "361d7c01a710ea97305e83382ec5b71dcc476dee"
+    },
+    {
+      "path": "archive/tools/summarize_c_feedback.py",
+      "original_path": "A/tools/summarize_c_feedback.py",
+      "git_blob_sha": "30b9838b7dd3632d88536b9d903d4a5eebc356e8"
+    },
+    {
+      "path": "archive/tools/summarize_challenge.py",
+      "original_path": "A/tools/summarize_challenge.py",
+      "git_blob_sha": "848df6adcff71b72f23bc635190044f81350dbd5"
+    },
+    {
+      "path": "archive/tools/summarize_qr_text.py",
+      "original_path": "A/tools/summarize_qr_text.py",
+      "git_blob_sha": "8d4107550d19d3dbd6340c4eb86f869b54fd1940"
+    },
+    {
+      "path": "archive/tools/write_c_feedback_report.py",
+      "original_path": "A/tools/write_c_feedback_report.py",
+      "git_blob_sha": "58f0818b530c3faa4082b5ef5f1f2bc88cd1249c"
+    }
+  ]
+}

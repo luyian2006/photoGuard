@@ -1,0 +1,22 @@
+{
+  "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+  "model_bytes": 232589,
+  "source_sha256": {
+    "algorithms/face_detector.py": "3c9ca955f4e297120ad3ceb8377b0fc59a4cb1c0baaee34429931e7c6f5906ff",
+    "algorithms/regions.py": "a92ce9f41e4fe050b543c50d0e3247f647c488fccaaba60113b5ede7f418b5aa"
+  },
+  "manifest_sha256": "91f8ab32e719d12b41e8040149250463825e7d31ac1326833bbc3d7a04f2f938",
+  "python": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+  "opencv": "4.14.0",
+  "numpy": "2.4.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "opencv_threads": 24,
+  "score": 0.8,
+  "nms": 0.3,
+  "top_k": 5000,
+  "iou": 0.5,
+  "ignore": "valid match first; duplicate valid FP; otherwise ignore IoU>=0.5 neutral; zero area ignore has no spatial extent",
+  "timing": "perf_counter entire unchanged detect_faces incl model load, creation, detect and postprocess; excludes ZIP read/decode; 3 warmups excluded",
+  "small": "sqrt(raw_width*raw_height)<32",
+  "seed": 0
+}

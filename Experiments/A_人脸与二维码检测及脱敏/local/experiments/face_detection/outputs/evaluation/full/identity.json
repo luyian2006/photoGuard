@@ -1,0 +1,27 @@
+{
+  "config": {
+    "floor": 0.01,
+    "nms": 0.3,
+    "iou": 0.5,
+    "score": "sqrt(sigmoid(cls)*sigmoid(obj))",
+    "backend": "ONNX Runtime CPU FP32",
+    "threads": 1,
+    "controlled": 640,
+    "high": 960,
+    "tile_min": 640,
+    "overlap_min": 0.25,
+    "max_tiles": 6,
+    "constraint": "precision>=.90 AND FP/image<=1; maximize recall, tie higher threshold",
+    "model_E3": "F2 fixed in advance; trained control, not chosen by new E1 outcomes"
+  },
+  "sources": {
+    "experiments\\face_detection\\evaluation.py": "0ba4d76b8a639c8ed8c6fb6c36a62e712a1be8fd94ee236c3279ce21306fd0f1",
+    "experiments\\face_detection\\run_baseline.py": "8f83205cd38cf480a94a748cc92cce360e7cfbe795d6b5d467c66fe61c8664d1",
+    "experiments\\face_detection\\io_support.py": "20a2dfc78cd7c1a56b5fcee417d4a323f59d20bbf324c51e307d97eb300196b5",
+    "datasets\\processed\\wider_val.jsonl": "91f8ab32e719d12b41e8040149250463825e7d31ac1326833bbc3d7a04f2f938",
+    "experiments\\face_detection\\outputs\\evaluation\\models\\original_dynamic.onnx": "5eb3c9de739afa9e54f678efb4527353ad4b39b9dcdd7dcff4a1db3e31f6650c",
+    "experiments\\face_detection\\outputs\\evaluation\\models\\F4_dynamic.onnx": "4e108f67666a3af5bdc4b7e5bf44e18f19b030a5f4b4f988d0ea996413481a4c",
+    "experiments\\face_detection\\outputs\\evaluation\\models\\F2_dynamic.onnx": "a993d76031e9dcbb084b3e00d464ed1d317d69f4a74dd1fad9246d3d56f5ce00",
+    "experiments\\face_detection\\outputs\\evaluation\\models\\F3_dynamic.onnx": "5194c9bdc18d9a19d28bdf0cc3b0d08b3ef9c304eb97ace85fc503d97ceef295"
+  }
+}

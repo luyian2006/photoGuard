@@ -1,0 +1,156 @@
+{
+  "status": "PASS",
+  "unique_internal_dev_images": 40,
+  "attempts_upper_bound": 42,
+  "baseline_historical_regression": "40 images x 6 thresholds: TP/FP/candidates exact",
+  "prediction_coordinate_bounds": "PASS",
+  "cache_identity": "PASS",
+  "safe_stop": {
+    "state": "STOPPED",
+    "done": 20,
+    "total": 40,
+    "pid": 41824,
+    "time_ns": 1797389811214977700,
+    "uncommitted_id": "wider_train:29--Students_Schoolkids/29_Students_Schoolkids_Students_Schoolkids_29_70.jpg"
+  },
+  "resume": "40/40 committed, primary key unique",
+  "peak_process_working_set_MiB": 309.01953125,
+  "sizes": [
+    [
+      1024,
+      365
+    ],
+    [
+      1024,
+      529
+    ],
+    [
+      1024,
+      558
+    ],
+    [
+      1024,
+      576
+    ],
+    [
+      1024,
+      616
+    ],
+    [
+      1024,
+      625
+    ],
+    [
+      1024,
+      636
+    ],
+    [
+      1024,
+      640
+    ],
+    [
+      1024,
+      664
+    ],
+    [
+      1024,
+      676
+    ],
+    [
+      1024,
+      679
+    ],
+    [
+      1024,
+      681
+    ],
+    [
+      1024,
+      682
+    ],
+    [
+      1024,
+      683
+    ],
+    [
+      1024,
+      687
+    ],
+    [
+      1024,
+      707
+    ],
+    [
+      1024,
+      709
+    ],
+    [
+      1024,
+      711
+    ],
+    [
+      1024,
+      712
+    ],
+    [
+      1024,
+      717
+    ],
+    [
+      1024,
+      722
+    ],
+    [
+      1024,
+      723
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      1024,
+      769
+    ],
+    [
+      1024,
+      781
+    ],
+    [
+      1024,
+      853
+    ],
+    [
+      1024,
+      879
+    ],
+    [
+      1024,
+      1243
+    ],
+    [
+      1024,
+      1353
+    ],
+    [
+      1024,
+      1362
+    ],
+    [
+      1024,
+      1434
+    ],
+    [
+      1024,
+      1438
+    ],
+    [
+      1024,
+      1661
+    ]
+  ],
+  "min_effective_tile_scale": 1.478125,
+  "max_effective_tile_scale": 2.0,
+  "full_run_started": false,
+  "limits": "No negative-GT images in frozen dev; none invented. No training or production replacement."
+}

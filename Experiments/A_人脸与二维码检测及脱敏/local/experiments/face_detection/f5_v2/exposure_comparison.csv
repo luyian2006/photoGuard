@@ -1,0 +1,4 @@
+﻿version,source_valid,transformed_positive,loss_matched_unique_gt,unmatched_positive,outside_valid,partial_valid,invalid_valid,size_excluded,valid_to_ignore,source_small_retained,source_small_matched,heavy_retained,heavy_matched,view_small,negative_source
+control,2460,2460,2446,14,0,0,0,0,0,1461,1447,447,436,1953,0
+scale_v1,2460,2004,1990,14,419,60,0,0,37,1181,1167,365,354,1533,0
+scale_v3,2460,2460,2451,9,0,0,0,0,0,1461,1452,447,439,1787,0

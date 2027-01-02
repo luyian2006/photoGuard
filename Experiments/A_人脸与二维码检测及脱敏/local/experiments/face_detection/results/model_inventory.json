@@ -1,0 +1,6 @@
+{
+  "onnx_bytes": 232589,
+  "opencv_loaded_blob_elements": 53104,
+  "trainable_parameter_count": null,
+  "note": "Folded inference blob elements are not proven equal to training parameter count."
+}

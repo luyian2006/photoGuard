@@ -1,0 +1,55 @@
+Creating new Ultralytics Settings v0.0.6 file  
+View Ultralytics Settings with 'yolo settings' or at '<本机运行路径已移除>
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see http<本机运行路径已移除>
+Faces: 1; QR codes: 0
+F001 face bbox=[35, 38, 228, 290] confidence=0.8447299599647522
+Selected: ['F001']; method: solid; mask pixels: 52236
+QR timing (ms): {"detector": "YOLOv8n V2 .025; bbox fallback", "total_ms": 16265.238399995724, "rectangle_fallback": true}
+Preview: <A>\examples\expected\face\preview.png
+JSON: <A>\examples\expected\face\detections.json
+Faces: 0; QR codes: 5
+Q001 qr bbox=[179, 179, 466, 413] confidence=None
+Q002 qr bbox=[191, 187, 405, 373] confidence=None
+Q003 qr bbox=[186, 230, 400, 453] confidence=None
+Q004 qr bbox=[215, 241, 447, 449] confidence=None
+Q005 qr bbox=[334, 321, 446, 449] confidence=None
+Selected: ['Q001', 'Q002', 'Q003', 'Q004', 'Q005']; method: solid; mask pixels: 81920
+QR timing (ms): {"detector": "YOLOv8n V2 .025; bbox fallback", "total_ms": 425.3770999785047, "rectangle_fallback": true}
+Preview: <A>\examples\expected\qr\preview.png
+JSON: <A>\examples\expected\qr\detections.json
+Faces: 1; QR codes: 3
+F001 face bbox=[63, 65, 260, 326] confidence=0.7193450331687927
+Q001 qr bbox=[480, 116, 843, 417] confidence=None
+Q002 qr bbox=[481, 123, 770, 360] confidence=None
+Q003 qr bbox=[472, 167, 779, 488] confidence=None
+Selected: ['F001', 'Q001', 'Q002', 'Q003']; method: solid; mask pixels: 194153
+QR timing (ms): {"detector": "YOLOv8n V2 .025; bbox fallback", "total_ms": 326.6971999837551, "rectangle_fallback": true}
+Preview: <A>\examples\expected\mixed\preview.png
+JSON: <A>\examples\expected\mixed\detections.json
+Faces: 2; QR codes: 5
+F001 face bbox=[37, 35, 232, 297] confidence=0.8709083795547485
+F002 face bbox=[313, 413, 516, 672] confidence=0.7906391024589539
+Q001 qr bbox=[665, 70, 915, 314] confidence=None
+Q002 qr bbox=[670, 158, 914, 312] confidence=None
+Q003 qr bbox=[649, 455, 764, 573] confidence=None
+Q004 qr bbox=[904, 604, 977, 680] confidence=None
+Q005 qr bbox=[906, 606, 960, 674] confidence=None
+Selected: ['F001', 'F002', 'Q001', 'Q002', 'Q003', 'Q004', 'Q005']; method: solid; mask pixels: 198345
+QR timing (ms): {"detector": "YOLOv8n V2 .025; bbox fallback", "total_ms": 285.74950000620447, "rectangle_fallback": true}
+Preview: <A>\examples\expected\multi_small_edge_occluded\preview.png
+JSON: <A>\examples\expected\multi_small_edge_occluded\detections.json
+Faces: 0; QR codes: 0
+Selected: []; method: solid; mask pixels: 0
+QR timing (ms): {"detector": "YOLOv8n V2 .025; bbox fallback", "total_ms": 316.6412999853492, "rectangle_fallback": true}
+Preview: <A>\examples\expected\blank\preview.png
+JSON: <A>\examples\expected\blank\detections.json
+Faces: 0; QR codes: 5
+Q001 qr bbox=[118, 441, 571, 779] confidence=None
+Q002 qr bbox=[150, 465, 465, 739] confidence=None
+Q003 qr bbox=[143, 521, 454, 840] confidence=None
+Q004 qr bbox=[187, 542, 507, 831] confidence=None
+Q005 qr bbox=[155, 631, 408, 830] confidence=None
+Selected: ['Q001', 'Q002', 'Q003', 'Q004', 'Q005']; method: solid; mask pixels: 181679
+QR timing (ms): {"detector": "YOLOv8n V2 .025; bbox fallback", "total_ms": 346.31110000191256, "rectangle_fallback": true}
+Preview: <A>\examples\expected\exif\preview.png
+JSON: <A>\examples\expected\exif\detections.json
